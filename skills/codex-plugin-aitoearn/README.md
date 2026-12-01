@@ -48,8 +48,8 @@ codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp
 
 OAuth 必须由用户主动授权，但安装器应自动发起登录并打开或提供授权入口，不能让用户自己查找注册命令：
 
-- 中国版：需要授权时运行 `codex mcp login aitoearn-cn --oauth-client-registration dcr`。`dcr` 必须保留，因为默认 CIMD 方式要求服务端访问 chatgpt.com 的客户端元数据，中国版部署环境无法访问该域名；DCR 由服务端直接签发 client_id。
-- 国际版：需要授权时运行 `codex mcp login aitoearn`，使用默认注册方式，无需 DCR。
+- 中国版：需要授权时运行 `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes offline_access,api,mcp`。`dcr` 必须保留，因为默认 CIMD 方式要求服务端访问 chatgpt.com 的客户端元数据，中国版部署环境无法访问该域名；DCR 由服务端直接签发 client_id。`offline_access` 必须保留，用于获取 refresh token。
+- 国际版：需要授权时运行 `codex mcp login aitoearn --scopes offline_access,api,mcp`，使用默认注册方式，无需 DCR；显式请求 `offline_access` 才能获取 refresh token。
 - 如果 `codex mcp add` 已自动进入 OAuth 流程，直接引导用户完成该流程，不重复执行 `login`。
 - 已有有效授权时直接复用；不要仅因更新插件、重启 Codex 或重新安装而重复授权。只有服务明确返回未授权、授权已过期，或用户主动要求切换账号时，才重新发起授权。
 

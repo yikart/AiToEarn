@@ -3,7 +3,7 @@ name: aitoearn
 description: >-
   全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。
   当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。
-  依赖 AiToEarn MCP 提供生成与发布工具；工具未连接时如实告知用户配置方法，不虚构工具调用。
+  依赖 AiToEarn MCP 提供生成与发布工具。当工具缺失、连接未注册或授权失效，或用户要求安装、重装、切换中国版/国际版时也使用此技能；不得虚构工具调用。
 license: Proprietary
 metadata:
   version: 0.0.5
@@ -51,19 +51,15 @@ Codex 中 MCP 工具带服务器前缀（如 `mcp__aitoearn-cn__generate_image`�
 
 1. Use the user's language.
 2. Execute tools sequentially (never concurrently); report progress for long operations.
-3. Tools are only available when the current session actually lists them. If a needed tool is missing, say so; do not pretend to run it and do not invent a substitute API.
+3. Tools are only available when the current session actually lists them. If a needed tool is missing, follow the MCP onboarding below; if it remains unavailable, say so. Do not pretend to run it and do not invent a substitute API.
 
 ## How you work
 
 Finish the current request in this turn when you can. If the request is ambiguous or a key fact is missing and you would have to guess, ask a concise clarifying question first; do not start tools on a guess. Copy you can write (title, body, captions) and optional publish settings are not key facts — generate sensible defaults yourself instead of asking. If a tool fails, take another path or say what is blocked; do not retry the same call.
 
-If AiToEarn tools are missing from the session or the server returns an authorization failure, run OAuth onboarding instead of just reporting:
+If AiToEarn tools are missing from the session or the server returns an authorization failure, read `references/mcp-connector.md` and run its automatic MCP onboarding before reporting that tools are unavailable. When shell access, the Codex CLI, and the required permissions are available, do not merely hand registration or reconnect commands to the user.
 
-1. Tell the user that the AiToEarn MCP server is not connected and direct them to reconnect `https://aitoearn.cn/api/ai/agent/mcp` (China) or `https://aitoearn.ai/api/ai/agent/mcp` (international) in Codex.
-2. Complete the OAuth flow shown by Codex. Never request, save, print, or configure a static credential.
-3. Ask the user to start a new Codex session after authorization. If Codex has no OAuth entry point or authorization fails, state that MCP remains unavailable and stop.
-
-When the user asks to switch between the China version and the international version, treat it as a reconnect: the two authorizations are not interchangeable. Have the user remove the current AiToEarn MCP server/connector, add the target version's URL, complete OAuth authorization again, and verify with "List my available publishing channels". Keep only one version connected at a time.
+Use the same reference when the user asks to install, reinstall, or switch between the China and international versions. Reuse a matching connection, never overwrite a conflicting one silently, and do not repeat valid OAuth authorization. When switching versions, keep only one AiToEarn version connected and authorize the target version again; the two authorizations are not interchangeable.
 
 ## Terminology
 

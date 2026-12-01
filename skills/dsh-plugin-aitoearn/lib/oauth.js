@@ -192,10 +192,18 @@ export async function resolveEndpoints({ url, scope } = {}) {
     ? null
     : await discoverAuthorizationServer(issuer).catch(() => null)
 
+  // Build the default scope, then ensure offline_access is always requested
+  // so the authorization server can issue a refresh_token for auto-renewal.
+  const baseScope = scope || env.AITOEARN_OAUTH_SCOPE
+    || (prm?.scopesSupported?.length ? prm.scopesSupported.join(' ') : '')
+  const scopeParts = baseScope ? baseScope.split(/\s+/).filter(Boolean) : ['mcp']
+  if (!scopeParts.includes('offline_access')) scopeParts.push('offline_access')
+  const resolvedScope = scopeParts.join(' ')
+
   const resolved = {
     mcpUrl,
     issuer,
-    scope: scope || env.AITOEARN_OAUTH_SCOPE || (prm?.scopesSupported?.length ? prm.scopesSupported.join(' ') : ''),
+    scope: resolvedScope,
     authorizationEndpoint: explicit.authorizationEndpoint || as?.authorizationEndpoint || '',
     tokenEndpoint: explicit.tokenEndpoint || as?.tokenEndpoint || '',
     registrationEndpoint: explicit.registrationEndpoint || as?.registrationEndpoint || '',
@@ -308,7 +316,12 @@ export async function refreshRecord(url, record) {
   const tokens = await postToken(
     { tokenEndpoint: record.tokenEndpoint },
     record,
-    { grant_type: 'refresh_token', refresh_token: record.refreshToken, ...(record.scope ? { scope: record.scope } : {}) },
+    {
+      grant_type: 'refresh_token',
+      refresh_token: record.refreshToken,
+      ...(record.clientId ? { client_id: record.clientId } : {}),
+      ...(record.scope ? { scope: record.scope } : {}),
+    },
   )
   const next = {
     ...record,

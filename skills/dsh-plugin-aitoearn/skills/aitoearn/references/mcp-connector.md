@@ -10,6 +10,7 @@ AiToEarn 的内容生成（文案、图片、视频）与全平台发布能力�
   - 国际版：`https://aitoearn.ai/api/ai/agent/mcp`
 - 每次请求前从 `~/.aitoearn/oauth.json` 取访问令牌并加 `Authorization: Bearer`；
   令牌临近过期时自动用刷新令牌续期，收到 401/403 时强制刷新并重试一次。
+  授权时默认请求 `mcp offline_access` scope（包含 `offline_access`），授权服务器才会签发 refresh_token 用于自动续期；缺少 `offline_access` 时 access token 过期后只能重新走交互式授权。
 - 默认授权中国版。国际版在 `cordis.patch.yml` 写 `site: ai`，或登录时加 `--site ai`。中国版与国际版的授权不通用。
 
 ## OAuth 授权
