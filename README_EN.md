@@ -28,22 +28,194 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 Beyond the MCP server, AiToEarn ships a ready-to-use **plugin and skill bundle** covering the full pipeline: creation → editing → publishing → monetization — no complex prompting required.
 
+Expand the China or International prompt for your client, use the copy button, and paste it into the client’s chat. Install one edition per client.
+
 <table>
 <thead>
-<tr><th>Client</th><th>Installation</th></tr>
+<tr><th>Client</th><th>China</th><th>International</th></tr>
 </thead>
 <tbody>
 <tr>
 <th>WorkBuddy</th>
-<td>In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.<details><summary>View expert screenshot</summary><img src="assets/workbuddy-expert.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width="400"></details></td>
+<td colspan="2">In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.<details><summary>View expert screenshot</summary><img src="assets/workbuddy-expert.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width="400"></details></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td>First, in Plugins → Add plugin, install and enable <a href="https://github.com/dsh-market/dsh-market#install"><code>dshmarket</code></a>.<br>Open <a href="https://dshmarket.com/browse/">dsh-market</a>, search for <code>aitoearn</code>, and install it.<br>Choose China or International and follow the <a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth setup guide</a>.</td>
+<td colspan="2">First, in Plugins → Add plugin, install and enable <a href="https://github.com/dsh-market/dsh-market#install"><code>dshmarket</code></a>.<br>Open <a href="https://dshmarket.com/browse/">dsh-market</a>, search for <code>aitoearn</code>, and install it.<br>Choose China or International and follow the <a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth setup guide</a>.</td>
 </tr>
 <tr>
-<th>Codex · Trae · Doubao · Qwen · Qwen Work · Kimi Work</th>
-<td><a href="https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client">Choose your client in the installation guide and copy the China or International prompt.</a></td>
+<th>Codex</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/codex-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/codex-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+</tr>
+<tr>
+<th>Trae</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/trae-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/trae-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+</tr>
+<tr>
+<th>Doubao</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/doubao-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/doubao-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+</tr>
+<tr>
+<th>Qwen</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/qwen-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/qwen-skill-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+</tr>
+<tr>
+<th>Qwen Work</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/qwenwork-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/qwenwork-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+</tr>
+<tr>
+<th>Kimi Work</th>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: China (aitoearn.cn).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/kimi-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
+<td><details><summary>Show and copy</summary>
+
+```text
+Install AiToEarn: International (aitoearn.ai).
+https://github.com/yikart/AiToEarn
+Download only this package directory:
+skills/kimi-plugin-aitoearn
+Follow README.md and 安装提示词.md.
+Guide me through OAuth, then list my
+available publishing channels to verify.
+```
+
+</details></td>
 </tr>
 </tbody>
 </table>
