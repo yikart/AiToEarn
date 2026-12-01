@@ -37,7 +37,7 @@ If your client has an installation prompt, use the copy button in the upper-righ
 <tbody>
 <tr>
 <th>WorkBuddy</th>
-<td colspan="2">In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.</td>
+<td colspan="2">In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.<br><img src="assets/workbuddy-expert.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width="460"></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
@@ -201,8 +201,6 @@ Finally, verify by listing my available publishing channels.
 > 🔐 **The plugins now use OAuth — no API Key anymore.** If you installed an older version, remove the old plugin and its MCP/connector entries (including any API Key) first, then reinstall and complete OAuth authorization from the MCP connection when prompted.
 
 Per-platform install instructions and details: see the [AiToEarn Docs](https://docs.aitoearn.ai/en/use/installer-pack).
-
-> ![WorkBuddy official expert “自媒体运营增长变现专家”](assets/workbuddy-expert.png)
 
 ---
 

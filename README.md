@@ -37,7 +37,7 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 <tbody>
 <tr>
 <th>WorkBuddy</th>
-<td colspan="2">在 WorkBuddy 的「专家」页搜索 <code>aitoearn</code>，打开「<strong>自媒体运营增长变现专家</strong>」即可开始对话，无需安装。</td>
+<td colspan="2">在 WorkBuddy 的「专家」页搜索 <code>aitoearn</code>，打开「<strong>自媒体运营增长变现专家</strong>」即可开始对话，无需安装。<br><img src="assets/workbuddy-expert.png" alt="WorkBuddy 官方专家「自媒体运营增长变现专家」" width="460"></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
@@ -189,8 +189,6 @@ https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
 > 🔐 **插件已全面改用 OAuth 鉴权，不再使用 API Key。** 安装过旧版插件的用户：请先删除旧插件和旧的 MCP/连接器配置（含旧 API Key），再重新安装；安装后按提示到 MCP 连接处主动完成 OAuth 授权。
 
 各平台的安装方式与详细说明见 [AiToEarn 文档站](https://docs.aitoearn.ai/zh/use/installer-pack)。
-
-> ![WorkBuddy 官方专家「自媒体运营增长变现专家」](assets/workbuddy-expert.png)
 
 ***
 

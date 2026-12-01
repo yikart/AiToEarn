@@ -37,7 +37,7 @@ MCP サーバーに加え、AiToEarn には **プラグインとスキルバン�
 <tbody>
 <tr>
 <th>WorkBuddy</th>
-<td colspan="2">WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。</td>
+<td colspan="2">WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。<br><img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="460"></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
@@ -201,8 +201,6 @@ https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
 > 🔐 **プラグインは OAuth 認証に全面移行しました（API Key は不要です）。** 旧版をインストール済みの方は、古いプラグインと MCP/コネクタ設定（API Key を含む）を削除してから再インストールし、案内に従って MCP 接続から OAuth 認証を完了してください。
 
 プラットフォームごとのインストール方法と詳細は [AiToEarn ドキュメント](https://docs.aitoearn.ai/en/use/installer-pack) をご覧ください。
-
-> ![WorkBuddy 公式エキスパート「自媒体运营增长变现专家」](assets/workbuddy-expert.png)
 
 ---
 
