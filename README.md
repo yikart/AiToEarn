@@ -28,29 +28,161 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 除了 MCP 工具，AiToEarn 还配套一套开箱即用的**插件与技能包**，覆盖「创作 → 剪辑 → 发布 → 变现」全链路，无需手写复杂提示词。
 
-把下面这段粘贴到你的 AI 助手（Claude Code / Codex / Trae / 豆包 / 千问 / 千问办公 / Kimi Work / DeepSeek Harness）对话框即可安装，AI 会完成配置，并引导你完成授权与验证：
+如果客户端提供安装提示词，点击中国版或国际版代码块右上角的复制按钮，再把提示词粘贴到客户端的对话框。每个客户端只安装一个版本，中国版和国际版需要分别完成 OAuth 授权。
+
+<table>
+<thead>
+<tr><th>客户端</th><th>中国版</th><th>国际版</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>WorkBuddy</th>
+<td colspan="2">在 WorkBuddy 的「专家」页搜索 <code>aitoearn</code>，打开「<strong>自媒体运营增长变现专家</strong>」即可开始对话，无需安装。</td>
+</tr>
+<tr>
+<th>DeepSeek Harness</th>
+<td colspan="2">在客户端的 <a href="https://dshmarket.com/browse/">dsh-market</a> 搜索 <code>aitoearn</code> 并安装，然后按<a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">授权说明</a>选择中国版或国际版，完成 OAuth 授权。</td>
+</tr>
+<tr>
+<th>Codex</th>
+<td>
 
 ```text
-帮我安装 https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn 的插件包（中国版 aitoearn.cn）
+帮我安装 Codex 的 AiToEarn 插件（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
 ```
 
-粘贴前按需改两处：
+</td>
+<td>
 
-1. **平台**：把链接末尾的目录换成你所用平台的包，只下载该子目录，不要克隆整个仓库。
-2. **版本**：中国版用 `aitoearn.cn`，国际版用 `aitoearn.ai`，两个版本只装一个。
+```text
+帮我安装 Codex 的 AiToEarn 插件（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
 
-| 客户端 | 目录 |
-| --- | --- |
-| Codex | `codex-plugin-aitoearn` |
-| Claude Code | `claude-plugin-aitoearn` |
-| Trae | `trae-skill-aitoearn` |
-| 豆包 | `doubao-skill-aitoearn` |
-| 千问 | `qwen-skill-aitoearn` |
-| 千问办公 | `qwenwork-plugin-aitoearn` |
-| Kimi Work | `kimi-plugin-aitoearn` |
-| DeepSeek Harness | `dsh-plugin-aitoearn` |
+</td>
+</tr>
+<tr>
+<th>Trae</th>
+<td>
 
-> 🌍 国际版只改括号内的版本即可，例如 `...skills/codex-plugin-aitoearn 的插件包（国际版 aitoearn.ai）`。国内站与国际站的授权不通用。
+```text
+帮我安装 Trae 的 AiToEarn 技能（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+<td>
+
+```text
+帮我安装 Trae 的 AiToEarn 技能（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+</tr>
+<tr>
+<th>豆包</th>
+<td>
+
+```text
+帮我安装 豆包 的 AiToEarn 技能（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+<td>
+
+```text
+帮我安装 豆包 的 AiToEarn 技能（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+</tr>
+<tr>
+<th>千问</th>
+<td>
+
+```text
+帮我安装 千问 的 AiToEarn 技能（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+<td>
+
+```text
+帮我安装 千问 的 AiToEarn 技能（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+</tr>
+<tr>
+<th>千问办公</th>
+<td>
+
+```text
+帮我安装 千问办公 的 AiToEarn 插件（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+<td>
+
+```text
+帮我安装 千问办公 的 AiToEarn 插件（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+</tr>
+<tr>
+<th>Kimi Work</th>
+<td>
+
+```text
+帮我安装 Kimi Work 的 AiToEarn 插件（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+<td>
+
+```text
+帮我安装 Kimi Work 的 AiToEarn 插件（国际版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+仅下载这个安装包目录，避免克隆整个仓库。按包内 README.md 和安装提示词.md 完成安装，并引导我完成 OAuth 授权。
+最后用「列出可用的发布渠道」验证。
+```
+
+</td>
+</tr>
+</tbody>
+</table>
 
 > ⚠️ **Codex 用中国站时必须把 MCP 连接类型改为 DCR**：设置 → 插件 → MCP → 找到 AiToEarn 的 server，把连接类型从「自动」改为「动态客户端注册 (DCR)」，再点「进行身份验证」完成 OAuth 授权。命令行等价参数为 `codex mcp login aitoearn-cn --oauth-client-registration dcr`；该参数不能省略，否则默认登录方式依赖服务端访问 `chatgpt.com`，中国站不可达，授权页会报「应用配置错误」。
 
@@ -58,8 +190,6 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 各平台的安装方式与详细说明见 [AiToEarn 文档站](https://docs.aitoearn.ai/zh/use/installer-pack)。
 
-> 💡 WorkBuddy 用户无需安装：直接使用内置官方专家「**自媒体运营增长变现专家**」，在「专家」页搜索名称即可开始对话。
->
 > ![WorkBuddy 官方专家「自媒体运营增长变现专家」](assets/workbuddy-expert.png)
 
 ***

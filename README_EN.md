@@ -28,29 +28,173 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 Beyond the MCP server, AiToEarn ships a ready-to-use **plugin and skill bundle** covering the full pipeline: creation → editing → publishing → monetization — no complex prompting required.
 
-Paste the line below into your AI assistant (Claude Code / Codex / Trae / Doubao / Qwen / Qwen Work / Kimi Work / DeepSeek Harness) to install — it writes the config and walks you through authorization and verification:
+If your client has an installation prompt, use the copy button in the upper-right corner of the China or International code block. Paste the prompt into your client’s chat. Install one edition per client. The China and International editions require separate OAuth authorization.
+
+<table>
+<thead>
+<tr><th>Client</th><th>China edition</th><th>International edition</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>WorkBuddy</th>
+<td colspan="2">In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.</td>
+</tr>
+<tr>
+<th>DeepSeek Harness</th>
+<td colspan="2">Search for <code>aitoearn</code> in the client’s <a href="https://dshmarket.com/browse/">dsh-market</a> and install it. Then choose the China or International edition and follow the <a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth setup guide</a>.</td>
+</tr>
+<tr>
+<th>Codex</th>
+<td>
 
 ```text
-Install the plugin package from https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn for me (China site, aitoearn.cn)
+Install the AiToEarn plugin for Codex (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
 ```
 
-Adjust two things before pasting:
+</td>
+<td>
 
-1. **Platform**: replace the last path segment with your platform's bundle, and download only that subdirectory — don't clone the whole repo.
-2. **Edition**: the China site uses `aitoearn.cn`, the international site uses `aitoearn.ai`; install only one.
+```text
+Install the AiToEarn plugin for Codex (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
 
-| Client | Directory |
-| --- | --- |
-| Codex | `codex-plugin-aitoearn` |
-| Claude Code | `claude-plugin-aitoearn` |
-| Trae | `trae-skill-aitoearn` |
-| Doubao | `doubao-skill-aitoearn` |
-| Qwen | `qwen-skill-aitoearn` |
-| Qwen Work | `qwenwork-plugin-aitoearn` |
-| Kimi Work | `kimi-plugin-aitoearn` |
-| DeepSeek Harness | `dsh-plugin-aitoearn` |
+</td>
+</tr>
+<tr>
+<th>Trae</th>
+<td>
 
-> 🌍 For the international site, change only the parentheses, e.g. `...skills/codex-plugin-aitoearn for me (International site, aitoearn.ai)`. China-site and international-site authorizations are not interchangeable.
+```text
+Install the AiToEarn skill for Trae (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+<td>
+
+```text
+Install the AiToEarn skill for Trae (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+</tr>
+<tr>
+<th>Doubao</th>
+<td>
+
+```text
+Install the AiToEarn skill for Doubao (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+<td>
+
+```text
+Install the AiToEarn skill for Doubao (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+</tr>
+<tr>
+<th>Qwen</th>
+<td>
+
+```text
+Install the AiToEarn skill for Qwen (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+<td>
+
+```text
+Install the AiToEarn skill for Qwen (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+</tr>
+<tr>
+<th>Qwen Work</th>
+<td>
+
+```text
+Install the AiToEarn plugin for Qwen Work (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+<td>
+
+```text
+Install the AiToEarn plugin for Qwen Work (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+</tr>
+<tr>
+<th>Kimi Work</th>
+<td>
+
+```text
+Install the AiToEarn plugin for Kimi Work (China edition, aitoearn.cn).
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+<td>
+
+```text
+Install the AiToEarn plugin for Kimi Work (International edition, aitoearn.ai).
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+Download only this package directory and avoid cloning the entire repository.
+Follow the package’s README.md and 安装提示词.md, then guide me through OAuth authorization.
+Finally, verify by listing my available publishing channels.
+```
+
+</td>
+</tr>
+</tbody>
+</table>
 
 > ⚠️ **Codex on the China site must switch the MCP connection type to DCR**: Settings → Plugins → MCP → AiToEarn server, change the connection type from “Automatic” to “Dynamic Client Registration (DCR)”, then click “Authenticate” to finish OAuth. The CLI equivalent is `codex mcp login aitoearn-cn --oauth-client-registration dcr`; the flag cannot be omitted, otherwise the default login path relies on the server reaching `chatgpt.com`, which is unreachable from the China site and the authorization page fails with “application configuration error”.
 
@@ -58,8 +202,6 @@ Adjust two things before pasting:
 
 Per-platform install instructions and details: see the [AiToEarn Docs](https://docs.aitoearn.ai/en/use/installer-pack).
 
-> 💡 WorkBuddy users don't need to install anything: use the built-in official expert “自媒体运营增长变现专家” — just search for it on the “Experts” page and start chatting.
->
 > ![WorkBuddy official expert “自媒体运营增长变现专家”](assets/workbuddy-expert.png)
 
 ---

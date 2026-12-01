@@ -28,29 +28,173 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 MCP サーバーに加え、AiToEarn には **プラグインとスキルバンドル** が付属しています。作成 → 編集 → 投稿 → 収益化までの全工程をカバーし、複雑なプロンプトは不要です。
 
-お使いの AI アシスタント（Claude Code / Codex / Trae / 豆包 / 千问 / 千问办公 / Kimi Work / DeepSeek Harness）のチャット欄に下記を貼り付けるだけでインストールできます（設定から OAuth 認証、検証まで AI が案内します）：
+お使いのクライアントにインストール用のプロンプトがある場合は、中国版または国際版のコードブロックの右上にあるコピーボタンを押してください。コピーしたプロンプトをクライアントのチャット欄に貼り付けてください。各クライアントにインストールするのはどちらか一方です。中国版と国際版の OAuth 認証は個別に行います。
+
+<table>
+<thead>
+<tr><th>クライアント</th><th>中国版</th><th>国際版</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>WorkBuddy</th>
+<td colspan="2">WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。</td>
+</tr>
+<tr>
+<th>DeepSeek Harness</th>
+<td colspan="2">クライアントの <a href="https://dshmarket.com/browse/">dsh-market</a> で <code>aitoearn</code> を検索してインストールします。中国版または国際版を選び、<a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth 認証の手順</a>に従ってください。</td>
+</tr>
+<tr>
+<th>Codex</th>
+<td>
 
 ```text
-https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn のプラグインパッケージをインストールしてください（中国サイト aitoearn.cn）
+Codex 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
 ```
 
-貼り付ける前に次の 2 点を変更してください：
+</td>
+<td>
 
-1. **プラットフォーム**：リンク末尾のディレクトリを、お使いのプラットフォームのパッケージに置き換えます。そのサブディレクトリのみをダウンロードし、リポジトリ全体はクローンしないでください。
-2. **エディション**：中国サイトは `aitoearn.cn`、国際サイトは `aitoearn.ai` を使用し、どちらか一方のみをインストールします。
+```text
+Codex 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
 
-| クライアント | ディレクトリ |
-| --- | --- |
-| Codex | `codex-plugin-aitoearn` |
-| Claude Code | `claude-plugin-aitoearn` |
-| Trae | `trae-skill-aitoearn` |
-| 豆包 | `doubao-skill-aitoearn` |
-| 千问 | `qwen-skill-aitoearn` |
-| 千问办公 | `qwenwork-plugin-aitoearn` |
-| Kimi Work | `kimi-plugin-aitoearn` |
-| DeepSeek Harness | `dsh-plugin-aitoearn` |
+</td>
+</tr>
+<tr>
+<th>Trae</th>
+<td>
 
-> 🌍 国際サイトの場合は括弧内だけを変更してください。例：`...skills/codex-plugin-aitoearn のプラグインパッケージをインストールしてください（国際サイト aitoearn.ai）`。中国サイトと国際サイトの認証は共通ではありません。
+```text
+Trae 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+<td>
+
+```text
+Trae 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+</tr>
+<tr>
+<th>豆包</th>
+<td>
+
+```text
+豆包 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+<td>
+
+```text
+豆包 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+</tr>
+<tr>
+<th>千问</th>
+<td>
+
+```text
+千问 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+<td>
+
+```text
+千问 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+</tr>
+<tr>
+<th>千问办公</th>
+<td>
+
+```text
+千问办公 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+<td>
+
+```text
+千问办公 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+</tr>
+<tr>
+<th>Kimi Work</th>
+<td>
+
+```text
+Kimi Work 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+<td>
+
+```text
+Kimi Work 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
+https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
+このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
+パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
+最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
+```
+
+</td>
+</tr>
+</tbody>
+</table>
 
 > ⚠️ **Codex で中国サイトを使う場合は MCP 接続タイプを DCR に変更してください**：設定 → プラグイン → MCP → AiToEarn の server で、接続タイプを「自動」から「動的クライアント登録 (DCR)」に変更してから「認証」をクリックし、OAuth 認証を完了します。CLI の対応オプションは `codex mcp login aitoearn-cn --oauth-client-registration dcr` で、省略できません（省略すると既定のログイン方式がサーバーから `chatgpt.com` への到達を前提とするため、中国サイトでは到達できず、認証ページで「アプリケーション設定エラー」が発生します）。
 
@@ -58,8 +202,6 @@ https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn のプ�
 
 プラットフォームごとのインストール方法と詳細は [AiToEarn ドキュメント](https://docs.aitoearn.ai/en/use/installer-pack) をご覧ください。
 
-> 💡 WorkBuddy をご利用の方はインストール不要：組み込みの公式エキスパート「**自媒体运营增长变现专家**」を「专家」ページで検索するだけでそのまま使えます。
->
 > ![WorkBuddy 公式エキスパート「自媒体运营增长变现专家」](assets/workbuddy-expert.png)
 
 ---
