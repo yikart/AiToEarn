@@ -28,170 +28,22 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 MCP サーバーに加え、AiToEarn には **プラグインとスキルバンドル** が付属しています。作成 → 編集 → 投稿 → 収益化までの全工程をカバーし、複雑なプロンプトは不要です。
 
-お使いのクライアントにインストール用のプロンプトがある場合は、中国版または国際版のコードブロックの右上にあるコピーボタンを押してください。コピーしたプロンプトをクライアントのチャット欄に貼り付けてください。各クライアントにインストールするのはどちらか一方です。中国版と国際版の OAuth 認証は個別に行います。
-
 <table>
 <thead>
-<tr><th>クライアント</th><th>中国版</th><th>国際版</th></tr>
+<tr><th>クライアント</th><th>インストール方法</th></tr>
 </thead>
 <tbody>
 <tr>
 <th>WorkBuddy</th>
-<td colspan="2">WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。<br><img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="460"></td>
+<td>WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。<details><summary>エキスパートの画面を見る</summary><img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="400"></details></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td colspan="2">クライアントの <a href="https://dshmarket.com/browse/">dsh-market</a> で <code>aitoearn</code> を検索してインストールします。中国版または国際版を選び、<a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth 認証の手順</a>に従ってください。</td>
+<td>まず「プラグイン」→「プラグインを追加」で <a href="https://github.com/dsh-market/dsh-market#install"><code>dshmarket</code></a> をインストールして有効にします。<br><a href="https://dshmarket.com/browse/">dsh-market</a> を開き、<code>aitoearn</code> を検索してインストールします。<br>中国版または国際版を選び、<a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth 認証の手順</a>に従ってください。</td>
 </tr>
 <tr>
-<th>Codex</th>
-<td>
-
-```text
-Codex 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-Codex 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-</tr>
-<tr>
-<th>Trae</th>
-<td>
-
-```text
-Trae 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-Trae 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-</tr>
-<tr>
-<th>豆包</th>
-<td>
-
-```text
-豆包 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-豆包 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-</tr>
-<tr>
-<th>千问</th>
-<td>
-
-```text
-千问 用の AiToEarn スキルをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-千问 用の AiToEarn スキルをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/qwen-skill-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-</tr>
-<tr>
-<th>千问办公</th>
-<td>
-
-```text
-千问办公 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-千问办公 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/qwenwork-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-</tr>
-<tr>
-<th>Kimi Work</th>
-<td>
-
-```text
-Kimi Work 用の AiToEarn プラグインをインストールしてください（中国版 aitoearn.cn）。
-https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
-<td>
-
-```text
-Kimi Work 用の AiToEarn プラグインをインストールしてください（国際版 aitoearn.ai）。
-https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
-このパッケージのディレクトリだけをダウンロードし、リポジトリ全体のクローンは避けてください。
-パッケージ内の README.md と 安装提示词.md に従ってインストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先チャンネルを一覧表示して動作を確認してください。
-```
-
-</td>
+<th>Codex · Trae · 豆包 · 千问 · 千问办公 · Kimi Work</th>
+<td><a href="https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client">インストールガイドでクライアントを選び、中国版または国際版のプロンプトをコピーしてください。</a></td>
 </tr>
 </tbody>
 </table>
@@ -199,8 +51,6 @@ https://github.com/yikart/AiToEarn/tree/main/skills/kimi-plugin-aitoearn
 > ⚠️ **Codex で中国サイトを使う場合は MCP 接続タイプを DCR に変更してください**：設定 → プラグイン → MCP → AiToEarn の server で、接続タイプを「自動」から「動的クライアント登録 (DCR)」に変更してから「認証」をクリックし、OAuth 認証を完了します。CLI の対応オプションは `codex mcp login aitoearn-cn --oauth-client-registration dcr` で、省略できません（省略すると既定のログイン方式がサーバーから `chatgpt.com` への到達を前提とするため、中国サイトでは到達できず、認証ページで「アプリケーション設定エラー」が発生します）。
 
 > 🔐 **プラグインは OAuth 認証に全面移行しました（API Key は不要です）。** 旧版をインストール済みの方は、古いプラグインと MCP/コネクタ設定（API Key を含む）を削除してから再インストールし、案内に従って MCP 接続から OAuth 認証を完了してください。
-
-プラットフォームごとのインストール方法と詳細は [AiToEarn ドキュメント](https://docs.aitoearn.ai/en/use/installer-pack) をご覧ください。
 
 ---
 
