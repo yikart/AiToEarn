@@ -199,7 +199,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td colspan="2">在 <a href="https://dshmarket.com/browse/">dsh-market</a> 搜索 <code>aitoearn</code>，点击安装。</td>
+<td colspan="2">如果还没有插件市场，先在 DeepSeek Harness 对话框发送「帮我安装并启用 npm 插件 dshmarket」。然后在客户端的「插件市场」搜索 <code>aitoearn</code> 并安装。</td>
 </tr>
 <tr>
 <th>WorkBuddy</th>

@@ -211,7 +211,7 @@ Verify by listing my available publishing channels.
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td colspan="2">Search for <code>aitoearn</code> in <a href="https://dshmarket.com/browse/">dsh-market</a> and select Install.</td>
+<td colspan="2">If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for <code>aitoearn</code> in the app’s Plugin Market and select Install.</td>
 </tr>
 <tr>
 <th>WorkBuddy</th>

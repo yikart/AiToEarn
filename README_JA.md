@@ -209,7 +209,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td colspan="2"><a href="https://dshmarket.com/browse/">dsh-market</a> で <code>aitoearn</code> を検索し、インストールしてください。</td>
+<td colspan="2">プラグインマーケットがない場合は、DeepSeek Harness のチャットで「npm プラグイン dshmarket をインストールして有効にしてください」と送信します。その後、アプリのプラグインマーケットで <code>aitoearn</code> を検索してインストールします。</td>
 </tr>
 <tr>
 <th>WorkBuddy</th>
