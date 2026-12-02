@@ -6,7 +6,7 @@ description: >-
   依赖 AiToEarn MCP 提供生成与发布工具。当工具缺失、连接未注册或授权失效，或用户要求安装、重装、切换中国版/国际版时也使用此技能；不得虚构工具调用。
 license: Proprietary
 metadata:
-  version: 0.0.5
+  version: 0.0.6
   author: AiToEarn (support@aitoearn.ai)
   homepage: https://aitoearn.ai
 ---
