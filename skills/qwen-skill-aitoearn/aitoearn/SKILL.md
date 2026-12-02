@@ -47,6 +47,13 @@ For any video creation or editing request, load `byted-basic-working-principles`
 
 不同客户端中 MCP 工具名可能带服务器前缀（如 Codex 的 `mcp__aitoearn-cn__generate_image`）。始终按当前会话实际列出的工具名调用，不要臆造未列出的工具。
 
+## AiToEarn site and authorization
+
+- Before a call that may consume credits or change content, match the user-selected edition to the actual connection URL shown by the current client's MCP settings or trusted connection metadata. Use China `https://aitoearn.cn/api/ai/agent/mcp` or International `https://aitoearn.ai/api/ai/agent/mcp`. A tool name, server alias, download source, or successful result alone does not prove the site. If the user gave no edition, reuse the one verified OAuth connection, or ask if the site is ambiguous.
+- Proceed through the verified connection only. If its site or OAuth status cannot be verified, or an old or competing AiToEarn connection makes routing ambiguous, pause the operation and resolve the connection first. Reuse valid same-site OAuth. When authentication is needed, use that site's connector and have the user complete OAuth. Validate with the read-only channel-list operation before starting a billable task after setup or reconnection.
+- Never search files, environment variables, command history, old configs or chats for credentials. Never use a cached API Key, static auth header, another site's credentials, a direct HTTP request, or another connector to get around failed or unverified OAuth.
+- Tell the user which AiToEarn site will be used before submitting a billable request. If submission fails or its outcome is unclear, check the existing task on that site before any resubmission. Never switch sites to retry it.
+
 ## Core Rules
 
 1. Use the user's language.

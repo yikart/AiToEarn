@@ -4,21 +4,27 @@
 
 ## 一键安装提示词 / One-click install prompt
 
-把下面任一段完整复制，发给 Trae 的 AI 助手即可开始安装。**默认中国版**；装国际版时把「中国版」改为「国际版」（英文段把 China version 改为 International version），其余不变。
+中国版：
 
-中文：
-
-```
-帮我安装 https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn 的技能包（中国版）。只下载该目录（例如 git sparse checkout，或只解压仓库压缩包中的这个子目录），不要克隆整个仓库。下载后按包内 README.md 和 安装提示词.md 完成安装，引导我完成 OAuth 授权，最后用「列出可用的发布渠道」验证。
-```
-
-English:
-
-```
-Install the AiToEarn skill package for Trae from https://github.com/yikart/AiToEarn/tree/main/skills/trae-skill-aitoearn (China version). Download only that directory (e.g. git sparse checkout, or extract just this subdirectory from the repository archive) — do NOT clone the whole repository. Then follow the package's README.md and 安装提示词.md to finish installation, guide me through OAuth authorization, and verify with "List my available publishing channels".
+```text
+帮我安装 Trae 的 AiToEarn（中国版 aitoearn.cn）。
+打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+将其中唯一的 Python 代码块原样保存为 .py 文件。
+用本机 Python 3 执行该脚本，参数为 --client trae --edition cn。
+按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。
+最后用「列出可用的发布渠道」验证。
 ```
 
-如果 AI 助手无法联网下载，请手动下载该目录（仓库页面 Code → Download ZIP 后只取 `skills/trae-skill-aitoearn`，或用 sparse checkout），再把包内 `安装提示词.md` 的内容发给它。
+International:
+
+```text
+Install AiToEarn for Trae (International, aitoearn.ai).
+Open the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save its only Python code block unchanged as a .py file.
+Run it with local Python 3 and arguments --client trae --edition ai.
+Install from the local package returned by the script. Follow its README and instructions for OAuth.
+Verify by listing my available publishing channels.
+```
 
 ## 重要：Trae 不会自动加载技能包里的 mcp.json
 
@@ -73,6 +79,6 @@ trae-cn://trae.ai-ide/mcp-import?type=http&name=aitoearn&config=eyJ1cmwiOiJodHRw
 
 ## 更新已有安装
 
-如果以前导入过 AiToEarn 技能或配置过 AiToEarn MCP，先删除旧技能和旧的 AiToEarn MCP 服务条目；仅处理 `aitoearn`、`aitoearn-cn` 或指向旧 AiToEarn 地址的条目，不要删除其他 MCP 服务。旧配置中的旧版 MCP 地址、认证请求头、环境变量和 API Key 也必须移除。
+更新前先准备新版包并保留可恢复的旧版。检查现有 AiToEarn 连接，版本与 URL 匹配且授权有效时直接复用。旧连接使用静态认证或旧地址时，只迁移对应的 AiToEarn 条目，并按目标版本完成 OAuth。排查连接时只记录名称、URL、认证头是否存在及脱敏错误。
 
-然后按上面三种方式之一重新配置 MCP，并完成 OAuth 认证。
+只有缺少可复用连接时，才按上面三种方式之一配置 MCP 并完成 OAuth 认证。

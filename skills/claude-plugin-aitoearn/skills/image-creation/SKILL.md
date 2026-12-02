@@ -8,6 +8,8 @@ allowed-tools:
 
 # Image Creation
 
+Before image generation, follow [AiToEarn site and OAuth checks](../aitoearn/SKILL.md) and use the verified connection for the selected edition. If the connection cannot be verified, pause before submitting.
+
 Generate or edit raster images with `list_image_models` and `generate_image`.
 
 Shared prompt guidance: `references/prompting.md`.

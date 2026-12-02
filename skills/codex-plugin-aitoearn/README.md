@@ -4,25 +4,54 @@
 
 ## 一键安装提示词 / One-click install prompt
 
-把下面任一段完整复制，发给 Codex 的 AI 助手即可开始安装。**默认中国版**；装国际版时把「中国版」改为「国际版」（英文段把 China version 改为 International version），其余不变。
+中国版：
 
-中文：
-
-```
-帮我安装 https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn 的插件包（中国版）。只下载该目录（例如 git sparse checkout，或只解压仓库压缩包中的这个子目录），不要克隆整个仓库。下载后按包内 README.md 和 安装提示词.md 完成安装：自动检查并注册 MCP，已有同名且配置正确的连接直接复用，不存在才注册，不要限制或擅自转换连接类型。需要 OAuth 时自动发起登录并引导我主动授权，已有有效授权不要重复登录。最后用「列出可用的发布渠道」验证。
-```
-
-English:
-
-```
-Install the AiToEarn plugin package for Codex from https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn (China version). Download only that directory (e.g. git sparse checkout, or extract just this subdirectory from the repository archive) — do NOT clone the whole repository. Then follow the package's README.md and 安装提示词.md: inspect and register the MCP connection automatically, reuse an existing matching connection, register only when it is missing, and do not restrict or convert its transport type. Start OAuth automatically when needed and guide me through explicit authorization; do not repeat login when valid authorization already exists. Finally, verify with "List my available publishing channels".
+```text
+帮我安装 Codex 的 AiToEarn（中国版 aitoearn.cn）。
+打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+将其中唯一的 Python 代码块原样保存为 .py 文件。
+用本机 Python 3 执行该脚本，参数为 --client codex --edition cn。
+Codex 使用脚本返回的 marketplace_root 注册本地市场。
+按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。
+最后用「列出可用的发布渠道」验证。
 ```
 
-如果 AI 助手无法联网下载，请手动下载该目录（仓库页面 Code → Download ZIP 后只取 `skills/codex-plugin-aitoearn`，或用 sparse checkout），再把包内 `安装提示词.md` 的内容发给它。
+International:
+
+```text
+Install AiToEarn for Codex (International, aitoearn.ai).
+Open the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save its only Python code block unchanged as a .py file.
+Run it with local Python 3 and arguments --client codex --edition ai.
+For Codex, register the local marketplace returned as marketplace_root.
+Install from the local package returned by the script. Follow its README and instructions for OAuth.
+Verify by listing my available publishing channels.
+```
+
+## 通过 Codex 插件市场安装
+
+安装脚本返回 `marketplace_root`。先用 `codex plugin marketplace list` 和 `codex plugin list --json` 查看已有来源、插件版本和启用状态。注册脚本准备的本地插件市场并安装：
+
+```bash
+codex plugin marketplace add "<marketplace_root>"
+codex plugin add aitoearn@aitoearn
+codex plugin list --marketplace aitoearn --json
+```
+
+已注册同名市场且路径不同的情况，按「更新已有安装」并行准备新版并验收。
+
+如果当前客户端没有这些 CLI 子命令，使用客户端支持的插件市场安装界面。市场注册也可使用本地目录，保留仓库根目录下的 `.agents/plugins/marketplace.json` 与 `skills/codex-plugin-aitoearn` 的相对位置。插件根目录含 `.codex-plugin/plugin.json`，使用单技能安装器会跳过插件市场流程。
 
 ## 自动检查并注册 MCP
 
-安装器必须自己完成注册，不能把 `codex mcp add` 命令交给用户手工执行，也不能只检查 `.mcp.json` 文件是否存在。
+先检查插件自带的 MCP 是否已连接并能调用目标版本的工具。若可用，直接复用。通过 CLI 单独配置连接时，只启用一个目标连接；对同一安装停用插件内置的连接，可在插件设置中操作，或在 Codex 配置中按实际插件 ID 设置：
+
+```toml
+[plugins."aitoearn@aitoearn".mcp_servers.aitoearn-cn]
+enabled = false
+```
+
+使用国际版时，停用预设的中国版连接，再按以下步骤配置国际版独立连接。安装源和服务版本独立选择。
 
 1. 确定目标版本：中国版使用 server 名 `aitoearn-cn` 与 `https://aitoearn.cn/api/ai/agent/mcp`；国际版使用 `aitoearn` 与 `https://aitoearn.ai/api/ai/agent/mcp`。两个版本只保留一个。
 2. 先运行 `codex mcp get <name> --json`：
@@ -44,7 +73,7 @@ codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp
 
 ## OAuth MCP 配置与授权
 
-包内 `.mcp.json` 与插件清单的 `mcpServers` 引用一致，预设中国版，**不包含静态凭证**。它用于声明目标连接；安装器仍须按上节检查并注册实际可用的 MCP。使用国际版时，安装副本中的 server 名应为 `aitoearn`，URL 应为 `https://aitoearn.ai/api/ai/agent/mcp`。不要添加自定义请求头、环境变量或本地密钥文件。
+包内 `.mcp.json` 与插件清单的 `mcpServers` 引用一致，预设中国版，**不包含静态凭证**。Codex 可从已启用的插件加载该声明；CLI 中单独添加的连接需按上节回读验证。国际版使用上节配置的独立连接。不要添加自定义请求头、环境变量或本地密钥文件。
 
 OAuth 必须由用户主动授权，但安装器应自动发起登录并打开或提供授权入口，不能让用户自己查找注册命令：
 
@@ -55,21 +84,25 @@ OAuth 必须由用户主动授权，但安装器应自动发起登录并打开�
 
 桌面版可在 设置 → 插件 → MCP 中完成授权；中国版的 OAuth 客户端注册方式选择「动态客户端注册 (DCR)」，国际版使用默认方式。这里只用于授权，不要求用户手工选择 MCP 传输类型或填写启动命令。
 
-如果没有 OAuth 授权入口或授权失败，必须明确报告“MCP 已注册，但 OAuth 尚未完成”，保留错误信息并停止；不得退回静态凭证，也不得把 `enabled` 当成已授权。
+如果没有 OAuth 授权入口或授权失败，分别报告已验证的注册状态与未完成的授权状态，保留脱敏后的原始错误和退出状态。空请求返回的 HTTP 400 仅能用于确认该次请求收到响应，授权需以实际登录和工具调用为准。
 
 ## 切换中国版 / 国际版
 
 两个版本的授权不通用，只保留一个连接。切换版本属于用户明确要求的替换操作：
 
-1. 移除当前 AiToEarn 连接：`codex mcp remove aitoearn-cn`（国际版为 `aitoearn`），不要删除其他 MCP 服务；
+1. 停用当前版本的内置连接，或用 `codex mcp remove aitoearn-cn`（国际版为 `aitoearn`）移除其独立连接。
 2. 按「自动检查并注册 MCP」注册目标版本；
 3. 按「OAuth MCP 配置与授权」完成目标版本的授权；
 4. 运行 `codex mcp list` 确认目标 server 为 `enabled`，完全退出并重启 Codex，再发送「列出可用的发布渠道」验证。
 
 ## 更新已有安装
 
-更新插件时不默认删除 MCP。先通过 `codex mcp get` 检查并复用正确连接；只有用户明确要求清理重装、切换版本，或确认修正错误配置时，才移除对应的 `aitoearn`、`aitoearn-cn` 或旧 AiToEarn 地址条目。不要删除其他 MCP 服务，不要复制旧配置中的认证请求头、环境变量或 API Key。
+若现有来源是可访问的 Git 市场，用 `codex plugin marketplace upgrade <市场名>` 刷新该来源，再通过 Codex 的插件安装流程更新。覆盖同一个插件 ID 前，保留一份可在本地市场重新安装的旧版包。旧本地市场（如 `aitoearn-local`）可保留并并行准备新来源。验收时只启用要测试的插件，新版验证失败时恢复旧版。
 
-## 本地安装与验证
+如果已配置的 `aitoearn` 市场指向其他来源，Codex 会拒绝同名注册。为并行验收，可保留安装脚本新准备的本地目录，把**该目录的副本**中 `.agents/plugins/marketplace.json` 的市场名改为未使用的名称（如 `aitoearn-atomgit`），保留插件条目的名称和相对路径，再用 `codex plugin marketplace add <本地目录>` 注册并安装。旧市场和旧插件仍可用于回滚。
 
-将插件放入本地 marketplace 后启用 `aitoearn` 插件，由安装器按上节自动检查并注册 MCP，再在需要时引导用户完成 OAuth。完全退出并重启 Codex，在新会话中发送「列出可用的发布渠道」验证：只有工具实际出现并返回渠道列表，才能报告安装与连接均完成；否则分别报告插件、MCP 注册、OAuth 和渠道验证的实际状态。
+先通过 `codex mcp get` 检查并复用匹配的独立连接。旧配置的检查结果只记录连接名、连接地址和是否存在认证头，避免打印或复制静态凭证。
+
+## 验证安装
+
+用 `codex plugin list --json` 或插件界面确认目标插件的版本和启用状态。完全退出并重启 Codex，在新会话中发送「列出可用的发布渠道」。工具从目标版本返回渠道列表（可以为空）后，才报告安装与连接完成。分别记录插件版本与启用状态、MCP 连接、OAuth 授权和渠道验证结果。

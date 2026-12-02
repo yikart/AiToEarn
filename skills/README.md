@@ -1,13 +1,16 @@
 # AI 助手插件与技能包（按平台）
 
-本目录收录 AiToEarn 全域内容运营能力在各 AI 助手平台的安装包：`*-plugin-aitoearn` 为**插件**包，`*-skill-aitoearn` 为**技能**包。每个平台一个文件夹，**两种安装方式任选**：
+本目录收录 AiToEarn 全域内容运营能力在各 AI 助手平台的安装包：`*-plugin-aitoearn` 为**插件**包，`*-skill-aitoearn` 为**技能**包。每个平台一个文件夹。DeepSeek Harness 用户直接在 [dsh-market](https://dshmarket.com/browse/) 搜索 `aitoearn` 并安装。其他客户端可按以下方式安装：
 
 1. **插件/技能包安装**：按包内 `README.md` 的步骤把文件放到指定位置；
 2. **提示词安装**：把包内 `安装提示词.md` 的内容（或让 AI 读取该文件）交给对应平台的 AI 助手，它会引导完成安装、OAuth 授权与验证，无需编程基础；
-3. **一键安装提示词**：每个包的 `README.md` 顶部都有「一键安装提示词 / One-click install prompt」（中英双语），复制发给对应客户端的 AI 助手即可——提示词要求只下载该包目录（sparse checkout 或只解压子目录），不克隆全仓，并需在提示词中写明安装中国版还是国际版。
+3. **一键安装提示词**：各包的 `README.md` 顶部提供「一键安装提示词 / One-click install prompt」（中英双语），复制发给对应客户端的 AI 助手即可——提示词传入客户端和服务版本，由安装脚本稀疏检出对应的安装包。
+
+[官方安装脚本](https://docs.aitoearn.ai/zh/use/installer-pack/source-selector) 负责选择下载源和失败切换，客户端按脚本返回的包内说明完成安装。
 
 > 所有包均使用 AiToEarn MCP OAuth 鉴权，不填写、不保存、也不回退使用 API Key。
 > 中国版连接 `https://aitoearn.cn/api/ai/agent/mcp`，国际版连接 `https://aitoearn.ai/api/ai/agent/mcp`；两套环境分别完成 OAuth 授权。
+> 生成前核对实际 MCP 连接的站点。站点或授权无法核实，或新旧连接同时启用导致来源不明确时，先暂停。OAuth 失败时禁止查找或复用旧 API Key、静态认证头，也禁止换站重试。
 > 若宿主没有显示 OAuth 授权入口，必须明确报告该客户端当前无法连接，不能改用自定义静态请求头。
 > 版本命名统一为「中国版」（aitoearn.cn）与「国际版」（aitoearn.ai）。
 > 安装提示词已提供中英双语版本；后续主仓 README 将以英文为默认语言。
@@ -15,9 +18,7 @@
 
 ## 更新已有安装
 
-如果以前安装或配置过 AiToEarn，请先在对应客户端删除旧的 AiToEarn 插件/技能，再删除旧的 AiToEarn MCP 服务或连接器条目。仅清理名称为 `aitoearn`、`aitoearn-cn` 或指向旧 AiToEarn 地址的条目；不要删除其他 MCP 服务。
-
-旧条目中若有旧版 MCP 地址、自定义认证请求头、环境变量或 API Key，也必须一并移除。随后重新安装本目录的当前包，并且每个客户端只保留一套 AiToEarn 插件/技能和一个对应版本的 MCP 连接。
+先取到新版包并保留可恢复的旧版，再按对应客户端的步骤更新。已经配置了同版本、同地址且授权有效的 AiToEarn OAuth 连接时直接复用。只有切换版本或迁移旧地址、静态凭证的配置时，才处理对应的 AiToEarn 条目。检查旧连接只记录名称、URL、是否存在认证头及脱敏错误。
 
 豆包不会从技能包自动创建 MCP 连接器：导入技能后，用户仍需在豆包内手动新增 AiToEarn 连接器。
 

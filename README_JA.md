@@ -26,9 +26,7 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 ## AI アシスタントプラグイン
 
-MCP サーバーに加え、AiToEarn には **プラグインとスキルバンドル** が付属しています。作成 → 編集 → 投稿 → 収益化までの全工程をカバーし、複雑なプロンプトは不要です。
-
-お使いのクライアントの中国版または国際版を開き、コピーボタンを押してチャット欄に貼り付けてください。インストールするのはどちらか一方です。
+クライアントとエディションを選び、インストール用プロンプトを開いてチャットに貼り付けてください。
 
 <table>
 <thead>
@@ -36,205 +34,195 @@ MCP サーバーに加え、AiToEarn には **プラグインとスキルバン�
 </thead>
 <tbody>
 <tr>
-<th>WorkBuddy</th>
-<td colspan="2">WorkBuddy の「专家」ページで <code>aitoearn</code> を検索し、「<strong>自媒体运营增长变现专家</strong>」を開いてチャットを開始します。インストールは不要です。<details><summary>エキスパートの画面を見る</summary><img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="400"></details></td>
-</tr>
-<tr>
-<th>DeepSeek Harness</th>
-<td colspan="2">まず「プラグイン」→「プラグインを追加」で <a href="https://github.com/dsh-market/dsh-market#install"><code>dshmarket</code></a> をインストールして有効にします。<br><a href="https://dshmarket.com/browse/">dsh-market</a> を開き、<code>aitoearn</code> を検索してインストールします。<br>中国版または国際版を選び、<a href="skills/dsh-plugin-aitoearn/README.md#oauth-%E6%8E%88%E6%9D%83">OAuth 認証の手順</a>に従ってください。</td>
-</tr>
-<tr>
 <th>Codex</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
-AiToEarn をインストールしてください。
-利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/codex-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+Codex に AiToEarn の中国版（aitoearn.cn）をインストールしてください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client codex --edition cn
+返された marketplace_root をローカルマーケットとして登録してください。
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
-AiToEarn をインストールしてください。
-利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/codex-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+Codex に AiToEarn の国際版（aitoearn.ai）をインストールしてください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client codex --edition ai
+返された marketplace_root をローカルマーケットとして登録してください。
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
 <tr>
 <th>Trae</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/trae-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client trae --edition cn
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/trae-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client trae --edition ai
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
 <tr>
 <th>豆包</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/doubao-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client doubao --edition cn
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/doubao-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client doubao --edition ai
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
 <tr>
 <th>千问</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/qwen-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client qwen --edition cn
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/qwen-skill-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client qwen --edition ai
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
 <tr>
 <th>千问办公</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/qwenwork-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client qwenwork --edition cn
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/qwenwork-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client qwenwork --edition ai
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
 <tr>
 <th>Kimi Work</th>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：中国版 aitoearn.cn
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/kimi-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client kimi --edition cn
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
-<td><details><summary>開いてコピー</summary>
+<td><details>
+<summary>インストール用プロンプト</summary>
 
 ```text
 AiToEarn をインストールしてください。
 利用する版：国際版 aitoearn.ai
-https://github.com/yikart/AiToEarn
-次のディレクトリだけを取得してください。
-skills/kimi-plugin-aitoearn
-README.md と 安装提示词.md に従って
-インストールし、OAuth 認証を案内してください。
-最後に、利用可能な投稿先を表示してください。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+上のページの Python コードをそのまま .py に保存し、Python 3 で実行してください。
+--client kimi --edition ai
+取得したローカルパッケージを使い、OAuth 認証後に投稿先の一覧を確認してください。
 ```
 
 </details></td>
 </tr>
+<tr>
+<th>DeepSeek Harness</th>
+<td colspan="2"><a href="https://dshmarket.com/browse/">dsh-market</a> で <code>aitoearn</code> を検索し、インストールしてください。</td>
+</tr>
+<tr>
+<th>WorkBuddy</th>
+<td colspan="2">「专家」で <code>aitoearn</code> を検索し、「自媒体运营增长变现专家」を開いてください。インストールは不要です。
+<details><summary>エキスパートの画面</summary>
+<img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="400">
+</details>
+</td>
+</tr>
 </tbody>
 </table>
 
-> ⚠️ **Codex で中国サイトを使う場合は MCP 接続タイプを DCR に変更してください**：設定 → プラグイン → MCP → AiToEarn の server で、接続タイプを「自動」から「動的クライアント登録 (DCR)」に変更してから「認証」をクリックし、OAuth 認証を完了します。CLI の対応オプションは `codex mcp login aitoearn-cn --oauth-client-registration dcr` で、省略できません（省略すると既定のログイン方式がサーバーから `chatgpt.com` への到達を前提とするため、中国サイトでは到達できず、認証ページで「アプリケーション設定エラー」が発生します）。
-
-> 🔐 **プラグインは OAuth 認証に全面移行しました（API Key は不要です）。** 旧版をインストール済みの方は、古いプラグインと MCP/コネクタ設定（API Key を含む）を削除してから再インストールし、案内に従って MCP 接続から OAuth 認証を完了してください。
+[インストールと OAuth 認証](https://docs.aitoearn.ai/en/use/installer-pack) · [Codex 中国版の DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
 
 ---
 
