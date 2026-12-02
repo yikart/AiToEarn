@@ -1,7 +1,7 @@
 {
   "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
   "name": "aitoearn-growth",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、视频号、TikTok 等海内外平台的全域内容助手。",
   "keywords": [
     "内容创作",
@@ -16,7 +16,7 @@
   "author": "AiToEarn",
   "homepage": "https://aitoearn.cn",
   "license": "UNLICENSED",
-  "skillInstructions": "当用户要生成或发布内容、做图、剪视频、配音、提取字幕、规划跨平台发布时，加载本插件的 aitoearn-growth 技能。该技能依赖下方两个 MCP 服务提供生成与发布工具；工具不可用时如实告知配置方法，不要虚构工具调用。",
+  "skillInstructions": "处理 AiToEarn 内容生成、剪辑、发布、素材、草稿、矩阵计划、DramaBox 短剧或任务广场请求时，加载本插件的 aitoearn-growth 技能。通过用户所选站点的已授权 MCP 连接发现并使用工具。",
   "interface": {
     "displayName": "全域内容运营助手",
     "shortDescription": "内容创作 + 多平台一键分发",

@@ -22,7 +22,7 @@ Use this skill for pure narration, explanatory voiceover, character dialogue, so
 Use `call_maas_proxy` with `api=doubao.audio_generation` and a typed `maas_params` object. Do not install or run `mediakit-cli`.
 
 - Submit one task per requested clip or variant.
-- The host resolves the submitted task and returns its completed result.
+- Poll `get_call_maas_proxy_result` using the returned `taskId` on the same AiToEarn connection.
 - If the proxy capability is unavailable, report the gap.
 
 ## Defaults and boundaries

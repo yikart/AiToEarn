@@ -14,6 +14,9 @@ requiredTools:
   - browser_screenshot
 ---
 
+> Check the current AiToEarn MCP tool list before using this skill. Cloud Space operations are Agent-only on the current connector. If the required tools are absent, report that the connection cannot perform the browser operation.
+
+
 # Browser Operations
 
 Operate the user's Cloud Space browser. Page actions are natural-language instructions executed by Stagehand on the live browser.

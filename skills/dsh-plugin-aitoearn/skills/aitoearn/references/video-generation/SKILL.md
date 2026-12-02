@@ -26,7 +26,7 @@ The catalog is the source of truth for every video model. For Seedance families,
   - Seedance 2.5 `edit`: require at least one reference video, `output.aspectRatio: 'adaptive'`, and `output.duration: -1`.
   - Seedance 2.5 `extend`: require at least one reference video and `output.aspectRatio: 'adaptive'`.
   - Seedance 2.5 first-frame / first-last-frame: require `output.aspectRatio: 'adaptive'`.
-  - Async tool: `submit` creates the task, `resolveResult` polls `status` / `videoUrl` / `coverUrl`. Wait for completion before reporting.
+  - Call `generate_video` once. Use the returned `taskId` with `get_generate_video_result` on the same connection until the result is ready; then report the returned media URLs.
   - Credit estimate runs automatically; if the user must confirm, wait. Do not retry a rejected cost.
 
 Do not call other video APIs, CLIs, or local scripts.

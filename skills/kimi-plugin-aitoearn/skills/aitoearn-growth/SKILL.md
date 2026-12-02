@@ -4,6 +4,7 @@ description: >-
   全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。
   当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。
   依赖 AiToEarn MCP 提供生成与发布工具；工具未连接时如实告知用户配置方法，不虚构工具调用。
+  覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。
 ---
 
 # 全域内容运营助手（合并包 · 13 个子技能）
@@ -11,9 +12,13 @@ description: >-
 This bundle is self-contained. Every sub-skill ships inside `references/` — read the
 one that matches the request **before** calling any tool, then follow it exactly.
 
+## AiToEarn MCP 工作流程
+
+遇到素材直传、草稿管理、矩阵发布、DramaBox 短剧、任务广场、推广、异步任务或其他 AiToEarn 操作，先读 [MCP 工作流程和工具索引](references/mcp-workflows.md)。在当前已授权连接中发现工具，再按返回的描述和输入 schema 调用。按平台动态生成的工具和新增工具也走这个流程。需要专门技能时继续按下面的路由加载。
+
 ## Routing table
 
-- `browser-operations` → read `references/browser-operations/SKILL.md` — Drive the user's Cloud Space browser - start or stop the space, navigate, click, type, and extract web content with natural-language actions. Use when the user asks to open a websi
+- `browser-operations` → read `references/browser-operations/SKILL.md` only if the current AiToEarn connection actually lists the Cloud Space tools needed for the task.
 - `byted-asset-preparation` → read `references/byted-asset-preparation/SKILL.md` — Determine how to make media suitable for a planned use: retain it, extract components, separate mixed sound, remove unsuitable burned-in captions, adapt its format, or source repla
 - `byted-audio-continuity` → read `references/byted-audio-continuity/SKILL.md` — Check and repair audio continuity after trimming, splitting, reordering, or retiming audible clips, when cuts produce clicks, abrupt noise changes, or distracting gaps, or when sou
 - `byted-basic-working-principles` → read `references/byted-basic-working-principles/SKILL.md` — Read before starting or continuing a video creation or editing task: reviewing source material, planning a script or storyboard, preparing visuals, assembling or revising a cut, ad
@@ -87,7 +92,7 @@ Limits come from `get_channel_platform` / `list_channel_platforms`, not from mem
 
 ## Client note (Agent Plugins portability)
 
-`guide_*` tools are *signal tools*: they return an empty object and rely on the host frontend to render guidance. If the current client renders nothing, write the guidance out in your reply instead — restate the auth/publish steps in plain text with the URLs and parameters the tool received.
+Render user guidance in the conversation when the host provides no matching guidance tool or UI. See the channel-publish skill for channel authorization and plugin-only platforms.
 
 ## Presenting your work
 

@@ -161,7 +161,7 @@ export class McpHttpClient {
     const result = await this.request('initialize', {
       protocolVersion: MCP_PROTOCOL_VERSION,
       capabilities: {},
-      clientInfo: { name: 'dsh-plugin-aitoearn', version: '0.1.0' },
+      clientInfo: { name: 'dsh-plugin-aitoearn', version: '0.1.1' },
     })
     this.protocolVersion = result?.protocolVersion || MCP_PROTOCOL_VERSION
     this.initialized = true

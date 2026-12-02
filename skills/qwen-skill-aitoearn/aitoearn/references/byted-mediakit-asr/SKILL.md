@@ -23,7 +23,7 @@ Use only the MediaKit tools exposed by this environment. Do not install or run `
 
 - Subtitle-only: `asr_subtitles`
 - Full transcript: `separate_voice`, then `call_maas_proxy` with `api=doubao.asr`
-- Task status: the environment resolves submitted task IDs automatically; do not submit the same task twice.
+- Poll `get_asr_subtitles_result` for `asr_subtitles`. For fallback steps, use `get_separate_voice_result` and `get_call_maas_proxy_result` with their respective task IDs. Submit each step once.
 
 ## Subtitle-only workflow
 
