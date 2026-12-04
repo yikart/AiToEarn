@@ -1,9 +1,10 @@
-# AiToEarn MCP OAuth 连接器
+# 千问桌面版连接器安装与修复
 
-AiToEarn MCP 使用 OAuth。中国版服务器为 `https://aitoearn.cn/api/ai/agent/mcp`，国际版服务器为 `https://aitoearn.ai/api/ai/agent/mcp`。
+从用户选定的中国版或国际版开始。在千问「工作 → 连接 → 已连接的」按名称和服务地址检查已有条目。已有同站点 OAuth 条目就复用或继续认证。若条目配置有误，优先编辑该条目。保存超时先刷新检查再重试，避免重复创建。
 
-添加连接时只填写名称、HTTP 传输方式与服务器 URL。由千问在服务端 discovery 后启动登录与授权；不要添加认证请求头、环境变量、本地凭证文件或旧连接脚本。
+新安装或列表为空时，通过千问当前会话提供的连接管理能力执行创建。若当前会话没有连接管理工具而有电脑操作能力，直接操作「工作 → 连接 → ＋ 添加」的自定义 MCP 导入入口。无可用操作能力时，把生成的 JSON 交给用户导入。
 
-授权时必须请求 `mcp offline_access` scope（包含 `offline_access`），授权服务器才会签发 refresh_token 用于自动续期；缺少 `offline_access` 时 access token 过期后只能重新走交互式授权。若千问支持在连接配置或授权参数中指定 scope，应使用 `mcp offline_access`。
-
-工具未出现时，指导用户在千问的连接器界面重新连接并完成 OAuth。若没有授权入口或授权失败，说明 MCP 尚未连接并停止，不要伪造工具调用或改用静态鉴权。
+1. 中国版 MCP 地址为 `https://aitoearn.cn/api/ai/agent/mcp`，国际版为 `https://aitoearn.ai/api/ai/agent/mcp`。从所选服务的 OAuth 保护资源元数据确认授权服务器，再获取其授权服务器元数据。核对 issuer，将原始元数据保存成临时 JSON 文件。
+2. 使用该站点为千问网关回调地址注册的公开 client ID。如果没有可复用的 ID，只有在千问给出确切的回调 URI、该站点公布动态注册端点且允许注册时，按服务端声明注册公开客户端（授权码、刷新令牌、认证方式 none、作用域 mcp 和 offline_access）。缺少这些信息时报告具体缺项并停在注册步骤。不得编造 ID、猜回调地址或复用其他客户端的注册。
+3. 从技能目录执行 `python3 scripts/connector-config.py --edition cn --metadata <元数据文件> --client-id <已注册的公开ID>`，国际版使用 `--edition ai`。将标准输出完整导入千问。这个配置使用网关 Streamable HTTP 和托管 OAuth。只生成文件、把 JSON 写入应用目录或只添加 URL 都不能证明导入成功。
+4. 保存后刷新「已连接的」，核对有同站点的 AiToEarn 条目。让用户完成该条目的浏览器 OAuth 授权，再新建任务执行「列出可用的发布渠道」。分别报告连接器可见、授权和只读工具调用的实际结果；没有查证的步骤标明未验证。

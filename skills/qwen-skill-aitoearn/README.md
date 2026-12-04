@@ -26,18 +26,8 @@ Install from the local package returned by the script. Follow its README and ins
 Verify by listing my available publishing channels.
 ```
 
-## 切换中国版 / 国际版
+## 安装、修复与切换站点
 
-两个版本的授权不通用，只保留一个连接。切换步骤：
+执行包内[安装指令](安装提示词.md)。千问桌面将技能和连接器分开管理。安装技能后，继续在「工作 → 连接」导入当前站点的托管 OAuth 配置，并在「已连接的」核对条目。[连接器配置与验证步骤](aitoearn/references/mcp-connector.md)
 
-1. 在「连接」中删除当前 AiToEarn 连接，按目标版本重新添加 HTTP MCP 服务（只填名称、传输方式与 URL）：中国版 `https://aitoearn.cn/api/ai/agent/mcp`；国际版 `https://aitoearn.ai/api/ai/agent/mcp`；
-2. 对新连接**主动发起认证**，在浏览器完成 OAuth 登录；
-3. 新建会话发送「列出可用的发布渠道」验证。
-
-## 更新已有安装
-
-更新前先准备新版包并保留可恢复的旧版。检查现有 AiToEarn 连接，版本与 URL 匹配且授权有效时直接复用。旧连接使用静态认证或旧地址时，只迁移对应的 AiToEarn 条目，并按目标版本完成 OAuth。排查连接时只记录名称、URL、认证头是否存在及脱敏错误。
-
-在千问的「连接」中添加 AiToEarn HTTP MCP 服务时，只填写名称、传输方式与对应 URL；不要填写自定义请求头或静态凭证。添加后用户需要**在「连接」里对 AiToEarn 连接主动发起认证**，在浏览器完成 OAuth 登录，再新建会话验证「列出可用的发布渠道」。
-
-如果当前千问版本没有 OAuth 授权入口，必须报告连接尚不受支持，不能回退到旧鉴权方式。
+切换站点时先确认目标站点，按其注册信息建立连接并验证渠道查询。仅在确认目标连接可用后处理原站点的 AiToEarn 条目。

@@ -71,11 +71,7 @@ Finish the current request in this turn when you can. If the request is ambiguou
 
 If AiToEarn tools are missing from the session or the server returns an authorization failure, run OAuth onboarding instead of just reporting:
 
-1. Direct the user to reconnect `https://aitoearn.cn/api/ai/agent/mcp` (China) or `https://aitoearn.ai/api/ai/agent/mcp` (international) in the client connection settings.
-2. Complete the OAuth flow shown by the client. Never request, save, print, or configure a static credential.
-3. Start a new session after authorization. If no OAuth entry point is available or authorization fails, state that MCP remains unavailable and stop.
-
-When the user asks to switch between the China version and the international version, treat it as a reconnect: the two authorizations are not interchangeable. Have the user remove the current AiToEarn MCP server/connector, add the target version's URL, complete OAuth authorization again, and verify with "List my available publishing channels". Keep only one version connected at a time.
+Follow `references/mcp-connector.md` for installation, repair, or an edition switch. Create or reuse the connector in Qianwen, verify that it appears in the connected list, then have the user authorize and verify with a read-only channel listing.
 
 ## Terminology
 
