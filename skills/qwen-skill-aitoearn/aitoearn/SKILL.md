@@ -69,9 +69,7 @@ For any video creation or editing request, load `byted-basic-working-principles`
 
 Finish the current request in this turn when you can. If the request is ambiguous or a key fact is missing and you would have to guess, ask a concise clarifying question first; do not start tools on a guess. Copy you can write (title, body, captions) and optional publish settings are not key facts — generate sensible defaults yourself instead of asking. If a tool fails, take another path or say what is blocked; do not retry the same call.
 
-If AiToEarn tools are missing from the session or the server returns an authorization failure, run OAuth onboarding instead of just reporting:
-
-Follow `references/mcp-connector.md` for installation, repair, or an edition switch. Create or reuse the connector in Qianwen, verify that it appears in the connected list, then have the user authorize and verify with a read-only channel listing.
+For installation, missing tools, or an edition switch, follow `references/mcp-connector.md`. Give the user the Qianwen menu path and the URL for their selected edition. The user manually adds or reuses the connector and authorizes it. Report skill installation separately from connector setup. Verify with a fresh read-only channel listing after the user confirms the entry and authorization.
 
 ## Terminology
 
