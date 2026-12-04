@@ -17,6 +17,19 @@ metadata:
 This bundle is self-contained. Every sub-skill ships inside `references/` — read the
 one that matches the request **before** calling any tool, then follow it exactly.
 
+## MCP 自动配置失败时
+
+自动添加失败、没有写权限或重启后找不到目标连接时，立即告知用户“MCP 尚未配置成功，请手动配置”，说明失败步骤。请用户打开千问办公「扩展 → 连接器」，按包内 paste-config.json 的格式导入所选站点的条目，再选中该条目认证。
+
+回复时给出可直接填写或复制的当前站点配置：中国版为 `aitoearn-cn`、`https://aitoearn.cn/api/ai/agent/mcp`，国际版为 `aitoearn`、`https://aitoearn.ai/api/ai/agent/mcp`。仅展示用户所选版本；保留其他服务配置。已有同站点条目时直接检查启用或 OAuth 状态，避免重复添加。认证请求头留空，用户完成 OAuth 后，新开会话执行「列出可用的发布渠道」；按真实返回报告连接结果。
+
+遇到空配置或空结果时，在当前回复中说明实际看到的情况：
+
+- 连接器列表为空、缺少 AiToEarn 条目，或该条目的地址缺失、为空串或仅含空白：提示“未找到有效的 AiToEarn MCP 连接，请手动配置”，给出本客户端的操作步骤及所选站点的完整地址。无法读取配置时标为“未验证”。
+- 已有条目但工具发现完成后仍为零项：提示“AiToEarn MCP 未返回可用工具”，引导核对当前条目的地址、启用状态和 OAuth，再刷新工具或新开会话验证。发现请求报错或没有有效响应时，说明具体错误或“未收到有效响应”，并提供手动检查步骤。
+- 工具调用成功但业务列表为空：告诉用户具体哪项暂无数据，例如“已绑定渠道账号为 0”。若调用失败或返回缺少预期数据，说明结果未验证。正常的空列表无需重新配置连接器。
+
+
 ## AiToEarn MCP 工作流程
 
 遇到素材直传、草稿管理、矩阵发布、DramaBox 短剧、任务广场、推广、异步任务或其他 AiToEarn 操作，先读 [MCP 工作流程和工具索引](references/mcp-workflows.md)。在当前已授权连接中发现工具，再按返回的描述和输入 schema 调用。按平台动态生成的工具和新增工具也走这个流程。需要专门技能时继续按下面的路由加载。

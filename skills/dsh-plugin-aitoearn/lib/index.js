@@ -122,7 +122,7 @@ async function startMcp(ctx, { url, serverName, site }) {
       }
       disposers = next
       if (disposers.size === 0) {
-        log('warn', `aitoearn(${serverName}): 未发现可用工具，请完成 OAuth 授权后重试（${loginHint}）`)
+        log('warn', `aitoearn(${serverName}): 未发现可用工具，请手动核对连接地址、插件启用状态和 OAuth 授权后重试（${loginHint}）`)
       } else {
         log('info', `aitoearn(${serverName}): ${disposers.size} 个工具已就绪（${reason}）`)
       }
