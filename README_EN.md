@@ -89,7 +89,7 @@ Follow this client’s connection guide to switch AiToEarn to the International 
 Follow this client’s connection guide to switch AiToEarn to the China edition (use --edition cn if running the installer). Keep only the AiToEarn connection for https://aitoearn.cn/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
 ```
 
-[Installation and OAuth](https://docs.aitoearn.ai/en/use/installer-pack) · [Codex China DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
+[Frequently asked questions](https://docs.aitoearn.ai/en/use/installer-pack#faq)
 
 ---
 

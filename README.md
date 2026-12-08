@@ -89,7 +89,7 @@ Codex、Claude Code、DeepSeek Harness 和豆包使用专用包。其他 AI 助�
 请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
 ```
 
-[安装与授权](https://docs.aitoearn.ai/zh/use/installer-pack) · [Codex 中国版 DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
+[常见问题指南](https://docs.aitoearn.ai/zh/use/installer-pack#常见问题)
 
 ***
 

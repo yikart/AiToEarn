@@ -89,7 +89,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリ�
 このクライアントの接続ガイドに従って AiToEarn を中国版に切り替えてください（インストールスクリプトを使う場合は --edition cn を指定）。AiToEarn の接続は https://aitoearn.cn/api/ai/agent/mcp だけを有効にしてください。OAuth 認証が必要なら、今回の認証リンクを送ってください。認証後、実際の接続先 URL を確認し、list_channel_platforms を呼び出して投稿先を一覧表示してください。
 ```
 
-[インストールと OAuth 認証](https://docs.aitoearn.ai/en/use/installer-pack) · [Codex 中国版の DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
+[よくある質問（英語）](https://docs.aitoearn.ai/en/use/installer-pack#faq)
 
 ---
 
