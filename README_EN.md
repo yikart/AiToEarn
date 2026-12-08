@@ -39,14 +39,11 @@ If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoe
 Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
 
-<details>
-<summary>Install the International edition</summary>
+**International**
 
 ```text
 Install the AiToEarn International edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn at https://aitoearn.ai/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
-
-</details>
 
 </details>
 
@@ -59,14 +56,11 @@ Install the AiToEarn International edition for my Codex. Run the installer at ht
 Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
-<details>
-<summary>Install the International edition</summary>
+**International**
 
 ```text
 Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition ai to install AiToEarn (aitoearn.ai) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
-
-</details>
 
 </details>
 
@@ -75,14 +69,17 @@ Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --
 
 If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for `aitoearn` in the app’s Plugin Market and select Install.
 
-<details>
-<summary>Install the International edition</summary>
+**China (default)**
+
+```text
+Install AiToEarn for the China site from the DeepSeek Harness plugin market. Follow its connection guide to authorize with aitoearn login, verify the endpoint, and call list_channel_platforms. The endpoint is https://aitoearn.cn/api/ai/agent/mcp
+```
+
+**International**
 
 ```text
 Install AiToEarn from the DeepSeek Harness plugin market and configure the plugin for the International site (site: ai) using its connection guide. Authorize with aitoearn login --site ai, verify the endpoint, and call list_channel_platforms. The endpoint is https://aitoearn.ai/api/ai/agent/mcp
 ```
-
-</details>
 
 </details>
 
@@ -104,14 +101,11 @@ In Experts, search for `aitoearn` and open “自媒体运营增长变现专家�
 Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn, then follow the returned instructions to install the shared skill, connect to aitoearn.cn, and list publishing channels after authorization.
 ```
 
-<details>
-<summary>Install the International edition</summary>
+**International**
 
 ```text
 Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition ai, then follow the returned instructions to install the shared skill, connect to aitoearn.ai, and list publishing channels after authorization.
 ```
-
-</details>
 
 </details>
 

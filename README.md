@@ -39,14 +39,11 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
 ```
 
-<details>
-<summary>首次安装国际版</summary>
+**国际版**
 
 ```text
 请给我的 Codex 安装 AiToEarn 国际版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition ai，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn 并连接到 https://aitoearn.ai/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
 ```
-
-</details>
 
 </details>
 
@@ -59,14 +56,11 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition cn 为 豆包 安装 AiToEarn（aitoearn.cn），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
-<details>
-<summary>首次安装国际版</summary>
+**国际版**
 
 ```text
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition ai 为 豆包 安装 AiToEarn（aitoearn.ai），并按包内连接指南引导我授权和验证发布渠道。
 ```
-
-</details>
 
 </details>
 
@@ -75,14 +69,17 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 
 如果还没有插件市场，先在 DeepSeek Harness 对话框发送「帮我安装并启用 npm 插件 dshmarket」。然后在客户端的「插件市场」搜索 `aitoearn` 并安装。
 
-<details>
-<summary>首次安装国际版</summary>
+**中国版（默认）**
+
+```text
+请通过 DeepSeek Harness 插件市场安装 AiToEarn 中国版，并按包内连接指南用 aitoearn login 完成授权。核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.cn/api/ai/agent/mcp
+```
+
+**国际版**
 
 ```text
 请通过 DeepSeek Harness 插件市场安装 AiToEarn，并按包内连接指南将此插件配置为国际站（site: ai）。用 aitoearn login --site ai 完成授权，核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.ai/api/ai/agent/mcp
 ```
-
-</details>
 
 </details>
 
@@ -104,14 +101,11 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition cn，按返回的 instructions 安装通用技能、连接 aitoearn.cn 并在授权后列出发布渠道。
 ```
 
-<details>
-<summary>首次安装国际版</summary>
+**国际版**
 
 ```text
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition ai，按返回的 instructions 安装通用技能、连接 aitoearn.ai 并在授权后列出发布渠道。
 ```
-
-</details>
 
 </details>
 
