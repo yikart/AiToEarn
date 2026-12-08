@@ -67,7 +67,7 @@ Douyin uses `CompletionStrategy.UserHandoff`. After publish, a task may enter `W
 1. `get_channel_publish_record` with `{ flowId }` (or `{ taskId }`) from the `ChannelPublishFlow` result to obtain `ChannelPublishRecord.id` as `recordId`. The publish tools return `flowId` + `tasks[].id(taskId)` only — `recordId` is not returned directly.
 2. `get_channel_publish_user_action { recordId }` to fetch `schemeUrl/shortLink/expiresAt/qrImageUrl`. The QR image is generated and uploaded agent-side (`qrcode` + `AssetsService.uploadFromBuffer` → `qrImageUrl` httpUrl) for frontend rendering. Never render raw `qrText`.
 
-After step 2, **echo the QR URL in the conversation** as clickable `shortLink` + `schemeUrl` text plus `expiresAt`, and let frontend render `qrImageUrl`. Tell the user to scan with the Douyin App or tap the link before expiry. Continue polling `get_channel_publish_record` until `Published` / `Failed`.
+After step 2, **echo the QR URL in the conversation** as clickable `shortLink` + `schemeUrl` text plus `expiresAt`, and let frontend render `qrImageUrl`. Tell the user to scan with the Douyin App or tap the link before expiry. Poll the same record at reasonable intervals. Stop immediately on Published (1), Failed (-1), or Canceled (9) and report the returned outcome. Cancellation ends this publish request. If the link expires while the record still requires user action, report the last verified status and the expired handoff. A timeout alone leaves the outcome unverified.
 
 ## Workflow
 
@@ -78,4 +78,4 @@ After step 2, **echo the QR URL in the conversation** as clickable `shortLink` +
 5. Use `get_channel_publish_record` to verify status. For Douyin `WaitingForUserAction`, use `get_channel_publish_user_action` with the resolved record ID, surface the returned QR/link and expiry, and keep the status pending until the record confirms completion.
 6. Use the relevant task tool for immediate publication, rescheduling, cancellation or supported updates.
 
-Failed or canceled Publish Tasks are not retried. Create a new Publish Flow to publish again.
+A failed or canceled task ends the current publish attempt. Create a new Publish Flow only when the user requests another attempt.

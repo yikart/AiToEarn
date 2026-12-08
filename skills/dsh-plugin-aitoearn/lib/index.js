@@ -8,9 +8,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createTokenProvider, McpAuthError, McpHttpClient } from './mcp.js'
+import { CONNECTION_HELP_TOOL, createTokenProvider, McpAuthError, McpHttpClient } from './mcp.js'
 import { storeMtimeMs, SITES, DEFAULT_MCP_PATH } from './oauth.js'
-import { syncTools } from './tool-bridge.js'
+import { publicToolName, syncTools } from './tool-bridge.js'
 
 const PROVIDER_NAME = 'aitoearn-plugin'
 const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -123,6 +123,8 @@ async function startMcp(ctx, { url, serverName, site }) {
       disposers = next
       if (disposers.size === 0) {
         log('warn', `aitoearn(${serverName}): 未发现可用工具，请手动核对连接地址、插件启用状态和 OAuth 授权后重试（${loginHint}）`)
+      } else if (disposers.size === 1 && disposers.has(publicToolName(serverName, CONNECTION_HELP_TOOL))) {
+        log('warn', `aitoearn(${serverName}): 仅发现连接诊断工具，请核对所选站点和 OAuth 授权后重试（${loginHint}）`)
       } else {
         log('info', `aitoearn(${serverName}): ${disposers.size} 个工具已就绪（${reason}）`)
       }

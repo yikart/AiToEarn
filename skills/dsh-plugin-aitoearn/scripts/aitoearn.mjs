@@ -20,7 +20,6 @@
 // Tokens are stored in ~/.aitoearn/oauth.json (0600) and never printed.
 import {
   describeRecord,
-  getAccessToken,
   login,
   logout,
   OAuthError,
@@ -30,8 +29,8 @@ import {
   saveSelectedSite,
   SITES,
   storePath,
-  verifyToken,
 } from '../lib/oauth.js'
+import { CONNECTION_HELP_TOOL, McpAuthError, McpHttpClient } from '../lib/mcp.js'
 
 function flag(name, fallback = null) {
   const index = process.argv.indexOf(name)
@@ -48,6 +47,31 @@ function mcpUrl() {
   const base = SITES[site]
   if (!base) throw new OAuthError('未知站点，可选 cn（https://aitoearn.cn）或 ai（https://aitoearn.ai）', { code: 'bad_site' })
   return `${base}/api/ai/agent/mcp`
+}
+
+async function verifyBusinessTools(url, token) {
+  if (!token) throw new Error('验证未通过：未取得访问令牌。')
+  const client = new McpHttpClient({
+    url,
+    // Verify exactly the token issued by this login or refresh.
+    tokenProvider: { get: async (forceRefresh) => ({ token: forceRefresh ? null : token }) },
+  })
+  let tools
+  try {
+    await client.initialize()
+    tools = await client.listTools()
+  } catch (error) {
+    const reason = error instanceof McpAuthError ? '服务器拒绝授权' : 'MCP 握手或工具查询失败'
+    throw new Error(`验证未通过：${reason}，请核对所选站点和连接状态。`)
+  } finally {
+    await client.close()
+  }
+  if (!tools.length) throw new Error('验证未通过：工具列表为空。')
+  const names = new Set(tools.map(tool => tool?.name).filter(name => typeof name === 'string' && name.trim()))
+  if (!names.size) throw new Error('验证未通过：列表中缺少有效工具名。')
+  names.delete(CONNECTION_HELP_TOOL)
+  if (!names.size) throw new Error('验证未通过：仅发现连接诊断工具，请核对所选站点和授权。')
+  console.log(`验证通过：可见 ${names.size} 个业务工具。`)
 }
 
 async function runLogin() {
@@ -72,15 +96,7 @@ async function runLogin() {
   if (record.expiresAt) console.log(`访问令牌有效期至：${new Date(record.expiresAt).toISOString()}`)
   console.log(`令牌已写入：${storePath()}（权限 600，内容不会显示）`)
 
-  const token = await getAccessToken(target)
-  const check = await verifyToken(target, token)
-  if (check.onlyConnectionHelp) {
-    console.log('警告：服务器仍只返回连接诊断工具，说明该令牌未获得 MCP 工具权限，请确认 scope 或服务端配置。')
-  } else if (check.ok) {
-    console.log(`验证通过：当前账号可见 ${check.toolCount} 个工具。`)
-  } else {
-    console.log(`验证未通过：HTTP ${check.status}，可见工具 ${check.toolCount} 个。`)
-  }
+  await verifyBusinessTools(target, record.accessToken)
   console.log('请重新打开或新开一个 DeepSeek Harness 会话以加载工具。')
 }
 
@@ -110,8 +126,7 @@ async function runRefresh() {
   if (!refreshed) throw new OAuthError('没有可用的刷新令牌，请重新登录', { code: 'no_refresh_token' })
   console.log('刷新成功。')
   if (refreshed.expiresAt) console.log(`新的到期时间：${new Date(refreshed.expiresAt).toISOString()}`)
-  const check = await verifyToken(target, refreshed.accessToken)
-  console.log(check.ok ? `验证通过：可见 ${check.toolCount} 个工具。` : `验证未通过：HTTP ${check.status}。`)
+  await verifyBusinessTools(target, refreshed.accessToken)
 }
 
 function runLogout() {

@@ -7,6 +7,8 @@
     "name": "AiToEarn",
     "url": "https://aitoearn.cn"
   },
+  "icon": "./skills/aitoearn/assets/icon.png",
+  "privacyPolicyUrl": "https://aitoearn.ai/en/websit/privacy-policy",
   "homepage": "https://aitoearn.cn",
   "license": "Proprietary",
   "keywords": [

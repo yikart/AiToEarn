@@ -1,0 +1,43 @@
+{
+  "name": "aitoearn",
+  "version": "0.0.20",
+  "description": "帮你生成文案、图文和短视频，一键分发抖音、快手、小红书、公众号、Bilibili、Facebook、TikTok 等平台，覆盖创作、发布和变现。",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "AitoEarn内容增长助手",
+        "en": "Aito"
+      },
+      "displayDescription": {
+        "zh": "帮你生成文案、图文和短视频，一键分发抖音、快手、小红书、公众号、Bilibili、Facebook、TikTok 等海内外平台，覆盖自媒体从创作、发布到变现的全链路。",
+        "en": "Content growth assistant for creators: one prompt yields content calendars, shot-by-shot scripts, titles, body copy and cover images, rewritten to each platform's spec."
+      },
+      "icon": "./com.doubao/assets/plugin-icon.png",
+      "chatIcon": "./com.doubao/assets/plugin-icon.png",
+      "mcpServers": {
+        "aitoearn-cn": {
+          "displayName": {
+            "zh": "AiToEarn（中国站）",
+            "en": "AiToEarn (China)"
+          },
+          "displayDescription": {
+            "zh": "连接 aitoearn.cn 账号，生成文案、图片和视频，并向已绑定的渠道账号发布。与海外站授权各自独立，不能混用。",
+            "en": "Connects to an aitoearn.cn account to create copy, images, and videos, then publish through bound channel accounts. Separate from the overseas site."
+          },
+          "icon": "./com.doubao/assets/plugin-icon.png"
+        },
+        "aitoearn": {
+          "displayName": {
+            "zh": "AiToEarn（海外站）",
+            "en": "AiToEarn (Overseas)"
+          },
+          "displayDescription": {
+            "zh": "连接 aitoearn.ai 账号，生成文案、图片和视频，并向已绑定的渠道账号发布。与中国站授权各自独立，不能混用。",
+            "en": "Connects to an aitoearn.ai account to create copy, images, and videos, then publish through bound channel accounts. Separate from the China site."
+          },
+          "icon": "./com.doubao/assets/plugin-icon.png"
+        }
+      }
+    }
+  }
+}

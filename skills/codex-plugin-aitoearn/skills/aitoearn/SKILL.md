@@ -7,7 +7,7 @@ description: >-
   覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。
 license: Proprietary
 metadata:
-  version: 0.0.7
+  version: 0.0.11
   author: AiToEarn (support@aitoearn.ai)
   homepage: https://aitoearn.ai
 ---
@@ -17,18 +17,7 @@ metadata:
 This bundle is self-contained. Every sub-skill ships inside `references/` — read the
 one that matches the request **before** calling any tool, then follow it exactly.
 
-## MCP 自动配置失败时
-
-自动添加失败、没有写权限或重启后找不到目标连接时，立即告知用户“MCP 尚未配置成功，请手动配置”，说明失败步骤。请用户在终端运行 `codex mcp add <名称> --url <URL>`。如需登录，中国版使用 `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes offline_access,mcp`，国际版使用 `codex mcp login aitoearn --scopes offline_access,mcp`。
-
-回复时给出可直接填写或复制的当前站点配置：中国版为 `aitoearn-cn`、`https://aitoearn.cn/api/ai/agent/mcp`，国际版为 `aitoearn`、`https://aitoearn.ai/api/ai/agent/mcp`。仅展示用户所选版本；保留其他服务配置。已有同站点条目时直接检查启用或 OAuth 状态，避免重复添加。认证请求头留空，用户完成 OAuth 后，新开会话执行「列出可用的发布渠道」；按真实返回报告连接结果。
-
-遇到空配置或空结果时，在当前回复中说明实际看到的情况：
-
-- 连接器列表为空、缺少 AiToEarn 条目，或该条目的地址缺失、为空串或仅含空白：提示“未找到有效的 AiToEarn MCP 连接，请手动配置”，给出本客户端的操作步骤及所选站点的完整地址。无法读取配置时标为“未验证”。
-- 已有条目但工具发现完成后仍为零项：提示“AiToEarn MCP 未返回可用工具”，引导核对当前条目的地址、启用状态和 OAuth，再刷新工具或新开会话验证。发现请求报错或没有有效响应时，说明具体错误或“未收到有效响应”，并提供手动检查步骤。
-- 工具调用成功但业务列表为空：告诉用户具体哪项暂无数据，例如“已绑定渠道账号为 0”。若调用失败或返回缺少预期数据，说明结果未验证。正常的空列表无需重新配置连接器。
-
+安装、更新、切换站点、连接或授权失败、工具缺失或返回空列表时，按[连接指南](references/mcp-connector.md)处理。
 
 ## AiToEarn MCP 工作流程
 
@@ -75,16 +64,12 @@ Codex 中 MCP 工具带服务器前缀（如 `mcp__aitoearn-cn__generate_image`�
 ## Core Rules
 
 1. Use the user's language.
-2. Execute tools sequentially (never concurrently); report progress for long operations.
-3. Tools are only available when the current session actually lists them. If a needed tool is missing, follow the MCP onboarding below; if it remains unavailable, say so. Do not pretend to run it and do not invent a substitute API.
+2. Run dependent calls and changes to the same project or publish task in order. When both frame extraction and speech recognition are needed for the same source, start them concurrently in small batches after checking the site, authorization, and any required cost approval. Reuse each submitted task ID. Report progress for long operations.
+3. Tools are only available when the current session actually lists them. If a needed tool is missing, follow the connection guide; if it remains unavailable, say so. Do not pretend to run it and do not invent a substitute API.
 
 ## How you work
 
 Finish the current request in this turn when you can. If the request is ambiguous or a key fact is missing and you would have to guess, ask a concise clarifying question first; do not start tools on a guess. Copy you can write (title, body, captions) and optional publish settings are not key facts — generate sensible defaults yourself instead of asking. If a tool fails, take another path or say what is blocked; do not retry the same call.
-
-If AiToEarn tools are missing from the session or the server returns an authorization failure, read `references/mcp-connector.md` and run its automatic MCP onboarding before reporting that tools are unavailable. When shell access, the Codex CLI, and the required permissions are available, do not merely hand registration or reconnect commands to the user.
-
-Use the same reference when the user asks to install, reinstall, or switch between the China and international versions. Reuse a matching connection, never overwrite a conflicting one silently, and do not repeat valid OAuth authorization. When switching versions, keep only one AiToEarn version connected and authorize the target version again; the two authorizations are not interchangeable.
 
 ## Terminology
 
@@ -94,7 +79,7 @@ In Chinese output, the AiToEarn app page where users add and authorize platform 
 
 ## Publishing
 
-Limits come from `get_channel_platform` / `list_channel_platforms`, not from memory. Failed or canceled publish tasks are not retried; create a new publish flow. Never fall back to browser tools when a publish tool fails.
+Limits come from `get_channel_platform` / `list_channel_platforms`, not from memory. Report failed and canceled publish tasks as terminal. Start a new flow only when the user requests a new attempt. Never fall back to browser tools when a publish tool fails.
 
 ## Content Safety
 

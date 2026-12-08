@@ -10,6 +10,7 @@ import { getAccessToken } from './oauth.js'
 
 const LOGIN_SCRIPT = join(dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'aitoearn.mjs')
 
+export const CONNECTION_HELP_TOOL = 'aitoearn_connection_help'
 export const MCP_PROTOCOL_VERSION = '2025-06-18'
 const DEFAULT_TIMEOUT_MS = 60_000
 
@@ -170,6 +171,7 @@ export class McpHttpClient {
 
   async listTools() {
     const tools = []
+    const cursors = new Set()
     let cursor
     do {
       const result = await this.request('tools/list', cursor === undefined ? {} : { cursor })
@@ -178,6 +180,12 @@ export class McpHttpClient {
       }
       tools.push(...result.tools)
       cursor = result.nextCursor
+      if (cursor) {
+        if (typeof cursor !== 'string' || cursors.has(cursor)) {
+          throw new McpRequestError('AiToEarn MCP 返回的分页游标无效或重复')
+        }
+        cursors.add(cursor)
+      }
     } while (cursor)
     return tools
   }

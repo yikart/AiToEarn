@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aitoearn-cn": {
+      "type": "streamable-http",
+      "url": "https://aitoearn.cn/api/ai/agent/mcp"
+    },
+    "aitoearn": {
+      "type": "streamable-http",
+      "url": "https://aitoearn.ai/api/ai/agent/mcp"
+    }
+  }
+}

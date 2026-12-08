@@ -26,7 +26,9 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Choose a client and edition. Expand **Install prompt** and copy it into the client’s chat.
+Codex, Claude Code, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). Choose your client and account region below, then send the matching prompt to your assistant.
+
+If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
 <table>
 <thead>
@@ -39,13 +41,7 @@ Choose a client and edition. Expand **Install prompt** and copy it into the clie
 <summary>Install prompt</summary>
 
 ```text
-Install the AiToEarn Codex plugin for China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client codex --edition cn
-Register the returned marketplace_root as a local marketplace.
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
 
 </details></td>
@@ -53,29 +49,18 @@ Verify by listing my available publishing channels.
 <summary>Install prompt</summary>
 
 ```text
-Install the AiToEarn Codex plugin for International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client codex --edition ai
-Register the returned marketplace_root as a local marketplace.
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Install the AiToEarn International edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn at https://aitoearn.ai/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
 
 </details></td>
 </tr>
 <tr>
-<th>Trae</th>
+<th>Claude Code</th>
 <td><details>
 <summary>Install prompt</summary>
 
 ```text
-Install AiToEarn: China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client trae --edition cn
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition cn to install AiToEarn (aitoearn.cn) for Claude Code, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
 </details></td>
@@ -83,12 +68,7 @@ Verify by listing my available publishing channels.
 <summary>Install prompt</summary>
 
 ```text
-Install AiToEarn: International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client trae --edition ai
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition ai to install AiToEarn (aitoearn.ai) for Claude Code, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
 </details></td>
@@ -99,12 +79,7 @@ Verify by listing my available publishing channels.
 <summary>Install prompt</summary>
 
 ```text
-Install AiToEarn: China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client doubao --edition cn
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
 </details></td>
@@ -112,99 +87,7 @@ Verify by listing my available publishing channels.
 <summary>Install prompt</summary>
 
 ```text
-Install AiToEarn: International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client doubao --edition ai
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-</tr>
-<tr>
-<th>Qwen</th>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client qwen --edition cn
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client qwen --edition ai
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-</tr>
-<tr>
-<th>Qwen Work</th>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client qwenwork --edition cn
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client qwenwork --edition ai
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-</tr>
-<tr>
-<th>Kimi Work</th>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: China (aitoearn.cn).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client kimi --edition cn
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
-```
-
-</details></td>
-<td><details>
-<summary>Install prompt</summary>
-
-```text
-Install AiToEarn: International (aitoearn.ai).
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-Save the page’s Python code block unchanged as a .py file.
-Run with Python 3: --client kimi --edition ai
-Install from the local package and complete OAuth.
-Verify by listing my available publishing channels.
+Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition ai to install AiToEarn (aitoearn.ai) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
 </details></td>
@@ -214,15 +97,42 @@ Verify by listing my available publishing channels.
 <td colspan="2">If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for <code>aitoearn</code> in the app’s Plugin Market and select Install.</td>
 </tr>
 <tr>
-<th>WorkBuddy</th>
-<td colspan="2">In Experts, search for <code>aitoearn</code> and open “自媒体运营增长变现专家” to start. No installation required.
-<details><summary>Expert screenshot</summary>
-<img src="assets/workbuddy-expert.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width="400">
-</details>
-</td>
+<th>Other AI assistants<br><a href="skills/aitoearn/">aitoearn/</a></th>
+<td><details>
+<summary>Install prompt</summary>
+
+```text
+Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn, then follow the returned instructions to install the shared skill, connect to aitoearn.cn, and list publishing channels after authorization.
+```
+
+</details></td>
+<td><details>
+<summary>Install prompt</summary>
+
+```text
+Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition ai, then follow the returned instructions to install the shared skill, connect to aitoearn.ai, and list publishing channels after authorization.
+```
+
+</details></td>
 </tr>
 </tbody>
 </table>
+
+### Switch between China and International editions
+
+Each site has its own authorization. Send the matching prompt to the assistant where AiToEarn is installed.
+
+**China → International**
+
+```text
+Follow this client’s connection guide to switch AiToEarn to the International edition (use --edition ai if running the installer). Keep only the AiToEarn connection for https://aitoearn.ai/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
+```
+
+**International → China**
+
+```text
+Follow this client’s connection guide to switch AiToEarn to the China edition (use --edition cn if running the installer). Keep only the AiToEarn connection for https://aitoearn.cn/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
+```
 
 [Installation and OAuth](https://docs.aitoearn.ai/en/use/installer-pack) · [Codex China DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
 

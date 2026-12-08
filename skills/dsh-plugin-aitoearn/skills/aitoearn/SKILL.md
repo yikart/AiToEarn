@@ -3,7 +3,8 @@ name: aitoearn
 description: >-
   全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。
   当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。
-  通过 OAuth（授权码 + PKCE，设备码兜底）授权后依赖 AiToEarn MCP 提供生成与发布工具；工具未连接时如实告知用户完成 OAuth 授权的方法，不虚构工具调用。
+  通过 OAuth（设备码或授权码 + PKCE）授权后依赖 AiToEarn MCP 提供生成与发布工具；工具未连接时如实告知用户完成 OAuth 授权的方法，不虚构工具调用。
+  也用于安装、更新、切换站点及连接授权排查。
   覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。
 license: MIT
 metadata:
@@ -17,18 +18,7 @@ metadata:
 This bundle is self-contained. Every sub-skill ships inside `references/` — read the
 one that matches the request **before** calling any tool, then follow it exactly.
 
-## MCP 自动配置失败时
-
-自动添加失败、没有写权限或重启后找不到目标连接时，立即告知用户“MCP 尚未配置成功，请手动配置”，说明失败步骤。请用户在当前 DeepSeek Harness profile 的 cordis.patch.yml 中合并包内同名文件的插件条目，将 config.site 设为 cn 或 ai；若该条目已有 config.url，核对它与所选站点一致。重启 Harness，用该 profile 已安装的 aitoearn login 完成授权，国际版追加 --site ai。给出当前安装实际使用的文件路径和登录命令。
-
-回复时给出可直接填写或复制的当前站点配置：桥接沿用包内 serverName（默认 aitoearn）。中国版为 `https://aitoearn.cn/api/ai/agent/mcp`，国际版为 `https://aitoearn.ai/api/ai/agent/mcp`。仅展示用户所选版本；保留其他服务配置。已有同站点条目时直接检查启用或 OAuth 状态，避免重复添加。认证请求头留空，用户完成 OAuth 后，新开会话执行「列出可用的发布渠道」；按真实返回报告连接结果。
-
-遇到空配置或空结果时，在当前回复中说明实际看到的情况：
-
-- 连接器列表为空、缺少 AiToEarn 条目，或该条目的地址缺失、为空串或仅含空白：提示“未找到有效的 AiToEarn MCP 连接，请手动配置”，给出本客户端的操作步骤及所选站点的完整地址。无法读取配置时标为“未验证”。
-- 已有条目但工具发现完成后仍为零项：提示“AiToEarn MCP 未返回可用工具”，引导核对当前条目的地址、启用状态和 OAuth，再刷新工具或新开会话验证。发现请求报错或没有有效响应时，说明具体错误或“未收到有效响应”，并提供手动检查步骤。
-- 工具调用成功但业务列表为空：告诉用户具体哪项暂无数据，例如“已绑定渠道账号为 0”。若调用失败或返回缺少预期数据，说明结果未验证。正常的空列表无需重新配置连接器。
-
+安装、更新、切换站点、连接或授权失败、工具缺失或返回空列表时，按[连接指南](references/mcp-connector.md)处理。
 
 ## AiToEarn MCP 工作流程
 
@@ -81,15 +71,6 @@ MCP 工具带服务器前缀 `mcp__aitoearn__`（如 `mcp__aitoearn__generate_im
 ## How you work
 
 Finish the current request in this turn when you can. If the request is ambiguous or a key fact is missing and you would have to guess, ask a concise clarifying question first; do not start tools on a guess. Copy you can write (title, body, captions) and optional publish settings are not key facts — generate sensible defaults yourself instead of asking. If a tool fails, take another path or say what is blocked; do not retry the same call.
-
-If AiToEarn tools (e.g. `call_maas_proxy`, `list_channel_platforms`) are missing from the session, or a call fails with `-32001` (missing/expired credential), run interactive OAuth onboarding instead of just reporting:
-
-1. Tell the user that the AiToEarn MCP connection has not been authorized yet and that a browser OAuth authorization is required. The default site is https://aitoearn.cn. The overseas site is https://aitoearn.ai. The two authorizations are not interchangeable.
-2. Run the installed package's `aitoearn login`. After `dsh plugin add`, the binary is `~/.dsh/profiles/<profile>/node_modules/.bin/aitoearn` — use the same `<profile>` the user installed into (`web` for `dsh web`). A manual copy may instead be `node ~/.dsh/plugins/dsh-plugin-aitoearn/scripts/aitoearn.mjs login`. Use a path that exists; do not assume the plugins directory. Login defaults to the China site. Add `--site ai` for the overseas site. It discovers the authorization server, registers a public client when needed, and either prints a device code or opens a browser for authorization code + PKCE. Tokens are stored in `~/.aitoearn/oauth.json` (chmod 600) and refreshed automatically; the token is never printed.
-3. Relay the printed authorization URL / user code to the user in plain text and wait for them to finish in the browser. On success, ask the user to open a new DeepSeek Harness session; the plugin also notices the new credential and re-syncs tools without reinstalling. On failure, relay the script's diagnosis (no OAuth metadata vs client registration vs network) and never print tokens.
-4. If the deployment has not enabled OAuth yet, tell the user that OAuth is not available and ask them to check the server configuration or provide authorization endpoints via `AITOEARN_OAUTH_*` environment variables.
-
-To switch between the China version and the international version: the two authorizations are not interchangeable. Run `aitoearn logout`, then `aitoearn login` for the China version or `aitoearn login --site ai` for the international version, and verify with "List my available publishing channels" in a new session.
 
 ## Terminology
 

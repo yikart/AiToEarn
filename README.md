@@ -26,7 +26,9 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 ## AI 助手插件
 
-选择客户端和版本，展开「安装提示词」，复制到该客户端的对话框。
+Codex、Claude Code、DeepSeek Harness 和豆包使用专用包。其他 AI 助手共用[通用技能](skills/aitoearn/)。在下表选择客户端和账号所在站点，将对应提示词发给助手。
+
+没有技能导入入口时，可把 [SKILL.md](skills/aitoearn/SKILL.md) 上传或粘贴到聊天中，再按任务补充[参考指南](skills/aitoearn/references/)。写稿和规划可直接进行；调用 AiToEarn 工具需要 MCP 和 OAuth 授权。
 
 <table>
 <thead>
@@ -39,12 +41,7 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 <summary>安装提示词</summary>
 
 ```text
-帮我在 Codex 安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client codex --edition cn
-用返回的 marketplace_root 注册 Codex 本地市场。
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
 ```
 
 </details></td>
@@ -52,27 +49,18 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 <summary>安装提示词</summary>
 
 ```text
-帮我在 Codex 安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client codex --edition ai
-用返回的 marketplace_root 注册 Codex 本地市场。
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请给我的 Codex 安装 AiToEarn 国际版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition ai，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn 并连接到 https://aitoearn.ai/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
 ```
 
 </details></td>
 </tr>
 <tr>
-<th>Trae</th>
+<th>Claude Code</th>
 <td><details>
 <summary>安装提示词</summary>
 
 ```text
-帮我安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client trae --edition cn
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition cn 为 Claude Code 安装 AiToEarn（aitoearn.cn），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
 </details></td>
@@ -80,11 +68,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 <summary>安装提示词</summary>
 
 ```text
-帮我安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client trae --edition ai
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition ai 为 Claude Code 安装 AiToEarn（aitoearn.ai），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
 </details></td>
@@ -95,11 +79,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 <summary>安装提示词</summary>
 
 ```text
-帮我安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client doubao --edition cn
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition cn 为 豆包 安装 AiToEarn（aitoearn.cn），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
 </details></td>
@@ -107,92 +87,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 <summary>安装提示词</summary>
 
 ```text
-帮我安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client doubao --edition ai
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-</tr>
-<tr>
-<th>千问</th>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client qwen --edition cn
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client qwen --edition ai
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-</tr>
-<tr>
-<th>千问办公</th>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client qwenwork --edition cn
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client qwenwork --edition ai
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-</tr>
-<tr>
-<th>Kimi Work</th>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（中国版 aitoearn.cn）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client kimi --edition cn
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
-```
-
-</details></td>
-<td><details>
-<summary>安装提示词</summary>
-
-```text
-帮我安装 AiToEarn（国际版 aitoearn.ai）。
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
-把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
---client kimi --edition ai
-按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition ai 为 豆包 安装 AiToEarn（aitoearn.ai），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
 </details></td>
@@ -202,15 +97,42 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
 <td colspan="2">如果还没有插件市场，先在 DeepSeek Harness 对话框发送「帮我安装并启用 npm 插件 dshmarket」。然后在客户端的「插件市场」搜索 <code>aitoearn</code> 并安装。</td>
 </tr>
 <tr>
-<th>WorkBuddy</th>
-<td colspan="2">在「专家」页搜索 <code>aitoearn</code>，打开「自媒体运营增长变现专家」即可使用，无需安装。
-<details><summary>专家截图</summary>
-<img src="assets/workbuddy-expert.png" alt="WorkBuddy 官方专家「自媒体运营增长变现专家」" width="400">
-</details>
-</td>
+<th>其他 AI 助手<br><a href="skills/aitoearn/">aitoearn/</a></th>
+<td><details>
+<summary>安装提示词</summary>
+
+```text
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition cn，按返回的 instructions 安装通用技能、连接 aitoearn.cn 并在授权后列出发布渠道。
+```
+
+</details></td>
+<td><details>
+<summary>安装提示词</summary>
+
+```text
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition ai，按返回的 instructions 安装通用技能、连接 aitoearn.ai 并在授权后列出发布渠道。
+```
+
+</details></td>
 </tr>
 </tbody>
 </table>
+
+### 切换中国版和国际版
+
+两个站点分别授权。在已安装 AiToEarn 的助手中发送对应提示词。
+
+**中国版 → 国际版**
+
+```text
+请按当前客户端的连接指南将 AiToEarn 切换到国际版（使用安装脚本时传 --edition ai），只启用目标站点的 AiToEarn 连接 https://aitoearn.ai/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
+```
+
+**国际版 → 中国版**
+
+```text
+请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
+```
 
 [安装与授权](https://docs.aitoearn.ai/zh/use/installer-pack) · [Codex 中国版 DCR](skills/codex-plugin-aitoearn/README.md#oauth-mcp-配置与授权)
 
