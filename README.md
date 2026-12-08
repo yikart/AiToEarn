@@ -26,7 +26,7 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 ## AI 助手插件
 
-Codex、DeepSeek Harness 和豆包使用专用包。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。如需使用国际站，请使用下方[切换站点](#切换中国版和国际版)的提示词。
+Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内置专家。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。如需使用国际站，请使用下方[切换站点](#切换中国版和国际版)的提示词。
 
 没有技能导入入口时，可把 [SKILL.md](skills/aitoearn/SKILL.md) 上传或粘贴到聊天中，再按任务补充[参考指南](skills/aitoearn/references/)。写稿和规划可直接进行；调用 AiToEarn 工具需要 MCP 和 OAuth 授权。
 
@@ -52,6 +52,15 @@ Codex、DeepSeek Harness 和豆包使用专用包。其他 AI 助手共用[通�
 <summary>DeepSeek Harness</summary>
 
 如果还没有插件市场，先在 DeepSeek Harness 对话框发送「帮我安装并启用 npm 插件 dshmarket」。然后在客户端的「插件市场」搜索 `aitoearn` 并安装。
+
+</details>
+
+<details>
+<summary>WorkBuddy</summary>
+
+在「专家」页搜索 `aitoearn`，打开「自媒体运营增长变现专家」即可使用，无需安装。
+
+<img src="assets/workbuddy-expert.png" alt="WorkBuddy 官方专家「自媒体运营增长变现专家」" width="400">
 
 </details>
 

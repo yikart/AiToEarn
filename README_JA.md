@@ -26,7 +26,7 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 ## AI アシスタントプラグイン
 
-Codex、DeepSeek Harness、豆包には専用パッケージがあります。その他の AI アシスタントは[共通スキル](skills/aitoearn/)を使用します。クライアント名を開くと、インストール用プロンプトをコピーできます。既定の接続先は中国サイトです。[インストールガイド（英語）](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client)ではタブでクライアントを選べます。国際サイトを利用する場合は、下の[サイト切り替え用プロンプト](#中国版と国際版を切り替える)を使用してください。
+Codex、DeepSeek Harness、豆包には専用パッケージがあります。WorkBuddy では内蔵エキスパートを利用できます。その他の AI アシスタントは[共通スキル](skills/aitoearn/)を使用します。クライアント名を開くと、インストール用プロンプトをコピーできます。既定の接続先は中国サイトです。[インストールガイド（英語）](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client)ではタブでクライアントを選べます。国際サイトを利用する場合は、下の[サイト切り替え用プロンプト](#中国版と国際版を切り替える)を使用してください。
 
 スキルのインポート機能がない場合は、[SKILL.md](skills/aitoearn/SKILL.md) をチャットに添付または貼り付け、作業に応じて[ガイド](skills/aitoearn/references/)を追加してください。原稿や企画はチャットで作成できます。AiToEarn のツールには MCP 接続と OAuth 認証が必要です。
 
@@ -52,6 +52,15 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で -
 <summary>DeepSeek Harness</summary>
 
 プラグインマーケットがない場合は、DeepSeek Harness のチャットで「npm プラグイン dshmarket をインストールして有効にしてください」と送信します。その後、アプリのプラグインマーケットで `aitoearn` を検索してインストールします。
+
+</details>
+
+<details>
+<summary>WorkBuddy</summary>
+
+「专家」で `aitoearn` を検索し、「自媒体运营增长变现专家」を開いてください。インストールは不要です。
+
+<img src="assets/workbuddy-expert.png" alt="WorkBuddy 公式エキスパート「自媒体运营增长变现专家」" width="400">
 
 </details>
 

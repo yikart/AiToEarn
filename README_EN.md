@@ -26,7 +26,7 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Codex, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
+Codex, DeepSeek Harness, and Doubao each have a dedicated package. WorkBuddy users can open the built-in expert. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
 
 If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
@@ -52,6 +52,15 @@ Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --
 <summary>DeepSeek Harness</summary>
 
 If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for `aitoearn` in the app’s Plugin Market and select Install.
+
+</details>
+
+<details>
+<summary>WorkBuddy</summary>
+
+In Experts, search for `aitoearn` and open “自媒体运营增长变现专家” to start. No installation required.
+
+<img src="assets/workbuddy-expert.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width="400">
 
 </details>
 
