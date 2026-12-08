@@ -26,25 +26,47 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 ## AI 助手插件
 
-Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内置专家。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。如需使用国际站，请使用下方[切换站点](#切换中国版和国际版)的提示词。
+Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内置专家。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。首次使用国际站可直接复制客户端下的国际版提示词。已安装的用户可用下方的[切换站点提示词](#切换中国版和国际版)。
 
 没有技能导入入口时，可把 [SKILL.md](skills/aitoearn/SKILL.md) 上传或粘贴到聊天中，再按任务补充[参考指南](skills/aitoearn/references/)。写稿和规划可直接进行；调用 AiToEarn 工具需要 MCP 和 OAuth 授权。
 
 <details open>
 <summary>Codex</summary>
 
+**中国版（默认）**
+
 ```text
 请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
 ```
+
+<details>
+<summary>首次安装国际版</summary>
+
+```text
+请给我的 Codex 安装 AiToEarn 国际版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition ai，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn 并连接到 https://aitoearn.ai/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
+```
+
+</details>
 
 </details>
 
 <details>
 <summary>豆包</summary>
 
+**中国版（默认）**
+
 ```text
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition cn 为 豆包 安装 AiToEarn（aitoearn.cn），并按包内连接指南引导我授权和验证发布渠道。
 ```
+
+<details>
+<summary>首次安装国际版</summary>
+
+```text
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition ai 为 豆包 安装 AiToEarn（aitoearn.ai），并按包内连接指南引导我授权和验证发布渠道。
+```
+
+</details>
 
 </details>
 
@@ -52,6 +74,15 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 <summary>DeepSeek Harness</summary>
 
 如果还没有插件市场，先在 DeepSeek Harness 对话框发送「帮我安装并启用 npm 插件 dshmarket」。然后在客户端的「插件市场」搜索 `aitoearn` 并安装。
+
+<details>
+<summary>首次安装国际版</summary>
+
+```text
+请通过 DeepSeek Harness 插件市场安装 AiToEarn，并按包内连接指南将此插件配置为国际站（site: ai）。用 aitoearn login --site ai 完成授权，核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.ai/api/ai/agent/mcp
+```
+
+</details>
 
 </details>
 
@@ -67,9 +98,20 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 <details>
 <summary>其他 AI 助手</summary>
 
+**中国版（默认）**
+
 ```text
 请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition cn，按返回的 instructions 安装通用技能、连接 aitoearn.cn 并在授权后列出发布渠道。
 ```
+
+<details>
+<summary>首次安装国际版</summary>
+
+```text
+请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，使用 --client generic --edition ai，按返回的 instructions 安装通用技能、连接 aitoearn.ai 并在授权后列出发布渠道。
+```
+
+</details>
 
 </details>
 

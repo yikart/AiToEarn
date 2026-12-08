@@ -26,25 +26,47 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Codex, DeepSeek Harness, and Doubao each have a dedicated package. WorkBuddy users can open the built-in expert. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
+Codex, DeepSeek Harness, and Doubao each have a dedicated package. WorkBuddy users can open the built-in expert. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. For a new International installation, use the International prompt under your client. If AiToEarn is already installed, see [Switch editions](#switch-between-china-and-international-editions).
 
 If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
 <details open>
 <summary>Codex</summary>
 
+**China (default)**
+
 ```text
 Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
+
+<details>
+<summary>Install the International edition</summary>
+
+```text
+Install the AiToEarn International edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn at https://aitoearn.ai/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
+```
+
+</details>
 
 </details>
 
 <details>
 <summary>Doubao</summary>
 
+**China (default)**
+
 ```text
 Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
+
+<details>
+<summary>Install the International edition</summary>
+
+```text
+Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition ai to install AiToEarn (aitoearn.ai) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
+```
+
+</details>
 
 </details>
 
@@ -52,6 +74,15 @@ Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --
 <summary>DeepSeek Harness</summary>
 
 If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for `aitoearn` in the app’s Plugin Market and select Install.
+
+<details>
+<summary>Install the International edition</summary>
+
+```text
+Install AiToEarn from the DeepSeek Harness plugin market and configure the plugin for the International site (site: ai) using its connection guide. Authorize with aitoearn login --site ai, verify the endpoint, and call list_channel_platforms. The endpoint is https://aitoearn.ai/api/ai/agent/mcp
+```
+
+</details>
 
 </details>
 
@@ -67,9 +98,20 @@ In Experts, search for `aitoearn` and open “自媒体运营增长变现专家�
 <details>
 <summary>Other AI assistants</summary>
 
+**China (default)**
+
 ```text
 Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn, then follow the returned instructions to install the shared skill, connect to aitoearn.cn, and list publishing channels after authorization.
 ```
+
+<details>
+<summary>Install the International edition</summary>
+
+```text
+Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition ai, then follow the returned instructions to install the shared skill, connect to aitoearn.ai, and list publishing channels after authorization.
+```
+
+</details>
 
 </details>
 
