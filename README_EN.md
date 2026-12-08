@@ -26,65 +26,52 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Codex, Claude Code, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). The installation prompts below connect to the China site by default. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
+Codex, Claude Code, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
 
 If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
-<table>
-<thead>
-<tr><th>Client</th><th>Install for the China site</th></tr>
-</thead>
-<tbody>
-<tr>
-<th>Codex</th>
-<td><details>
-<summary>Install prompt</summary>
+<details open>
+<summary>Codex</summary>
 
 ```text
 Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
 ```
 
-</details></td>
-</tr>
-<tr>
-<th>Claude Code</th>
-<td><details>
-<summary>Install prompt</summary>
+</details>
+
+<details>
+<summary>Claude Code</summary>
 
 ```text
 Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition cn to install AiToEarn (aitoearn.cn) for Claude Code, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
-</details></td>
-</tr>
-<tr>
-<th>Doubao</th>
-<td><details>
-<summary>Install prompt</summary>
+</details>
+
+<details>
+<summary>Doubao</summary>
 
 ```text
 Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
-</details></td>
-</tr>
-<tr>
-<th>DeepSeek Harness</th>
-<td>If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for <code>aitoearn</code> in the app’s Plugin Market and select Install.</td>
-</tr>
-<tr>
-<th>Other AI assistants<br><a href="skills/aitoearn/">aitoearn/</a></th>
-<td><details>
-<summary>Install prompt</summary>
+</details>
+
+<details>
+<summary>DeepSeek Harness</summary>
+
+If the market is missing, send “Install and enable the npm plugin dshmarket” in DeepSeek Harness chat. Then search for `aitoearn` in the app’s Plugin Market and select Install.
+
+</details>
+
+<details>
+<summary>Other AI assistants</summary>
 
 ```text
 Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn, then follow the returned instructions to install the shared skill, connect to aitoearn.cn, and list publishing channels after authorization.
 ```
 
-</details></td>
-</tr>
-</tbody>
-</table>
+</details>
 
 ### Switch between China and International editions
 
