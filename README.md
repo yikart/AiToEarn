@@ -26,7 +26,7 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 ## AI 助手插件
 
-Codex、Claude Code、DeepSeek Harness 和豆包使用专用包。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。如需使用国际站，请使用下方[切换站点](#切换中国版和国际版)的提示词。
+Codex、DeepSeek Harness 和豆包使用专用包。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。如需使用国际站，请使用下方[切换站点](#切换中国版和国际版)的提示词。
 
 没有技能导入入口时，可把 [SKILL.md](skills/aitoearn/SKILL.md) 上传或粘贴到聊天中，再按任务补充[参考指南](skills/aitoearn/references/)。写稿和规划可直接进行；调用 AiToEarn 工具需要 MCP 和 OAuth 授权。
 
@@ -35,15 +35,6 @@ Codex、Claude Code、DeepSeek Harness 和豆包使用专用包。其他 AI 助�
 
 ```text
 请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
-```
-
-</details>
-
-<details>
-<summary>Claude Code</summary>
-
-```text
-请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition cn 为 Claude Code 安装 AiToEarn（aitoearn.cn），并按包内连接指南引导我授权和验证发布渠道。
 ```
 
 </details>

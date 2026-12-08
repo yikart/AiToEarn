@@ -26,7 +26,7 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Codex, Claude Code, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
+Codex, DeepSeek Harness, and Doubao each have a dedicated package. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. To use the International site, see [Switch editions](#switch-between-china-and-international-editions).
 
 If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
@@ -35,15 +35,6 @@ If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoe
 
 ```text
 Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
-```
-
-</details>
-
-<details>
-<summary>Claude Code</summary>
-
-```text
-Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition cn to install AiToEarn (aitoearn.cn) for Claude Code, then follow the bundled guide to authorize the connection and verify the publishing channels.
 ```
 
 </details>
