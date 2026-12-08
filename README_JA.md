@@ -26,13 +26,13 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 ## AI アシスタントプラグイン
 
-Codex、Claude Code、DeepSeek Harness、豆包には専用パッケージがあります。その他の AI アシスタントは[共通スキル](skills/aitoearn/)を使用します。下表でクライアントとアカウントの利用地域を選び、該当するプロンプトを送信してください。
+Codex、Claude Code、DeepSeek Harness、豆包には専用パッケージがあります。その他の AI アシスタントは[共通スキル](skills/aitoearn/)を使用します。下表のインストール用プロンプトでは、既定で中国サイトに接続します。国際サイトを利用する場合は、下の[サイト切り替え用プロンプト](#中国版と国際版を切り替える)を使用してください。
 
 スキルのインポート機能がない場合は、[SKILL.md](skills/aitoearn/SKILL.md) をチャットに添付または貼り付け、作業に応じて[ガイド](skills/aitoearn/references/)を追加してください。原稿や企画はチャットで作成できます。AiToEarn のツールには MCP 接続と OAuth 認証が必要です。
 
 <table>
 <thead>
-<tr><th>クライアント</th><th>中国版</th><th>国際版</th></tr>
+<tr><th>クライアント</th><th>中国サイト用のインストール手順</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -42,14 +42,6 @@ Codex、Claude Code、DeepSeek Harness、豆包には専用パッケージがあ
 
 ```text
 Codex に AiToEarn 中国版をインストールしてください。https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順に従い、--client codex --edition cn を指定してスクリプトを実行し、返された marketplace_root からプラグインをインストールしてください。Codex で aitoearn-cn が有効になり、接続先が https://aitoearn.cn/api/ai/agent/mcp であることを確認してください。必要に応じて OAuth 認証を案内し、利用可能な投稿先を一覧表示してください。
-```
-
-</details></td>
-<td><details>
-<summary>インストール用プロンプト</summary>
-
-```text
-Codex に AiToEarn 国際版をインストールしてください。https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順に従い、--client codex --edition ai を指定してスクリプトを実行し、返された marketplace_root からプラグインをインストールしてください。Codex で aitoearn が有効になり、接続先が https://aitoearn.ai/api/ai/agent/mcp であることを確認してください。必要に応じて OAuth 認証を案内し、利用可能な投稿先を一覧表示してください。
 ```
 
 </details></td>
@@ -64,14 +56,6 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で -
 ```
 
 </details></td>
-<td><details>
-<summary>インストール用プロンプト</summary>
-
-```text
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で --client claude-code --edition ai を指定して Claude Code に AiToEarn（aitoearn.ai）をインストールし、同梱の接続ガイドに従って認証と投稿先の確認を案内してください。
-```
-
-</details></td>
 </tr>
 <tr>
 <th>豆包</th>
@@ -83,18 +67,10 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で -
 ```
 
 </details></td>
-<td><details>
-<summary>インストール用プロンプト</summary>
-
-```text
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で --client doubao --edition ai を指定して Doubao に AiToEarn（aitoearn.ai）をインストールし、同梱の接続ガイドに従って認証と投稿先の確認を案内してください。
-```
-
-</details></td>
 </tr>
 <tr>
 <th>DeepSeek Harness</th>
-<td colspan="2">プラグインマーケットがない場合は、DeepSeek Harness のチャットで「npm プラグイン dshmarket をインストールして有効にしてください」と送信します。その後、アプリのプラグインマーケットで <code>aitoearn</code> を検索してインストールします。</td>
+<td>プラグインマーケットがない場合は、DeepSeek Harness のチャットで「npm プラグイン dshmarket をインストールして有効にしてください」と送信します。その後、アプリのプラグインマーケットで <code>aitoearn</code> を検索してインストールします。</td>
 </tr>
 <tr>
 <th>その他の AI アシスタント<br><a href="skills/aitoearn/">aitoearn/</a></th>
@@ -103,14 +79,6 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順で -
 
 ```text
 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリプトを --client generic --edition cn を指定して実行し、返された instructions に従って共通スキルをインストールし、aitoearn.cn で認証して投稿先を一覧表示してください。
-```
-
-</details></td>
-<td><details>
-<summary>インストール用プロンプト</summary>
-
-```text
-https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリプトを --client generic --edition ai を指定して実行し、返された instructions に従って共通スキルをインストールし、aitoearn.ai で認証して投稿先を一覧表示してください。
 ```
 
 </details></td>
