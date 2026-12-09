@@ -140,7 +140,7 @@ Follow this client’s connection guide to switch AiToEarn to the China edition 
     <td align="left">
       Thanks to <a href="https://metaso.cn/minimax-h3/?s=ATE">Metaso</a> for sponsoring this project!<br>
       <strong>MiniMax H3 Video Generation API | Metaso</strong><br>
-      Metaso offers cost-effective MiniMax H3 video generation: <strong>768P for just RMB 0.09/sec and 2K for just RMB 0.15/sec</strong>. It supports native 2K and synchronized audio and video; its API is compatible with the <strong>OpenAI protocol</strong>, and it also supports <strong>ComfyUI</strong>—no GPU deployment required.<br>
+      Metaso offers cost-effective MiniMax H3 video generation: <strong>as low as RMB 0.01/sec for 768P and RMB 0.016/sec for 1080P</strong>, backed by 8000 GPUs. Supports direct 30-second video output; API is compatible with the <strong>OpenAI protocol</strong> and <strong>ComfyUI</strong>—cheaper than local deployment.<br>
       🎁 Sign up through the <a href="https://metaso.cn/minimax-h3/?s=ATE">exclusive AiToEarn link</a> to receive complimentary credits and special offers.<br>
       For business inquiries, please add WeChat: metasota12
     </td>
