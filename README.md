@@ -140,8 +140,11 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
     <td align="left">
       感谢<a href="https://metaso.cn/minimax-h3/?s=ATE">秘塔科技</a>对本项目的赞助！<br>
       <strong>MiniMax H3 视频生成 API｜秘塔科技</strong><br>
-      秘塔科技提供高性价比的 MiniMax H3 视频生成服务：<strong>768P 低至 0.01 元/秒，1080P 低至 0.016 元/秒</strong>，我们准备了 8000 张 GPU 支撑服务。支持直出 30 秒视频、API 兼容 <strong>OpenAI 协议</strong>、<strong>ComfyUI</strong>，比本地部署还便宜。<br>
-      🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=ATE">AiToEarn专属链接注册</a>，即可领取赠送额度及专属优惠。<br>
+      秘塔科技提供高性价比的 MiniMax H3 视频生成服务：<br>
+      视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br>
+      768P 低至0.01元/秒，1080P 低至0.016元/秒。<br>
+      支持直出30秒视频、API 兼容 <strong>OpenAI 协议</strong>、<strong>ComfyUI</strong>，比本地部署还便宜。<br>
+      🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=ATE">https://metaso.cn/minimax-h3/?s=ATE</a>，即可领取赠送额度及专属优惠。<br>
       商务对接可加微信：metasota12
     </td>
   </tr>

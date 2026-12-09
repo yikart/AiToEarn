@@ -140,8 +140,11 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリ�
     <td align="left">
       <a href="https://metaso.cn/minimax-h3/?s=ATE">秘塔科技</a>の本プロジェクトへのご支援に感謝します！<br>
       <strong>MiniMax H3 動画生成 API｜秘塔科技</strong><br>
-      秘塔科技は高コストパフォーマンスな MiniMax H3 動画生成サービスを提供しています：<strong>768P は 0.01 元/秒〜、1080P は 0.016 元/秒〜</strong>。8000 枚の GPU でサービスを支えています。30 秒動画を直接出力でき、API は <strong>OpenAI プロトコル</strong>と互換性があり、<strong>ComfyUI</strong> にも対応。ローカルデプロイよりもお得です。<br>
-      🎁 <a href="https://metaso.cn/minimax-h3/?s=ATE">AiToEarn 専用リンクから登録</a>すると、無料クレジットと限定特典を受け取れます。<br>
+      秘塔科技は高コストパフォーマンスな MiniMax H3 動画生成サービスを提供しています：<br>
+      動画生成わずか1銭/秒、8000枚のGPUでサービスを支えています：<br>
+      768P は0.01元/秒〜、1080P は0.016元/秒〜。<br>
+      30秒動画を直接出力、APIは <strong>OpenAI プロトコル</strong>、<strong>ComfyUI</strong> に対応。ローカルデプロイよりもお得。<br>
+      🎁 <a href="https://metaso.cn/minimax-h3/?s=ATE">https://metaso.cn/minimax-h3/?s=ATE</a> から、無料クレジットと限定特典を受け取れます。<br>
       ビジネスに関するお問い合わせは WeChat：metasota12 まで
     </td>
   </tr>
