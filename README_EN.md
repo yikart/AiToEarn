@@ -144,7 +144,7 @@ Follow this client’s connection guide to switch AiToEarn to the China edition 
       Just RMB 0.01 per second, backed by 8000 GPUs:<br>
       As low as RMB 0.01/sec for 768P and RMB 0.016/sec for 1080P.<br>
       Supports direct 30-second video output, API compatible with the <strong>OpenAI protocol</strong>, <strong>ComfyUI</strong> — cheaper than local deployment.<br>
-      🎁 Visit <a href="https://metaso.cn/minimax-h3/?s=ATE">https://metaso.cn/minimax-h3/?s=ATE</a> to receive complimentary credits and exclusive offers.<br>
+        🎁 Register via <a href="https://metaso.cn/minimax-h3/?s=ATE">[AiToEarn exclusive link registration]</a> to receive bonus credits and exclusive offers.<br>
       For business inquiries, please add WeChat: metasota12
     </td>
   </tr>

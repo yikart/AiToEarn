@@ -144,7 +144,7 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリ�
       動画生成わずか1銭/秒、8000枚のGPUでサービスを支えています：<br>
       768P は0.01元/秒〜、1080P は0.016元/秒〜。<br>
       30秒動画を直接出力、APIは <strong>OpenAI プロトコル</strong>、<strong>ComfyUI</strong> に対応。ローカルデプロイよりもお得。<br>
-      🎁 <a href="https://metaso.cn/minimax-h3/?s=ATE">https://metaso.cn/minimax-h3/?s=ATE</a> から、無料クレジットと限定特典を受け取れます。<br>
+      🎁 <a href="https://metaso.cn/minimax-h3/?s=ATE">[AiToEarn専用リンクから登録]</a> すると、ボーナスクレジットと専用特典を受け取れます。<br>
       ビジネスに関するお問い合わせは WeChat：metasota12 まで
     </td>
   </tr>
