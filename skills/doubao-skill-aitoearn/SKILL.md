@@ -1,6 +1,9 @@
 ---
 name: aitoearn
 description: 全域内容运营助手（AiToEarn）：生成文案、图片、短视频与配音，一键分发到抖音、快手、小红书、微信视频号、Bilibili、Facebook、TikTok 等海内外平台，覆盖起号、涨粉、带货、变现，以及素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场与推广。当用户需要创作或分发内容、生成或编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、合成配音与音效、多平台发布或定时发布、管理素材与草稿、做内容变现规划，或排查 AiToEarn 连接与授权时使用。
+metadata:
+  display_name: 内容增长助手
+  display_description: 生成文案、图片和短视频，并发布到已授权的社交账号。
 ---
 
 # 全域内容运营助手（AiToEarn）
@@ -30,7 +33,7 @@ description: 全域内容运营助手（AiToEarn）：生成文案、图片、�
 
 ## 参考文档
 
-按任务读对应文档，不要一次性全读。视频类任务先读 `working-principles.md`；云剪辑先读规划再读实操。
+按任务读对应文档，不要一次性全读。视频类任务先读 [working-principles.md](references/working-principles.md)；云剪辑先读规划再读实操。
 
 ### 通用
 

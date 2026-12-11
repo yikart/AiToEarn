@@ -1,6 +1,6 @@
 {
   "name": "aitoearn",
-  "version": "0.0.20",
+  "version": "0.0.1",
   "description": "帮你生成文案、图文和短视频，一键分发抖音、快手、小红书、公众号、Bilibili、Facebook、TikTok 等平台，覆盖创作、发布和变现。",
   "extensions": {
     "com.doubao": {
@@ -37,7 +37,9 @@
           },
           "icon": "./com.doubao/assets/plugin-icon.png"
         }
-      }
+      },
+      "privacyPolicyUrl": "https://aitoearn.cn/zh-CN/websit/privacy-policy",
+      "isMinorIncluded": "true"
     }
   }
 }

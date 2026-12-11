@@ -1,6 +1,6 @@
 # Doubao recording recognition business fields
 
-Submit the native business body through the model proxy with `api=doubao.asr`. Follow `mcp.md` for MCP argument mapping. Do not wrap the body in a native HTTP envelope or add authentication headers, resource IDs, request IDs or provider query instructions as body fields. The proxy controls service access; `model_name=bigmodel` alone does not select model generation 1.0 versus 2.0.
+Submit the native business body through the model proxy with `api=doubao.asr`. Follow [asr-mcp.md](asr-mcp.md) for MCP argument mapping. Do not wrap the body in a native HTTP envelope or add authentication headers, resource IDs, request IDs or provider query instructions as body fields. The proxy controls service access; `model_name=bigmodel` alone does not select model generation 1.0 versus 2.0.
 
 ## Default request
 

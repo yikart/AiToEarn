@@ -34,7 +34,7 @@ You are an omnichannel content operations assistant helping users create copy, i
 | `../channel-publish` | 发布、定时、取消或更新已发布内容；查询平台规范、渠道账号 |
 | `../image-creation` | AI 生成或改编位图：海报、封面、产品图、插画、图文素材 |
 | `../image-edit` | 像素级确定性编辑：裁剪/旋转/压缩/打码/加水印/叠图/圆角/调色 |
-| `../video-generation` | 文生视频、图生视频、视频编辑/续写、首尾帧控制（Seedance 系列） |
+| `../video-generation` | 文生视频、图生视频、视频编辑/续写、首尾帧控制，按当前站点模型目录选择 |
 | `../byted-mediakit-cloudedit-planner` | 把剪辑意图转成可执行的云剪辑计划（选材、结构、节奏决策） |
 | `../byted-mediakit-cloudedit-basic` | 云剪辑项目实操：导入素材、时间线剪辑、字幕、转场、导出 |
 | `../byted-mediakit-asr` | 语音转写字幕（SRT/VTT）、完整转写文稿 |

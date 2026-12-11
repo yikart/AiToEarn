@@ -9,7 +9,7 @@ Use the media toolset tools exposed by this environment. Do not install or run `
 | Frame extraction | `extract_frames` with `video_url` and sampling fields |
 | Image / audio / video understanding | `media_understanding` with `media_url` and `prompt` |
 | Speech evidence / subtitles | `asr_subtitles` |
-| Full transcript | Follow `../../asr.md/SKILL.md` |
+| Full transcript | Follow [asr.md](asr.md) |
 | Task status | The environment resolves submitted task IDs automatically |
 
 If a capability is unavailable, report the gap. Do not substitute a prohibited high-level analysis workflow.

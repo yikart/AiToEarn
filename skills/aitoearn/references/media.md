@@ -22,4 +22,4 @@
 - [byted-mediakit-media-understand](byted-mediakit-media-understand/guide.md) — 需要概括视频、音频或图片，定位事件或提取带时间戳的证据时，读取媒体理解指南。
 - [image-creation](image-creation/guide.md) — 从提示词或参考图生成图片，或对现有图片进行生成式改图、换风格时，读取创作指南。
 - [image-edit](image-edit/guide.md) — 对已有图片做裁剪、旋转、缩放、调色、压缩或格式转换时，读取像素编辑指南。
-- [video-generation](video-generation/guide.md) — 用 Seedance 生成、编辑或续写视频时，读取模型选择与提示词指南。
+- [video-generation](video-generation/guide.md) — 生成、编辑或续写视频时，读取模型选择与提示词指南。

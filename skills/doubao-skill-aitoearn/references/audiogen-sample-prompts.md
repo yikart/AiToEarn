@@ -1,8 +1,8 @@
 # Request examples
 
-These are business request objects, not submission envelopes. Follow `mcp.md` for argument mapping. Replace placeholder URLs with actual accessible assets before submission. Use the selected interface’s existing authentication for preset voice examples.
+These are business request objects, not submission envelopes. Follow [audiogen-mcp.md](audiogen-mcp.md) for argument mapping. Replace placeholder URLs with actual accessible assets before submission. Use the selected interface’s existing authentication for preset voice examples.
 
-These illustrate prompt construction, not tested audio outcomes or universal voice defaults. Prefer text descriptions when no specific identity is required; use `voices.md` when a preset or recording is needed. Omit a speech duration when the brief has none. Omit speed, pitch, and loudness controls without a concrete basis for their values.
+These illustrate prompt construction, not tested audio outcomes or universal voice defaults. Prefer text descriptions when no specific identity is required; use [audiogen-voices.md](audiogen-voices.md) when a preset or recording is needed. Omit a speech duration when the brief has none. Omit speed, pitch, and loudness controls without a concrete basis for their values.
 
 ## Chinese narration with word timestamps
 

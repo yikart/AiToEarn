@@ -1,7 +1,7 @@
 # Prompting best practices
 
 Prompt structure, specificity, and iteration for `generate_image`.
-Pick `model`, `size`, `quality`, and `style` from `list_image_models`. Do not invent those values here. When the user has no model preference, prefer `gpt-image-2.5-sunburst` if the catalog lists it.
+Pick `model`, `size`, `quality`, and `style` from `list_image_models`. Do not invent those values here. When the user has no model preference, use the lowest quoted total for a compatible model and pass its catalog name explicitly.
 
 Copy/paste recipes: `references/sample-prompts.md`.
 

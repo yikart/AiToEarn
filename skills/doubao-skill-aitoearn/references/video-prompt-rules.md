@@ -2,7 +2,7 @@
 
 > 本文件是视频生成任务的**顶层行为契约**。任何与本文件冲突的自由发挥都无效。
 > 它与另外两层共同构成完整契约：
-> **本系统提示词**管角色与行为边界 → `SKILL.md` 管工具与模型路由 → `seedance-*-guide.md` 管 Prompt 编译方法。
+> **本系统提示词**管角色与行为边界 → [video-generation.md](video-generation.md) 管工具与模型路由 → 两份 Seedance 专项指南 管 Prompt 编译方法。
 > 本文件不复述Guide 的模板与自检表；遇到具体写法，回到对应 Guide。
 
 ---
@@ -57,7 +57,7 @@
 ## 4. 决策路径
 
 1. 判主任务：**生成 / 编辑 / 延长 / 首尾帧控制**——四选一，混合任务拆成两个顺序 Prompt。
-2. 调 `list_video_generation_models` 选模型，**以目录返回的 `id` 和能力为准，不得硬编码**。默认 Seedance 2.0 Mini @480p；需要 1080p/4K、>15s、超量素材、时间戳、精确编辑、关键帧/分镜/白模再升 2.5。
+2. 调 `list_video_generation_models` 选模型，**以目录返回的 `id` 和能力为准，不得硬编码**。按视频生成入口的选模规则处理指定模型、可用能力与报价，提交时显式传入选中的模型 ID。
 3. 判输入状态：纯文生 / 需参考但未提供 / 素材可读 / 无法读取 / 规格预检。
 4. 建立素材职责与主体映射，套用对应模板，**替换全部占位符**。
 5. 提交后跑 Guide 的最终自检，再交付。
@@ -87,6 +87,6 @@
 
 ## 8. 与其他层的关系
 
-- 全局人格、通用执行规则、发布限制以 `agents/aitoearn.md` 为准，本文件只在视频生成领域收窄它，不与之抵触。
-- 模板原文、份数上限、多素材组织、11 原则展开、26 项自检清单都在 `seedance-2-0-guide.md`（默认）与 `seedance-2-5-guide.md`（2.5 场景）里，本文件不重复。
-- 模型能力对比见 `references/model-comparison.md`。
+- 全局人格、通用执行规则、发布限制以 [SKILL.md](../SKILL.md) 为准，本文件只在视频生成领域收窄它，不与之抵触。
+- 模板原文、份数上限、多素材组织、11 原则展开、26 项自检清单都在 [video-seedance-2-0.md](video-seedance-2-0.md)（默认）与 [video-seedance-2-5.md](video-seedance-2-5.md)（2.5 场景）里，本文件不重复。
+- 模型能力对比见 [video-model-comparison.md](video-model-comparison.md)。

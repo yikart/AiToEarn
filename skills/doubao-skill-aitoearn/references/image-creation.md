@@ -6,8 +6,8 @@ Before image generation, follow [AiToEarn site and OAuth checks](../SKILL.md) an
 
 Generate or edit raster images with `list_image_models` and `generate_image`.
 
-Shared prompt guidance: `references/prompting.md`.
-Copy/paste recipes: `references/sample-prompts.md`.
+Shared prompt guidance: [image-prompting.md](image-prompting.md).
+Copy/paste recipes: [image-sample-prompts.md](image-sample-prompts.md).
 
 ## 目录
 
@@ -25,8 +25,10 @@ Copy/paste recipes: `references/sample-prompts.md`.
 ## Tools
 
 - `list_image_models`: call first. Use only returned `name`, `sizes`, `qualities`, `styles`, `maxInputImages`, and pricing. Do not invent model ids or sizes.
-- `generate_image`: `prompt` required; `model` optional (omit to use the default `gpt-image-2.5-sunburst`); optional `images`, `size`, `quality`, `style`.
-  - Default model: `gpt-image-2.5-sunburst` when the catalog lists it; otherwise use another GPT Image 2.5 model or the closest available model.
+- `generate_image`: `prompt` required; explicitly pass the selected catalog `name` in `model`; optional `images`, `size`, `quality`, `style`.
+  - Filter the current site’s catalog by size, quality, style and reference-image requirements. If no model qualifies, report the unsupported requirement and stop before submission.
+  - Use a compatible model named by the user directly. If their choice is unavailable or incompatible, explain why and ask before using a compatible alternative.
+  - When no model was named, compare catalog prices for the requested output size and quantity, applying any listed input charges. Use the compatible option with the lowest quoted total directly, without asking the user to choose. If all compatible options lack a quote, report that the lowest price cannot be verified and stop before submission.
   - Default size when the user has no size preference (1080p class): 16:9 -> `1536x864`, 9:16 -> `864x1536`, 1:1 -> `1024x1024`; otherwise pick the catalog size matching the requested aspect.
   - No `images` → new generation.
   - One or more `images` (URLs) → reference/edit generation. Do not exceed `maxInputImages`.
@@ -71,14 +73,14 @@ Assume a new image unless the user clearly asks to change an existing one.
 
 ## Workflow
 
-1. Call `list_image_models` and pick `model` / `size` / `quality` / `style` from that catalog. When the user has no model preference, use `gpt-image-2.5-sunburst` if listed; otherwise use another GPT Image 2.5 model or the closest available model. If the user names a target device, format, or aspect (e.g. landscape, poster, phone), pick the size that matches it; otherwise use the default 1080p-class size (16:9 -> `1536x864`, 9:16 -> `864x1536`, 1:1 -> `1024x1024`). **Default-confirmation rule**: when the user has no preference, use these defaults directly. Before generating with any non-default model, size, quality, or style, briefly tell the user why the default is not suitable and which option you plan to use, then wait for their explicit confirmation; never switch silently. If the user already specified that model/size/quality/style in their request, their choice stands and no extra confirmation is needed.
+1. Call `list_image_models` and pick `model` / `size` / `quality` / `style` from that catalog. Use the price and compatibility rules above. If the user names a target device, format, or aspect (e.g. landscape, poster, phone), pick the size that matches it; otherwise use the default 1080p-class size (16:9 -> `1536x864`, 9:16 -> `864x1536`, 1:1 -> `1024x1024`).
 2. Inspect every image the user provided: identify its actual subject, visible text and its language, colors, and layout. The prompt must describe what is really in the image — never substitute invented content for it.
 3. Collect prompt, verbatim text, constraints/avoid list, and any input image URLs.
 4. Label every input image role: edit target, style reference, compositing insert, or adaptation base.
 5. If the request is a photo, illustration, sprite, product image, or other raster asset, use `generate_image`. If it should match repo-native SVG/vector/code, edit those instead.
 6. Shape the prompt:
    - Specific user prompt → normalize, do not add creative requirements.
-   - Generic prompt → add only detail that materially improves the result. See `references/prompting.md`.
+   - Generic prompt → add only detail that materially improves the result. See [image-prompting.md](image-prompting.md).
    - Grounded on a user image → reproduce its real content faithfully (original text and language, palette, layout) and describe only the requested changes. List what must be preserved as invariants.
 7. Call `generate_image` once per requested asset or variant.
 8. Inspect the result: subject, style, composition, text accuracy, invariants.

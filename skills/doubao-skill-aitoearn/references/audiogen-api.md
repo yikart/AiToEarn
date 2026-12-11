@@ -2,7 +2,7 @@
 
 ## Request
 
-Submit this business object through the model proxy with `api=doubao.audio_generation`. Follow `mcp.md` for MCP argument mapping. Do not include native-service authentication headers or an HTTP envelope.
+Submit this business object through the model proxy with `api=doubao.audio_generation`. Follow [audiogen-mcp.md](audiogen-mcp.md) for MCP argument mapping. Do not include native-service authentication headers or an HTTP envelope.
 
 | Field | Type | Rules |
 | --- | --- | --- |

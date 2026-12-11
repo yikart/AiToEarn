@@ -37,7 +37,7 @@ one that matches the request **before** calling any tool, then follow it exactly
 - `channel-publish` → read `references/channel-publish/SKILL.md` — Publish content to the user's bound Channel Accounts, schedule or change Publish At, cancel an unfinished Publish Task, or update already published content. Use when the user wants
 - `image-creation` → read `references/image-creation/SKILL.md` — Generate or edit raster images for social posts, product shots, covers, mockups, and variants. Use when the user asks to create, edit, restyle, adapt, or redesign images based on p
 - `image-edit` → read `references/image-edit/SKILL.md` — Edit an existing image with deterministic pixel operations via image_edit — rotate, flip, crop (free/ratio/circle), resize, compress/format-convert, adjust brightness/saturation/co
-- `video-generation` → read `references/video-generation/SKILL.md` — Generate, edit, or extend videos with Seedance models via list_video_generation_models and generate_video; optimizes prompts per model's conventions. Use when user asks to create, 
+- `video-generation` → read `references/video-generation/SKILL.md` — Generate, edit, or extend videos with available video models via list_video_generation_models and generate_video; optimizes prompts per model's conventions.
 
 The entry skill that owns the shared rules, terminology, and safety policy is
 inlined below.

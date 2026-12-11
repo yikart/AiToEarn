@@ -5,12 +5,12 @@ Complete prompt recipes for `generate_image`. They are starting points, not the 
 When adapting a user prompt:
 
 - keep user-provided requirements
-- only add detail according to the specificity policy in `SKILL.md`
+- only add detail according to the specificity policy in [image-creation.md](image-creation.md)
 - do not treat every example as permission to invent extra story elements
 
 `Asset type` and `Input images` are prompt scaffolding. Pick `model`, `size`, `quality`, and `style` from `list_image_models`.
 
-For principles, see `references/prompting.md`.
+For principles, see [image-prompting.md](image-prompting.md).
 
 ## 目录
 

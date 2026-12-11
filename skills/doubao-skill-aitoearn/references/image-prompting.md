@@ -1,9 +1,9 @@
 # Prompting best practices
 
 Prompt structure, specificity, and iteration for `generate_image`.
-Pick `model`, `size`, `quality`, and `style` from `list_image_models`. Do not invent those values here. When the user has no model preference, prefer `gpt-image-2.5-sunburst` if the catalog lists it.
+Pick `model`, `size`, `quality`, and `style` from `list_image_models`. Do not invent those values here. When the user has no model preference, use the lowest quoted total for a compatible model and pass its catalog name explicitly.
 
-Copy/paste recipes: `references/sample-prompts.md`.
+Copy/paste recipes: [image-sample-prompts.md](image-sample-prompts.md).
 
 ## 目录
 
@@ -30,7 +30,7 @@ Copy/paste recipes: `references/sample-prompts.md`.
 
 - If the user prompt is already specific, normalize it. Do not add creative requirements.
 - If the prompt is generic, add tasteful detail only when it materially improves the output.
-- Treat `sample-prompts.md` as fully-authored recipes, not the default amount of augmentation.
+- Treat [image-sample-prompts.md](image-sample-prompts.md) as fully-authored recipes, not the default amount of augmentation.
 - For photorealism, include `photorealistic` plus real texture: pores, wrinkles, fabric wear, material grain, everyday imperfect detail.
 
 ## Allowed and disallowed augmentation

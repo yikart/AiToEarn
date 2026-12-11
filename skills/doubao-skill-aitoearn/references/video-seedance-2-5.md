@@ -1,6 +1,6 @@
 # Seedance 2.5 指南
 
-> 严格对齐 `.agents/skills/sd25-pe/SKILL.md`（Seedance 2.5 Prompt Optimizer v0.1.1）的方法论。
+> 严格对齐 Seedance 2.5 Prompt Optimizer v0.1.1的方法论。
 > 本文件用于 Agent 自主调用场景：先按此指南产出干净 Prompt，再调 `generate_video` 提交。
 > 唯一适配性改动：删除 `触发前的自升级（npx）`；将文件系统/网络假设改为 `generate_video.references.images/videos/audios` 传参语境。其余 11 原则、5 输入状态、8 步流程、全部模板、输出合同、26 项自检逐字对齐官方。
 
