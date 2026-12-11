@@ -24,8 +24,7 @@ Do not call other image CLIs, local scripts, or external image APIs.
 
 ## When not to use
 
-- Change/restyle content, remove objects, generate variants → `image-creation` (`generate_image`)
-- Add text or text watermarks → `generate_image` (AI image editing); this tool renders no text
+- To restyle content, remove objects, generate variants, or add text or text watermarks, follow the [image creation workflow](image-creation.md).
 - Background removal → not supported here; prompt a chroma-key background per `image-creation`, then (future) key it out
 - The source is not an image URL the tool can download
 

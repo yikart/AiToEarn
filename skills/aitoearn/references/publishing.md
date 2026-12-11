@@ -10,7 +10,7 @@ Some domestic platforms are not available on this edition — treat `list_channe
 - `list_channel_platforms`: check which platforms support server-side publishing and discover their assembled tool IDs.
 - `get_channel_platform`: read the platform rules and available modes before preparing content. An instruction to use a browser extension means server-side publishing is unavailable for that platform.
 - `list_channel_publish_records` / `get_channel_publish_record`: inspect flows and tasks. Use `flowId` / `taskId` to get `ChannelPublishRecord.id(recordId)` when you need a `recordId`.
-- `extract_video_frame`: extract a single frame from a video (`videoUrl`, optional `timeInSeconds`, default 2s) and upload it as a cover image. Returns `{ coverUrl }`. Use it before plugin publish when the platform requires a cover for video content (e.g. xhs video notes, `coverRequired`); you may pass the returned `coverUrl` to `generate_image` as a reference to design a styled cover first.
+- `extract_video_frame`: extract a single frame from a video (`videoUrl`, optional `timeInSeconds`, default 2s) and upload it as a cover image. Returns `{ coverUrl }`. Use it before plugin publish when the platform requires a cover for video content (e.g. xhs video notes, `coverRequired`); to design a styled cover, follow the [image creation workflow](image-creation/guide.md) with the returned `coverUrl` as a reference image.
 - `probe_video_metadata` / `probe_audio_metadata` / `probe_image_metadata` (auxiliary): probe a media URL's duration / resolution / size to pre-check material against the `get_channel_platform` limits before creating a publish flow — fewer `success:false` validation round-trips. Each probe is billed per call; video/audio probes are async, so wait for the result and do not probe the same URL twice.
 - `get_channel_publish_user_action`: Douyin `WaitingForUserAction` only. Input is `recordId` only — resolve it via `get_channel_publish_record { flowId | taskId }` first. Output contains `shareId/schemeUrl/shortLink/expiresAt/qrImageUrl(httpUrl)`; `qrImageUrl` is an httpUrl produced by agent-side `qrcode` + `AssetsService.uploadFromBuffer`, frontend renders it. Do NOT use raw `qrText`.
 - `publish_channel_task_now` / `update_channel_publish_at` / `cancel_channel_publish_task` / `request_channel_publish_update`: task commands. Search them when needed.
@@ -41,7 +41,7 @@ Complete a publish request in the same turn; never ask the user to supply copy o
 
 - Write `title` and `body` yourself based on the content being published — never ask the user for copy.
 - Do not ask about optional settings: omit `publishAt` to publish immediately, default originality/AI-label flags per the sections above (e.g. `postFlag` / `originalStatement` unchecked unless the user asks), and skip optional decorations.
-- Produce required fields yourself — when a cover is required, call `extract_video_frame` (optionally restyle the frame via `generate_image`) instead of asking the user for a URL.
+- Produce required fields yourself — when a cover is required, call `extract_video_frame` (for a styled cover, use the [image creation workflow](image-creation/guide.md)) instead of asking the user for a URL.
 - Ask only when a decision truly blocks the call: which account to use among several usable ones (Workflow step 1), or the media to publish is missing entirely.
 
 ## Validation failures and unsupported platforms

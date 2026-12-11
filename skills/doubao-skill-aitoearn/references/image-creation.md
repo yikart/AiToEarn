@@ -28,7 +28,7 @@ Copy/paste recipes: [image-sample-prompts.md](image-sample-prompts.md).
 - `generate_image`: `prompt` required; explicitly pass the selected catalog `name` in `model`; optional `images`, `size`, `quality`, `style`.
   - Filter the current site’s catalog by size, quality, style and reference-image requirements. If no model qualifies, report the unsupported requirement and stop before submission.
   - Use a compatible model named by the user directly. If their choice is unavailable or incompatible, explain why and ask before using a compatible alternative.
-  - When no model was named, compare catalog prices for the requested output size and quantity, applying any listed input charges. Use the compatible option with the lowest quoted total directly, without asking the user to choose. If all compatible options lack a quote, report that the lowest price cannot be verified and stop before submission.
+  - When the user leaves the model open or asks for the default, compare catalog prices for the requested output size and quantity, applying any listed input charges. Use the compatible option with the lowest quoted total directly, without asking the user to choose. If all compatible options lack a quote, report that the lowest price cannot be verified and stop before submission.
   - Default size when the user has no size preference (1080p class): 16:9 -> `1536x864`, 9:16 -> `864x1536`, 1:1 -> `1024x1024`; otherwise pick the catalog size matching the requested aspect.
   - No `images` → new generation.
   - One or more `images` (URLs) → reference/edit generation. Do not exceed `maxInputImages`.
@@ -82,7 +82,7 @@ Assume a new image unless the user clearly asks to change an existing one.
    - Specific user prompt → normalize, do not add creative requirements.
    - Generic prompt → add only detail that materially improves the result. See [image-prompting.md](image-prompting.md).
    - Grounded on a user image → reproduce its real content faithfully (original text and language, palette, layout) and describe only the requested changes. List what must be preserved as invariants.
-7. Call `generate_image` once per requested asset or variant.
+7. For each asset or variant, set `generate_image.model` to the exact `name` selected from `list_image_models` in step 1 and pass the `size` used for the quote. For a cover based on an extracted video frame, pass the frame URL in `images`. Before sending, verify that the outgoing arguments contain that nonempty `model`; if it is missing, fill it from the selection before calling the tool.
 8. Inspect the result: subject, style, composition, text accuracy, invariants.
 9. Iterate with one targeted change. Repeat invariants on every edit.
 10. Report: write the returned image URL(s) verbatim in your reply (the frontend renders them as previews), plus the final prompt, model, and size. Omitting the URL is a failed delivery. State briefly what came from the input images and what was changed; do not append generic advice unrelated to the images.
