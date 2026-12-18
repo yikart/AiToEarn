@@ -12,6 +12,21 @@
 [![Node.js 20.18.x](https://img.shields.io/badge/Node.js-20.18.x-DBCDFF?labelColor=414455&logo=nodedotjs&logoColor=white)](https://nodejs.org/about/releases)
 [![Docs](https://img.shields.io/badge/Docs-aitoearn.ai-FFC6D7?labelColor=414455&logo=readthedocs&logoColor=white)](https://docs.aitoearn.ai/en/home)
 
+<img src="project/aitoearn-web/src/assets/svgs/plat/douyin.svg" width="36" height="36" align="absmiddle" alt="抖音（Douyin）" title="抖音（Douyin）">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/xhs.svg" width="36" height="36" align="absmiddle" alt="小紅書（RedNote）" title="小紅書（RedNote）">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/ks.svg" width="36" height="36" align="absmiddle" alt="快手（Kuaishou）" title="快手（Kuaishou）">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/bilibili.svg" width="36" height="36" align="absmiddle" alt="bilibili" title="bilibili">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/wx-sph.svg" width="36" height="36" align="absmiddle" alt="視頻号（WeChat Channels）" title="視頻号（WeChat Channels）">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/gzh.svg" width="36" height="36" align="absmiddle" alt="微信公式アカウント" title="微信公式アカウント">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/tiktok.svg" width="36" height="36" align="absmiddle" alt="TikTok" title="TikTok">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/youtube.svg" width="36" height="36" align="absmiddle" alt="YouTube" title="YouTube">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/facebook.svg" width="36" height="36" align="absmiddle" alt="Facebook" title="Facebook">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/instagram.svg" width="40" height="40" align="absmiddle" alt="Instagram" title="Instagram">&nbsp;
+<img src="presentation/threads.png" width="36" height="36" align="absmiddle" alt="Threads" title="Threads">&nbsp;
+<img src="presentation/x.png" width="36" height="36" align="absmiddle" alt="X（Twitter）" title="X（Twitter）">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/pinterest.svg" width="36" height="36" align="absmiddle" alt="Pinterest" title="Pinterest">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/linkedin.svg" width="36" height="36" align="absmiddle" alt="LinkedIn" title="LinkedIn">
+
 [简体中文](README.md) · [English](README_EN.md) · 日本語
 
 </div>
