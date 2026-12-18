@@ -1,12 +1,12 @@
 <div align="center">
 
 <h1>
-  <a href="https://aitoearn.ai"><img src="project/aitoearn-web/public/logo.png" width="48" height="48" align="middle" alt=""> AitoEarn：#1 オープンソースの<br>コンテンツマーケティングAIエージェント</a>
+  <a href="https://aitoearn.ai"><img src="project/aitoearn-web/public/logo.png" width="40" height="40" align="absmiddle" alt="AitoEarn"></a>&nbsp;<a href="https://aitoearn.ai">AitoEarn：#1 オープンソースの<br>コンテンツマーケティングAIエージェント</a>
 </h1>
 
-<a href="https://github.com/yikart/AiToEarn/stargazers"><img src="https://img.shields.io/github/stars/yikart/AiToEarn?style=for-the-badge&amp;label=GitHub%20Stars&amp;logo=github&amp;logoColor=white&amp;labelColor=24292F&amp;color=FFD45C" height="36" alt="GitHub Stars"></a>
+<a href="https://github.com/yikart/AiToEarn/stargazers"><img src="https://img.shields.io/github/stars/yikart/AiToEarn?style=for-the-badge&amp;label=GitHub%20Stars&amp;logo=github&amp;logoColor=white&amp;labelColor=24292F&amp;color=FFD45C" height="52" alt="GitHub Stars"></a>
 &nbsp;
-<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" height="36" alt="Trendshift"></a>
+<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" height="52" alt="Trendshift"></a>
 
 [![MIT License](https://img.shields.io/badge/License-MIT-DBCDFF?labelColor=414455&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Node.js 20.18.x](https://img.shields.io/badge/Node.js-20.18.x-DBCDFF?labelColor=414455&logo=nodedotjs&logoColor=white)](https://nodejs.org/about/releases)
