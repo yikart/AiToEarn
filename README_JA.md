@@ -1,15 +1,16 @@
 <div align="center">
 
-<a href="https://docs.aitoearn.ai/zh/home"><img src="presentation/aitoearn-logo.png" alt="AiToEarn" width="360"></a>
+<h1>
+  <a href="https://aitoearn.ai"><img src="project/aitoearn-web/public/logo.png" width="48" height="48" align="middle" alt=""> AitoEarn：#1 オープンソースの<br>コンテンツマーケティングAIエージェント</a>
+</h1>
 
-**OPC（一人会社）のための AI コンテンツマーケティングエージェント**
+<a href="https://github.com/yikart/AiToEarn/stargazers"><img src="https://img.shields.io/github/stars/yikart/AiToEarn?style=for-the-badge&amp;label=GitHub%20Stars&amp;logo=github&amp;logoColor=white&amp;labelColor=24292F&amp;color=FFD45C" height="36" alt="GitHub Stars"></a>
+&nbsp;
+<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" height="36" alt="Trendshift"></a>
 
-[![Stars](https://img.shields.io/github/stars/yikart/AiToEarn?style=flat-square&color=3ECF8E&logo=github)](https://github.com/yikart/AiToEarn/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-3ECF8E?style=flat-square)](LICENSE)
-[![Node](https://img.shields.io/badge/node-20.18.x-3ECF8E?style=flat-square&logo=node.js)](https://nodejs.org/about/releases)
-[![Docs](https://img.shields.io/badge/docs-aitoearn.ai-3ECF8E?style=flat-square)](https://docs.aitoearn.ai/en/home)
-
-<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" alt="Trendshift"></a>
+[![MIT License](https://img.shields.io/badge/License-MIT-DBCDFF?labelColor=414455&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Node.js 20.18.x](https://img.shields.io/badge/Node.js-20.18.x-DBCDFF?labelColor=414455&logo=nodedotjs&logoColor=white)](https://nodejs.org/about/releases)
+[![Docs](https://img.shields.io/badge/Docs-aitoearn.ai-FFC6D7?labelColor=414455&logo=readthedocs&logoColor=white)](https://docs.aitoearn.ai/en/home)
 
 [简体中文](README.md) · [English](README_EN.md) · 日本語
 
