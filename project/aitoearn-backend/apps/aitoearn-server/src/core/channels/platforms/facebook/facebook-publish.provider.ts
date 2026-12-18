@@ -200,6 +200,7 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
         title: input.content.title,
         description: input.content.body,
         contentCategory,
+        coverUrl: input.content.cover?.url,
       })
     }
 
@@ -322,6 +323,7 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
       title?: string
       description?: string
       contentCategory: FacebookContentCategory.Post | FacebookContentCategory.Reel
+      coverUrl?: string
     },
   ): Promise<PublishProviderResult<FacebookDataOption>> {
     // Meta rejects non-H.264 or non-faststart uploads with error 1363045, so normalize
@@ -338,6 +340,17 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
           contentCategory: params.contentCategory,
         },
       )
+
+      if (params.coverUrl) {
+        // video_reels has no cover field. Meta's Reels guide sets a custom cover through
+        // POST /{video-id}/thumbnails with is_preferred=true. A cover failure must not fail the post.
+        try {
+          await this.facebookService.setVideoThumbnail(pageAccessToken, result.videoId, params.coverUrl)
+        }
+        catch (error) {
+          this.logger.warn({ error, videoId: result.videoId }, 'Facebook reel cover was not applied')
+        }
+      }
 
       const permalink = this.buildVideoPermalink(result.videoId)
       const dataOption: FacebookDataOption = {
