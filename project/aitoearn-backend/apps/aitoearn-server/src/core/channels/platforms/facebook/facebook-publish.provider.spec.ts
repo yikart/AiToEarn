@@ -29,6 +29,7 @@ function createProvider() {
       videoId: 'reel-video-id',
     }),
     publishVideoPost: vi.fn(),
+    setVideoThumbnail: vi.fn().mockResolvedValue(undefined),
     publishPhotoStory: vi.fn().mockResolvedValue({
       postId: 'story-id',
       photoId: 'photo-id',
@@ -309,6 +310,49 @@ describe('facebook publish provider routing', () => {
         }),
       ],
     })
+  })
+
+  it('applies content.cover to a Reel as its preferred thumbnail', async () => {
+    const { provider, facebookService } = createProvider()
+
+    await provider.publish({
+      taskId: 'task-id',
+      platform: 'facebook' as never,
+      accountId: 'account-id',
+      content: {
+        body: 'caption',
+        media: [{ url: 'https://cdn.example.test/reel.mp4' }],
+        cover: { url: 'https://cdn.example.test/cover.jpg' },
+      },
+      option: { content_category: FacebookContentCategory.Reel },
+      credential: { accessToken: 'page-token', platformUid: 'page-id' },
+    })
+
+    expect(facebookService.setVideoThumbnail).toHaveBeenCalledWith(
+      'page-token',
+      'reel-video-id',
+      'https://cdn.example.test/cover.jpg',
+    )
+  })
+
+  it('still publishes the Reel when the cover cannot be applied', async () => {
+    const { provider, facebookService } = createProvider()
+    facebookService.setVideoThumbnail.mockRejectedValue(new Error('thumbnail rejected'))
+
+    const result = await provider.publish({
+      taskId: 'task-id',
+      platform: 'facebook' as never,
+      accountId: 'account-id',
+      content: {
+        body: 'caption',
+        media: [{ url: 'https://cdn.example.test/reel.mp4' }],
+        cover: { url: 'https://cdn.example.test/cover.jpg' },
+      },
+      option: { content_category: FacebookContentCategory.Reel },
+      credential: { accessToken: 'page-token', platformUid: 'page-id' },
+    })
+
+    expect(result).toMatchObject({ platformWorkId: 'reel-video-id' })
   })
 
   it('normalizes the video through the compatibility check before publishing a Reel', async () => {

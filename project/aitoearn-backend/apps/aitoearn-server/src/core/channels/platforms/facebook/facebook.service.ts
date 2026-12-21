@@ -588,6 +588,30 @@ export class FacebookService {
     return undefined
   }
 
+  async setVideoThumbnail(pageAccessToken: string, videoId: string, imageUrl: string): Promise<void> {
+    await this.mediaService.withUploadSource({
+      platform: AccountType.Facebook,
+      endpoint: 'setVideoThumbnail.downloadMedia',
+      url: imageUrl,
+    }, async (source) => {
+      const formData = new FormData()
+      formData.append('source', await source.blob({ start: 0, end: source.sizeBytes - 1 }), source.filename)
+      formData.append('is_preferred', 'true')
+      const response = await this.http.post<{ success?: boolean }>(
+        `${this.graphApiBaseUrl}/${videoId}/thumbnails`,
+        formData,
+        { params: { access_token: pageAccessToken } },
+      )
+      if (response.data.success === false) {
+        throw FacebookPlatformException.validation({
+          code: ResponseCode.ChannelPlatformResponseInvalid,
+          category: PlatformErrorCategory.Validation,
+          context: { endpoint: 'setVideoThumbnail' },
+        })
+      }
+    })
+  }
+
   async publishReel(
     pageAccessToken: string,
     pageId: string,
