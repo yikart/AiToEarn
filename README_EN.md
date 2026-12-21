@@ -1,15 +1,31 @@
 <div align="center">
 
-<a href="https://docs.aitoearn.ai/zh/home"><img src="presentation/aitoearn-logo.png" alt="AiToEarn" width="360"></a>
+<h1>
+  <a href="https://aitoearn.ai"><img src="project/aitoearn-web/public/logo.png" width="40" height="40" align="absmiddle" alt="AitoEarn"></a>&nbsp;<a href="https://aitoearn.ai">AitoEarn: #1 Open-Source<br>AI Content Marketing Agent</a>
+</h1>
 
-**The AI Content Marketing Agent for OPCs (One-Person Companies)**
+<a href="https://github.com/yikart/AiToEarn/stargazers"><img src="https://img.shields.io/github/stars/yikart/AiToEarn?style=for-the-badge&amp;label=Stars&amp;logo=github&amp;logoColor=white&amp;labelColor=24292F&amp;color=FFD45C" width="236" height="52" align="absmiddle" alt="GitHub Stars"></a>
+&nbsp;
+<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" width="236" height="52" align="absmiddle" alt="Trendshift"></a>
 
-[![Stars](https://img.shields.io/github/stars/yikart/AiToEarn?style=flat-square&color=3ECF8E&logo=github)](https://github.com/yikart/AiToEarn/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-3ECF8E?style=flat-square)](LICENSE)
-[![Node](https://img.shields.io/badge/node-20.18.x-3ECF8E?style=flat-square&logo=node.js)](https://nodejs.org/about/releases)
-[![Docs](https://img.shields.io/badge/docs-aitoearn.ai-3ECF8E?style=flat-square)](https://docs.aitoearn.ai/en/home)
+[![MIT License](https://img.shields.io/badge/License-MIT-DBCDFF?labelColor=414455&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Node.js 20.18.x](https://img.shields.io/badge/Node.js-20.18.x-DBCDFF?labelColor=414455&logo=nodedotjs&logoColor=white)](https://nodejs.org/about/releases)
+[![Docs](https://img.shields.io/badge/Docs-aitoearn.ai-FFC6D7?labelColor=414455&logo=readthedocs&logoColor=white)](https://docs.aitoearn.ai/en/home)
 
-<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" alt="Trendshift"></a>
+<img src="project/aitoearn-web/src/assets/svgs/plat/douyin.svg" width="36" height="36" align="absmiddle" alt="Douyin" title="Douyin">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/xhs.svg" width="36" height="36" align="absmiddle" alt="Xiaohongshu (RedNote)" title="Xiaohongshu (RedNote)">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/ks.svg" width="36" height="36" align="absmiddle" alt="Kuaishou" title="Kuaishou">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/bilibili.svg" width="36" height="36" align="absmiddle" alt="Bilibili" title="Bilibili">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/wx-sph.svg" width="36" height="36" align="absmiddle" alt="WeChat Channels" title="WeChat Channels">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/gzh.svg" width="36" height="36" align="absmiddle" alt="WeChat Official Accounts" title="WeChat Official Accounts">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/tiktok.svg" width="36" height="36" align="absmiddle" alt="TikTok" title="TikTok">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/youtube.svg" width="36" height="36" align="absmiddle" alt="YouTube" title="YouTube">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/facebook.svg" width="36" height="36" align="absmiddle" alt="Facebook" title="Facebook">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/instagram.svg" width="40" height="40" align="absmiddle" alt="Instagram" title="Instagram">&nbsp;
+<img src="presentation/threads.png" width="36" height="36" align="absmiddle" alt="Threads" title="Threads">&nbsp;
+<img src="presentation/x.png" width="36" height="36" align="absmiddle" alt="X (Twitter)" title="X (Twitter)">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/pinterest.svg" width="36" height="36" align="absmiddle" alt="Pinterest" title="Pinterest">&nbsp;
+<img src="project/aitoearn-web/src/assets/svgs/plat/linkedin.svg" width="36" height="36" align="absmiddle" alt="LinkedIn" title="LinkedIn">
 
 [简体中文](README.md) · English · [日本語](README_JA.md)
 
