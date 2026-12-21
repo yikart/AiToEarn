@@ -149,11 +149,11 @@ Follow this client’s connection guide to switch AiToEarn to the China edition 
 
 <table align="center">
   <tr>
-    <td align="center" width="120">
+    <td align="center" width="180">
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><img src="docs/sponsors/metaso-logo.png" alt="Metaso" width="100"></a><br>
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><strong>Metaso</strong></a>
     </td>
-    <td align="left">
+    <td align="left" width="1020">
       Thanks to <a href="https://metaso.cn/minimax-h3/?s=ATE">Metaso</a> for sponsoring this project!<br>
       <strong>Video Generation API | Metaso</strong><br>
       [MiniMax H3] Video generation at just RMB 0.01 per second, backed by 8000 GPUs:<br>

@@ -149,11 +149,11 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 
 <table align="center">
   <tr>
-    <td align="center" width="120">
+    <td align="center" width="180">
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><img src="docs/sponsors/metaso-logo.png" alt="秘塔科技" width="100"></a><br>
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><strong>秘塔科技</strong></a>
     </td>
-    <td align="left">
+    <td align="left" width="1020">
       感谢<a href="https://metaso.cn/minimax-h3/?s=ATE">秘塔科技</a>对本项目的赞助！<br>
       <strong>视频生成 API｜秘塔科技</strong><br>
       【MiniMax H3】视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br>

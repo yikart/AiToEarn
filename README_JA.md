@@ -149,11 +149,11 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリ�
 
 <table align="center">
   <tr>
-    <td align="center" width="120">
+    <td align="center" width="180">
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><img src="docs/sponsors/metaso-logo.png" alt="秘塔科技" width="100"></a><br>
       <a href="https://metaso.cn/minimax-h3/?s=ATE"><strong>秘塔科技</strong></a>
     </td>
-    <td align="left">
+    <td align="left" width="1020">
       <a href="https://metaso.cn/minimax-h3/?s=ATE">秘塔科技</a>の本プロジェクトへのご支援に感謝します！<br>
       <strong>動画生成 API｜秘塔科技</strong><br>
       【MiniMax H3】動画生成わずか1銭/秒、8000枚のGPUでサービスを支えています：<br>
