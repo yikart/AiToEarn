@@ -120,12 +120,14 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
   private startChildProcess(cliPath: string) {
     this.logger.debug('正在启动 Claude Code Router 子进程...')
 
-    this.childProcess = spawn('node', [cliPath, 'start'], {
+    this.childProcess = spawn(process.execPath, [cliPath, 'start'], {
       cwd: this.sessionDir,
+      windowsHide: true,
       stdio: ['ignore', 'pipe', 'pipe'],
       env: {
         ...process.env,
         HOME: this.sessionDir,
+        USERPROFILE: this.sessionDir,
       },
     })
 
