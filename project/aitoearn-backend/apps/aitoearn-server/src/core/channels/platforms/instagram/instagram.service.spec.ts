@@ -235,10 +235,14 @@ describe('instagram media containers', () => {
     })
   })
 
-  it('passes cover_url for video media containers', async () => {
+  it.each([true, false, undefined])('passes cover_url and AI disclosure %s for reels', async (isAiGenerated) => {
     const service = createService()
 
     setAdapter(service, async (config) => {
+      if (isAiGenerated === undefined)
+        expect(config.params).not.toHaveProperty('is_ai_generated')
+      else
+        expect(config.params.is_ai_generated).toBe(isAiGenerated)
       expect(config.params).toMatchObject({
         video_url: 'https://assets.example.test/reel.mp4',
         media_type: InstagramMediaType.Reels,
@@ -251,6 +255,7 @@ describe('instagram media containers', () => {
     await expect(service.createMediaContainer('access-token', 'ig-user-id', {
       videoUrl: 'https://assets.example.test/reel.mp4',
       coverUrl: 'https://assets.example.test/reel-cover.jpg',
+      isAiGenerated,
       mediaType: InstagramMediaType.Reels,
     })).resolves.toBe('reel-container')
   })

@@ -11,6 +11,7 @@ export enum BilibiliNoReprint {
 }
 
 const BilibiliOptionBaseSchema = z.object({
+  is_ai_generated: z.literal(false).optional().describe('当前适配器不支持原生 AI 声明，请在平台核对'),
   tid: z.number().int().positive().describe('分区 ID'),
   no_reprint: z.enum(BilibiliNoReprint).optional().describe('是否允许转载 0-允许，1-不允许'),
   topic_id: z.number().int().positive().optional().describe('话题 ID'),

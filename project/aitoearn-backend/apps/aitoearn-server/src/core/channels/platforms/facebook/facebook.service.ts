@@ -588,6 +588,37 @@ export class FacebookService {
     return undefined
   }
 
+  async uploadReelCover(token: string, videoId: string, url: string): Promise<void> {
+    await this.mediaService.withUploadSource({
+      platform: AccountType.Facebook,
+      endpoint: 'uploadReelCover',
+      url,
+    }, async (source) => {
+      if (!source.sizeBytes || source.sizeBytes > 10 * 1024 * 1024) {
+        throw FacebookPlatformException.validation({
+          code: ResponseCode.ChannelPlatformMediaUnsupported,
+          category: PlatformErrorCategory.Validation,
+          context: { endpoint: 'uploadReelCover' },
+        })
+      }
+      const thumbnail = new FormData()
+      thumbnail.set('is_preferred', 'true')
+      thumbnail.set('source', await source.blob(), source.filename)
+      const { data } = await this.http.post<{ success?: boolean }>(
+        `${this.graphApiBaseUrl}/${videoId}/thumbnails`,
+        thumbnail,
+        { headers: { Authorization: `Bearer ${token}` }, timeout: 30_000 },
+      )
+      if (data.success === false) {
+        throw FacebookPlatformException.validation({
+          code: ResponseCode.ChannelPlatformResponseInvalid,
+          category: PlatformErrorCategory.Validation,
+          context: { endpoint: 'uploadReelCover' },
+        })
+      }
+    })
+  }
+
   async publishReel(
     pageAccessToken: string,
     pageId: string,
@@ -595,6 +626,7 @@ export class FacebookService {
       videoUrl: string
       description?: string
       contentCategory: FacebookContentCategory.Reel
+      isAiGenerated?: boolean
     },
   ): Promise<FacebookReelPublishResult> {
     const startResponse = await this.http.post<{ video_id: string, upload_url: string }>(
@@ -637,6 +669,8 @@ export class FacebookService {
       finishParams['description'] = params.description
     }
     finishParams['content_category'] = params.contentCategory
+    if (params.isAiGenerated !== undefined)
+      finishParams['is_ai_generated'] = String(params.isAiGenerated)
 
     const finishResponse = await this.http.post<{
       success?: boolean

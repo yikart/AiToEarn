@@ -14,6 +14,7 @@ export enum InstagramMediaType {
 }
 
 export const InstagramOptionSchema = z.object({
+  is_ai_generated: z.boolean().optional().describe('仅 REELS 支持原生 AI 内容声明'),
   alt_text: z.string().max(1000).optional().describe('替代文本'),
   caption: z.string().max(2200).optional().describe('标题'),
   collaborators: z.array(z.string()).max(3).optional().describe('协作者'),
@@ -31,6 +32,9 @@ export const InstagramOptionSchema = z.object({
     x: z.number().describe('标签横向位置'),
     y: z.number().describe('标签纵向位置'),
   })).optional().describe('用户标签'),
+}).refine(option => !option.is_ai_generated || option.media_type === InstagramMediaType.Reels, {
+  path: ['is_ai_generated'],
+  message: 'Instagram AI 内容声明需指定 media_type 为 REELS',
 })
 
 export type InstagramOption = z.infer<typeof InstagramOptionSchema>

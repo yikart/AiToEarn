@@ -29,6 +29,7 @@ function createProvider() {
       videoId: 'reel-video-id',
     }),
     publishVideoPost: vi.fn(),
+    uploadReelCover: vi.fn(),
     publishPhotoStory: vi.fn().mockResolvedValue({
       postId: 'story-id',
       photoId: 'photo-id',
@@ -283,7 +284,7 @@ describe('facebook publish provider routing', () => {
         body: 'caption',
         media: [{ url: 'https://cdn.example.test/reel.mp4' }],
       },
-      option: { content_category: FacebookContentCategory.Reel },
+      option: { content_category: FacebookContentCategory.Reel, is_ai_generated: true },
       credential: { accessToken: 'page-token', platformUid: 'page-id' },
     })
 
@@ -293,6 +294,7 @@ describe('facebook publish provider routing', () => {
       {
         videoUrl: 'https://cdn.example.test/reel.mp4',
         description: 'caption',
+        isAiGenerated: true,
         contentCategory: FacebookContentCategory.Reel,
       },
     )
@@ -409,6 +411,28 @@ describe('facebook publish provider routing', () => {
         }),
       ],
     })
+  })
+
+  it('waits for processing and never retries the video if its requested thumbnail fails', async () => {
+    const { provider, facebookService } = createProvider()
+    const cover = 'https://cdn.example.test/my-cover.jpg'
+    const input = {
+      taskId: 'reel-with-cover',
+      platform: 'facebook' as never,
+      accountId: 'account-id',
+      credential: { accessToken: 'token', platformUid: 'page' },
+      content: { media: [{ url: 'https://cdn.example.test/video.mp4' }], cover: { url: cover } },
+      option: { content_category: FacebookContentCategory.Reel },
+    }
+    const result = await provider.publish(input)
+    const job = { ...input, platformWorkId: result.platformWorkId!, mediaJobs: result.mediaJobs!, dataOption: result.dataOption }
+    facebookService.getVideoStatus.mockResolvedValueOnce({ status: 'processing' }).mockResolvedValueOnce({ status: 'ready' })
+    await expect(provider.finalize(job)).resolves.toMatchObject({ status: 202 })
+    expect(facebookService.uploadReelCover).not.toHaveBeenCalled()
+    facebookService.uploadReelCover.mockRejectedValueOnce(new Error('thumbnail refused'))
+    await expect(provider.finalize(job)).resolves.toMatchObject({ status: 200, platformWorkId: 'reel-video-id' })
+    expect(facebookService.uploadReelCover).toHaveBeenCalledWith('token', 'reel-video-id', cover)
+    expect(facebookService.publishReel).toHaveBeenCalledTimes(1)
   })
 
   it('publishes Reels with the video id and canonical reel URL after media processing', async () => {

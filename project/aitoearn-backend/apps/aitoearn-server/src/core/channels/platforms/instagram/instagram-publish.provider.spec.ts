@@ -196,7 +196,7 @@ describe('instagram publish provider', () => {
     instagramService.createMediaContainer.mockResolvedValueOnce('reel-container-1')
 
     await expect(runWithPollTimers(() => provider.publish({
-      ...createInput('https://assets.example.test/video.mp4', { media_type: InstagramMediaType.Reels }),
+      ...createInput('https://assets.example.test/video.mp4', { media_type: InstagramMediaType.Reels, is_ai_generated: true }),
       content: {
         body: 'caption',
         media: [{ url: 'https://assets.example.test/video.mp4' }],
@@ -217,6 +217,7 @@ describe('instagram publish provider', () => {
       expect.objectContaining({
         videoUrl: 'https://assets.example.test/video.mp4',
         coverUrl: 'https://assets.example.test/reel-cover.jpg',
+        isAiGenerated: true,
         mediaType: InstagramMediaType.Reels,
       }),
     )

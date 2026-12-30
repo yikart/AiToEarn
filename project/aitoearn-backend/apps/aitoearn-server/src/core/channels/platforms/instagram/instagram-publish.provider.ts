@@ -333,6 +333,7 @@ export class InstagramPublishProvider implements PublishProvider<InstagramOption
         videoUrl,
         caption: input.content.body,
         coverUrl: input.content.cover?.url ?? input.option?.cover_url,
+        isAiGenerated: input.option?.is_ai_generated,
         mediaType,
       },
     )

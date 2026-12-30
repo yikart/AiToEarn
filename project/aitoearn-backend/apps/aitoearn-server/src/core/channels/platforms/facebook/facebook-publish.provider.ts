@@ -197,6 +197,8 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
       }
       return this.publishVideo(pageAccessToken, pageId, {
         videoUrl: videoMedia.url,
+        reelCoverUrl: input.content.cover?.url,
+        isAiGenerated: option.is_ai_generated,
         title: input.content.title,
         description: input.content.body,
         contentCategory,
@@ -322,6 +324,8 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
       title?: string
       description?: string
       contentCategory: FacebookContentCategory.Post | FacebookContentCategory.Reel
+      reelCoverUrl?: string
+      isAiGenerated?: boolean
     },
   ): Promise<PublishProviderResult<FacebookDataOption>> {
     // Meta rejects non-H.264 or non-faststart uploads with error 1363045, so normalize
@@ -335,6 +339,7 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
         {
           videoUrl,
           description: params.description,
+          isAiGenerated: params.isAiGenerated,
           contentCategory: params.contentCategory,
         },
       )
@@ -343,6 +348,7 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
       const dataOption: FacebookDataOption = {
         content_category: FacebookContentCategory.Reel,
         videoId: result.videoId,
+        reelCoverUrl: params.reelCoverUrl,
       }
 
       return {
@@ -496,6 +502,15 @@ export class FacebookPublishProvider implements PublishProvider<FacebookOption, 
         videoStatus.status === FacebookVideoStatus.Ready
         || videoStatus.status === FacebookVideoStatus.Published
       ) {
+        // The Reel already exists. A thumbnail failure must never re-submit the video.
+        if (dataOption.reelCoverUrl) {
+          try {
+            await this.facebookService.uploadReelCover(input.credential.accessToken, videoId, dataOption.reelCoverUrl)
+          }
+          catch {
+            this.logger.warn({ taskId: input.taskId, videoId }, 'Facebook Reel published without the requested cover')
+          }
+        }
         return {
           status: 200,
           platformWorkId: videoId,

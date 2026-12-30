@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 export const KwaiOptionSchema = z.object({
+  is_ai_generated: z.literal(false).optional().describe('当前适配器不支持原生 AI 声明，请在平台核对'),
   cover: z.string().optional().describe('封面 URL'),
   stereo_type: z.string().optional().describe('视频类型'),
   merchant_product_id: z.string().optional().describe('挂载商品 ID'),

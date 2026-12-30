@@ -65,6 +65,21 @@ function setAdapter(
 }
 
 describe('facebook service stories', () => {
+  it('posts a preferred thumbnail to the video, without a token in the URL', async () => {
+    const { service } = createService()
+    const calls: InternalAxiosRequestConfig[] = []
+    setAdapter(service, async (request) => {
+      calls.push(request)
+      return createResponse({ success: true }, request)
+    })
+    await service.uploadReelCover('page-token', 'video-1', 'https://cdn.example.test/cover.jpg')
+    expect(calls).toHaveLength(1)
+    expect(calls[0].url).toBe('https://graph.facebook.com/v25.0/video-1/thumbnails')
+    expect(calls[0].headers.get('Authorization')).toBe('Bearer page-token')
+    expect(calls[0].data.get('source')).toBeInstanceOf(Blob)
+    expect(calls[0].data.get('is_preferred')).toBe('true')
+  })
+
   it('publishes photo stories from unpublished page photos', async () => {
     const { service } = createService()
     const requestedUrls: string[] = []
@@ -180,7 +195,7 @@ describe('facebook service stories', () => {
     ])
   })
 
-  it('returns and validates the finish response when publishing reels', async () => {
+  it.each([true, false, undefined])('finishes a Reel with AI disclosure %s', async (isAiGenerated) => {
     const { service, mediaService } = createService()
 
     setAdapter(service, async (config) => {
@@ -212,6 +227,7 @@ describe('facebook service stories', () => {
         video_state: 'PUBLISHED',
         access_token: 'page-token',
         description: 'reel description',
+        ...(isAiGenerated !== undefined ? { is_ai_generated: String(isAiGenerated) } : {}),
         content_category: FacebookContentCategory.Reel,
       })
       return createResponse({ success: true }, config)
@@ -221,6 +237,7 @@ describe('facebook service stories', () => {
       service.publishReel('page-token', 'page-id', {
         videoUrl: 'https://cdn.example.test/reel.mp4',
         description: 'reel description',
+        isAiGenerated,
         contentCategory: FacebookContentCategory.Reel,
       }),
     ).resolves.toEqual({

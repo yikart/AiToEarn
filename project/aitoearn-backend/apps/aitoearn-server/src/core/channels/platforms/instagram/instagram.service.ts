@@ -233,6 +233,7 @@ export class InstagramService {
       videoUrl?: string
       caption?: string
       coverUrl?: string
+      isAiGenerated?: boolean
       isCarouselItem?: boolean
       carouselId?: string
       mediaType?: InstagramMediaType.Image | InstagramMediaType.Reels | InstagramMediaType.Stories
@@ -260,6 +261,7 @@ export class InstagramService {
           }
         : {}),
       ...(params.coverUrl ? { cover_url: params.coverUrl } : {}),
+      ...(params.isAiGenerated !== undefined ? { is_ai_generated: params.isAiGenerated } : {}),
       ...(params.caption && !params.isCarouselItem ? { caption: params.caption } : {}),
       ...(params.isCarouselItem ? { is_carousel_item: 'true' } : {}),
       ...(params.carouselId ? { carousel_id: params.carouselId } : {}),

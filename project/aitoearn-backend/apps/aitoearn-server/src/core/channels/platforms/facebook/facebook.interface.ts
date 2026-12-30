@@ -219,6 +219,7 @@ export type FacebookWebhookFeedChange = Extract<FacebookWebhookChange, { field: 
 
 export const FacebookDataOptionSchema = z.object({
   content_category: z.enum(FacebookContentCategory).optional(),
+  reelCoverUrl: z.string().optional(),
   postId: z.string().optional(),
   storyId: z.string().optional(),
   videoId: z.string().optional(),
