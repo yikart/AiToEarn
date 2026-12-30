@@ -1,11 +1,12 @@
 import { ResponseCode } from '@yikart/common'
 import { GaxiosError } from 'gaxios'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlatformErrorCategory } from '../platforms.exception'
 import { YoutubePrivacyStatus } from './youtube.schema'
 import { YoutubeService } from './youtube.service'
 
 const googleMocks = vi.hoisted(() => ({
+  channelsList: vi.fn(),
   generateAuthUrl: vi.fn(),
   getToken: vi.fn(),
   setCredentials: vi.fn(),
@@ -25,6 +26,7 @@ vi.mock('googleapis', () => ({
       },
     },
     youtube: vi.fn(() => ({
+      channels: { list: googleMocks.channelsList },
       videoCategories: {
         list: googleMocks.videoCategoriesList,
       },
@@ -83,17 +85,43 @@ function createGaxiosError(
   return new GaxiosError('Request failed', config, response)
 }
 
-function createService(mediaService: unknown = {}): YoutubeService {
+function createService(mediaService: unknown = {}, redis: unknown = { getYoutubeChannelQuota: vi.fn().mockResolvedValue(null) }): YoutubeService {
   return new YoutubeService({
     clientId: 'client-id',
     clientSecret: 'client-secret',
     redirectUri: 'https://api.example.test/youtube/callback',
-  } as never, mediaService as never)
+  } as never, mediaService as never, redis as never)
 }
 
 describe('youtube service', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it.each([
+    ['quotaExceeded', '2026-12-28T05:45:00.000Z'],
+    ['dailyLimitExceeded', '2026-12-28T08:00:00.000Z'],
+  ])('backs off analytics for %s but still verifies OAuth with Google', async (reason, retryAt) => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-28T05:44:00Z'))
+    const redis = {
+      getYoutubeChannelQuota: vi.fn().mockResolvedValue({ reason, retryAt }),
+      saveYoutubeChannelQuota: vi.fn().mockResolvedValue(undefined),
+    }
+    const service = createService({}, redis)
+    googleMocks.channelsList.mockRejectedValueOnce(createGaxiosError(
+      { error: { errors: [{ reason }] } },
+      { url: 'https://www.googleapis.com/youtube/v3/channels', method: 'GET', status: 403 },
+    ))
+    const error = { category: PlatformErrorCategory.Quota, platformCause: { platformCode: reason, retryAt } }
+    await expect(service.listChannelInfo('token')).rejects.toMatchObject(error)
+    expect(redis.saveYoutubeChannelQuota).toHaveBeenCalledWith('client-id', reason, new Date(retryAt))
+    await expect(service.getChannelInfo('token', 'channel')).rejects.toMatchObject(error)
+    expect(googleMocks.channelsList).toHaveBeenCalledTimes(1)
   })
 
   it('requests the comment scope exactly once for both legacy and updated OAuth configurations', () => {

@@ -6,6 +6,15 @@ import { ServerRedisKeys } from './server-redis-keys'
 export class ServerRedisService {
   constructor(private readonly redis: RedisService) {}
 
+  async getYoutubeChannelQuota(clientId: string) {
+    return this.redis.getJson<{ reason: string, retryAt: string }>(ServerRedisKeys.youtubeChannelQuota(clientId))
+  }
+
+  async saveYoutubeChannelQuota(clientId: string, reason: string, retryAt: Date) {
+    const ttl = Math.max(1, Math.ceil((retryAt.getTime() - Date.now()) / 1000))
+    return this.redis.setJson(ServerRedisKeys.youtubeChannelQuota(clientId), { reason, retryAt: retryAt.toISOString() }, ttl)
+  }
+
   async incrementRateLimit(key: string, windowSeconds: number): Promise<number> {
     const luaScript = `
       local count = redis.call("INCR", KEYS[1])

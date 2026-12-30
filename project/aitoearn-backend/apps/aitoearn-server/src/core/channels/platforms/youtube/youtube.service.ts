@@ -2,24 +2,33 @@ import type { AxiosError, AxiosInstance } from 'axios'
 import type { Credentials } from 'google-auth-library'
 import type { youtube_v3 } from 'googleapis'
 import type { YouTubeErrorBody } from './youtube.exception'
-import { Injectable } from '@nestjs/common'
+import { Injectable, Logger } from '@nestjs/common'
 import { AccountType, ResponseCode } from '@yikart/common'
 import axios from 'axios'
+import dayjs from 'dayjs'
+import timezone from 'dayjs/plugin/timezone'
+import utc from 'dayjs/plugin/utc'
 import { GaxiosError } from 'gaxios'
 import { google } from 'googleapis'
+import { ServerRedisService } from '../../../../common/redis'
 import { MediaService } from '../../media/media.service'
-import { PlatformErrorCategory } from '../platforms.exception'
+import { PlatformErrorCategory, PlatformErrorCauseType } from '../platforms.exception'
 import { YoutubeConfig } from './youtube.config'
 import { YouTubePlatformException } from './youtube.exception'
 import { YoutubeOAuthGrantType, YoutubeSearchOrder, YoutubeSearchType } from './youtube.schema'
 
+dayjs.extend(utc)
+dayjs.extend(timezone)
+
 @Injectable()
 export class YoutubeService {
+  private readonly logger = new Logger(YoutubeService.name)
   private readonly http: AxiosInstance
 
   constructor(
     private readonly cfg: YoutubeConfig,
     private readonly mediaService: MediaService,
+    private readonly redis: ServerRedisService,
   ) {
     this.http = this.createHttpClient()
   }
@@ -171,6 +180,14 @@ export class YoutubeService {
     videoCount?: number
     viewCount?: number
   }> {
+    // Only suppress analytics reads. OAuth always verifies channel ownership with Google.
+    const quota = await this.redis.getYoutubeChannelQuota(this.cfg.clientId).catch(() => {
+      this.logger.warn('Cannot read YouTube channel quota state')
+      return null
+    })
+    if (quota && Date.parse(quota.retryAt) > Date.now()) {
+      throw this.channelQuotaError(quota.reason, quota.retryAt)
+    }
     const channels = await this.listChannelInfo(accessToken)
     const channel = channels.find(item => item.channelId === channelId)
     if (!channel) {
@@ -182,6 +199,16 @@ export class YoutubeService {
     }
 
     return channel
+  }
+
+  private channelQuotaError(reason: string, retryAt: string) {
+    return new YouTubePlatformException({
+      code: ResponseCode.ChannelPlatformApiFailed,
+      category: PlatformErrorCategory.Quota,
+      context: { endpoint: '/youtube/v3/channels', method: 'GET' },
+      cause: { type: PlatformErrorCauseType.Platform, platformCode: reason, httpStatus: 403, retryAt },
+      retryable: false,
+    })
   }
 
   async listChannelInfo(accessToken: string): Promise<Array<{
@@ -210,7 +237,20 @@ export class YoutubeService {
       }))
     }
     catch (error) {
-      this.throwGoogleApisError(error)
+      const failure = error instanceof GaxiosError ? YouTubePlatformException.fromGaxiosError(error) : error
+      const reason = failure instanceof YouTubePlatformException ? failure.platformCause?.platformCode : undefined
+      if (reason !== 'quotaExceeded' && reason !== 'dailyLimitExceeded')
+        throw failure
+
+      // Only an explicit daily limit warrants waiting until the next Pacific midnight.
+      const zone = 'America/Los_Angeles'
+      const retryAt = reason === 'dailyLimitExceeded'
+        ? dayjs.tz(dayjs().tz(zone).add(1, 'day').format('YYYY-MM-DD'), zone).toDate()
+        : new Date(Date.now() + 60_000)
+      await this.redis.saveYoutubeChannelQuota(this.cfg.clientId, reason, retryAt).catch(() => {
+        this.logger.warn('Cannot save YouTube channel quota state')
+      })
+      throw this.channelQuotaError(reason, retryAt.toISOString())
     }
   }
 

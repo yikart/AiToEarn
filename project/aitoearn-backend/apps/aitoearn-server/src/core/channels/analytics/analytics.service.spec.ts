@@ -72,6 +72,7 @@ function createService() {
   }
   const accountSnapshotRepository = {
     createMany: vi.fn(),
+    getLatestByChannel: vi.fn().mockResolvedValue(null),
   }
   const workSnapshotRepository = {
     createMany: vi.fn(async data => data.map((item: Record<string, unknown>, index: number) => ({
@@ -94,12 +95,61 @@ function createService() {
     registry,
     authService,
     accountRepository,
+    accountSnapshotRepository,
     workSnapshotRepository,
     logger,
   }
 }
 
 describe('analytics service account analytics', () => {
+  function youtubeFixture() {
+    const fixture = createService()
+    fixture.accountRepository.getByIdAndUserId.mockResolvedValue({ id: 'account', type: AccountType.YouTube, account: 'channel' })
+    fixture.authService.getValidCredential.mockResolvedValue({ accessToken: 'token' })
+    const fetchAccountAnalytics = vi.fn().mockResolvedValue({ snapshots: [] })
+    fixture.registry.getAnalytics.mockReturnValue({ fetchAccountAnalytics })
+    return { ...fixture, fetchAccountAnalytics }
+  }
+
+  it('coalesces concurrent reads of one channel and clears the pending request', async () => {
+    const { service, fetchAccountAnalytics } = youtubeFixture()
+    const read = () => service.fetchAccountAnalytics('owner', 'account')
+    await Promise.all([read(), read()])
+    expect(fetchAccountAnalytics).toHaveBeenCalledTimes(1)
+    await read()
+    expect(fetchAccountAnalytics).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([false, true])('reuses a YouTube sample without changing the capture time, stale=%s', async (stale) => {
+    const { service, fetchAccountAnalytics, accountSnapshotRepository, authService } = youtubeFixture()
+    const fetchedAt = new Date(Date.now() - (stale ? 3_600_000 : 1000))
+    accountSnapshotRepository.getLatestByChannel.mockResolvedValue({ _id: 'sample', fetchedAt, metrics: { fansCount: 10 } })
+    fetchAccountAnalytics.mockRejectedValue(new ChannelPlatformException({
+      code: ResponseCode.ChannelPlatformApiFailed,
+      platform: AccountType.YouTube,
+      category: PlatformErrorCategory.Quota,
+      retryable: false,
+      cause: { type: PlatformErrorCauseType.Platform, platformCode: 'quotaExceeded' },
+    }))
+    await expect(service.fetchAccountAnalytics('owner', 'account')).resolves.toMatchObject({
+      snapshotId: 'sample',
+      fetchedAt,
+      metrics: { fansCount: 10 },
+      extra: { cached: true, stale },
+    })
+    expect(accountSnapshotRepository.getLatestByChannel).toHaveBeenCalledWith('owner', 'account', AccountType.YouTube, 'channel', expect.any(Date))
+    expect(fetchAccountAnalytics).toHaveBeenCalledTimes(stale ? 1 : 0)
+    expect(accountSnapshotRepository.createMany).not.toHaveBeenCalled()
+    expect(authService.markAccountOfflineForCredentialFailure).not.toHaveBeenCalled()
+  })
+
+  it('does not hide non-quota failures behind an older snapshot', async () => {
+    const { service, fetchAccountAnalytics, accountSnapshotRepository } = youtubeFixture()
+    accountSnapshotRepository.getLatestByChannel.mockResolvedValue({ fetchedAt: new Date(Date.now() - 3_600_000) })
+    fetchAccountAnalytics.mockRejectedValue(new Error('denied'))
+    await expect(service.fetchAccountAnalytics('owner', 'account')).rejects.toThrow('denied')
+  })
+
   beforeEach(() => {
     vi.clearAllMocks()
   })

@@ -1,5 +1,6 @@
 import type {
   AnalyticsAccountInput,
+  AnalyticsProvider,
   AnalyticsWorkInput,
   ChannelAccountDataSnapshotPayload,
   ChannelAccountMetricsSnapshot,
@@ -18,6 +19,7 @@ import { RelayAccountException } from '../relay/relay-account.exception'
 @Injectable()
 export class AnalyticsService {
   private readonly logger = new Logger(AnalyticsService.name)
+  private readonly youtubeRequests = new Map<string, ReturnType<AnalyticsService['readYoutubeAnalytics']>>()
 
   constructor(
     private readonly registry: PlatformIntegrationRegistry,
@@ -62,11 +64,71 @@ export class AnalyticsService {
       until: params?.until,
     }
 
+    if (platform === AccountType.YouTube && account.account) {
+      const key = JSON.stringify([userId, accountId, account.account, params?.since, params?.until])
+      const pending = this.youtubeRequests.get(key)
+      if (pending)
+        return pending
+      const request = this.readYoutubeAnalytics(userId, input, provider, account.account)
+      this.youtubeRequests.set(key, request)
+      try {
+        return await request
+      }
+      finally {
+        this.youtubeRequests.delete(key)
+      }
+    }
+    return this.fetchAndSaveAccountAnalytics(userId, input, provider)
+  }
+
+  private async readYoutubeAnalytics(userId: string, input: AnalyticsAccountInput, provider: AnalyticsProvider, channelId: string) {
+    const { accountId, platform } = input
+    // channels.list returns current counters. Reuse the stored sample without creating a new one.
+    const snapshot = await this.accountSnapshotRepository.getLatestByChannel(
+      userId,
+      accountId,
+      platform,
+      channelId,
+      new Date(Date.now() - 24 * 60 * 60_000),
+    )
+    if (!snapshot)
+      return this.fetchAndSaveAccountAnalytics(userId, input, provider)
+    const fresh = Date.now() - snapshot.fetchedAt.getTime() < 10 * 60_000
+    if (!fresh) {
+      try {
+        return await this.fetchAndSaveAccountAnalytics(userId, input, provider)
+      }
+      catch (error) {
+        if (!(error instanceof ChannelPlatformException) || error.category !== PlatformErrorCategory.Quota
+          || !['quotaExceeded', 'dailyLimitExceeded'].includes(String(error.platformCause?.platformCode))) {
+          throw error
+        }
+      }
+    }
+    const { fetchedAt, profile, metrics, extra, snapshotAt, platformUid } = snapshot
+    const snapshotId = String(snapshot._id)
+    return {
+      platform,
+      accountId,
+      profile,
+      metrics,
+      snapshotId,
+      fetchedAt,
+      snapshots: [{ id: snapshotId, platformUid, snapshotAt, fetchedAt, profile, metrics, extra }],
+      extra: { ...extra, cached: true, stale: !fresh },
+      message: fresh ? undefined : 'YouTube quota exhausted. Showing the last available snapshot.',
+    }
+  }
+
+  private async fetchAndSaveAccountAnalytics(userId: string, input: AnalyticsAccountInput, provider: AnalyticsProvider) {
+    const { platform, accountId } = input
     let result: Awaited<ReturnType<typeof provider.fetchAccountAnalytics>>
     try {
       result = await provider.fetchAccountAnalytics(input)
     }
     catch (error) {
+      if (platform === AccountType.YouTube && error instanceof ChannelPlatformException && error.category === PlatformErrorCategory.Quota)
+        throw error
       if (!(
         platform === AccountType.YouTube
         && error instanceof ChannelPlatformException
@@ -90,6 +152,8 @@ export class AnalyticsService {
         })
       }
       catch (retryError) {
+        if (retryError instanceof ChannelPlatformException && retryError.category === PlatformErrorCategory.Quota)
+          throw retryError
         await this.authService.markAccountOfflineForCredentialFailure(accountId, retryError, 'platform_auth_failed')
         throw retryError
       }

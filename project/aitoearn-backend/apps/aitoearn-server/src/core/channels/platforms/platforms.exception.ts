@@ -38,6 +38,7 @@ export interface ChannelPlatformErrorContext {
 }
 
 export interface ChannelPlatformErrorCause {
+  retryAt?: string
   type: PlatformErrorCauseType
   httpStatus?: number
   platformCode?: string | number
@@ -97,6 +98,7 @@ export class ChannelPlatformException extends AppException {
       endpoint: input.context?.endpoint,
       httpStatus: input.cause?.httpStatus,
       platformCode: input.cause?.platformCode,
+      retryAt: input.cause?.retryAt,
     }
   }
 

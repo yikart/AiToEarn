@@ -1,4 +1,8 @@
 export class ServerRedisKeys {
+  static youtubeChannelQuota(clientId: string): string {
+    return `channels:youtube:quota:channels.list:${clientId}`
+  }
+
   static rateLimit(key: string): string {
     return `rate_limit:${key}`
   }
