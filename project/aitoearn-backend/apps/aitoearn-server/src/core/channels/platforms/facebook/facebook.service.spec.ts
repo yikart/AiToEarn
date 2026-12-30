@@ -233,6 +233,29 @@ describe('facebook service stories', () => {
     }, expect.any(Function))
   })
 
+  it('uploads a preferred custom thumbnail for a video', async () => {
+    const { service, mediaService } = createService()
+
+    setAdapter(service, async (config) => {
+      expect(config.url).toBe('https://graph.facebook.com/v25.0/video-id/thumbnails')
+      expect(config.method).toBe('post')
+      expect(config.params).toEqual({ access_token: 'page-token' })
+      expect(config.data).toBeInstanceOf(FormData)
+      expect((config.data as FormData).get('is_preferred')).toBe('true')
+      expect((config.data as FormData).get('source')).toBeInstanceOf(Blob)
+      return createResponse({ success: true }, config)
+    })
+
+    await expect(
+      service.setVideoThumbnail('page-token', 'video-id', 'https://cdn.example.test/cover.jpg'),
+    ).resolves.toBeUndefined()
+    expect(mediaService.withUploadSource).toHaveBeenCalledWith({
+      platform: 'facebook',
+      endpoint: 'setVideoThumbnail.downloadMedia',
+      url: 'https://cdn.example.test/cover.jpg',
+    }, expect.any(Function))
+  })
+
   it('requests only the documented video status fields needed by finalize', async () => {
     const { service } = createService()
 
