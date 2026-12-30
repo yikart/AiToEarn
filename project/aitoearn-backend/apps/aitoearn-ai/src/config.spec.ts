@@ -10,6 +10,12 @@ const baseAgentConfig = {
 }
 
 describe('agentConfigSchema', () => {
+  it('accepts only HTTP(S) proxy URLs for the agent router', () => {
+    expect(agentConfigSchema.parse(baseAgentConfig).proxyUrl).toBeUndefined()
+    expect(agentConfigSchema.parse({ ...baseAgentConfig, proxyUrl: 'http://127.0.0.1:7890' }).proxyUrl).toBe('http://127.0.0.1:7890')
+    expect(agentConfigSchema.safeParse({ ...baseAgentConfig, proxyUrl: 'file:///etc' }).success).toBe(false)
+  })
+
   it('applies the existing Claude model defaults', () => {
     const agentConfig = agentConfigSchema.parse(baseAgentConfig)
 

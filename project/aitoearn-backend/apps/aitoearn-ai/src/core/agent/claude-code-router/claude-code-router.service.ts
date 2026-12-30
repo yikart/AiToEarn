@@ -47,6 +47,8 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
   private childProcess: ChildProcess | null = null
   private fileWatcher: FSWatcher | null = null
   private shouldRestart = true
+  private restartTimer?: ReturnType<typeof setTimeout>
+  private restartDelayMs = 1000
   private readonly sessionDir = join(process.cwd(), '.claude-session')
   private readonly configDir = join(this.sessionDir, '.claude-code-router')
   private readonly configPath = join(this.configDir, 'config.json')
@@ -65,6 +67,7 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
 
   async onModuleDestroy() {
     this.shouldRestart = false
+    clearTimeout(this.restartTimer)
 
     if (this.fileWatcher) {
       this.fileWatcher.close()
@@ -96,6 +99,7 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
       PORT: 3456,
       APIKEY: 'ccr',
       NON_INTERACTIVE_MODE: true,
+      PROXY_URL: routerConfig.proxyUrl,
       Providers: [
         {
           name: CLAUDE_CODE_ROUTER_PROVIDER_NAME,
@@ -120,13 +124,16 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
   private startChildProcess(cliPath: string) {
     this.logger.debug('正在启动 Claude Code Router 子进程...')
 
-    this.childProcess = spawn('node', [cliPath, 'start'], {
+    const startedAt = Date.now()
+    const env: NodeJS.ProcessEnv = { ...process.env, HOME: this.sessionDir }
+    if (process.platform === 'win32') {
+      env['USERPROFILE'] = this.sessionDir
+    }
+    this.childProcess = spawn(process.execPath, [cliPath, 'start'], {
+      windowsHide: true,
       cwd: this.sessionDir,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: {
-        ...process.env,
-        HOME: this.sessionDir,
-      },
+      env,
     })
 
     this.childProcess.stdout?.on('data', (data) => {
@@ -137,7 +144,8 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
       this.logger.warn(`Claude Code Router stderr: ${data.toString().trim()}`)
     })
 
-    this.childProcess.on('exit', (code, signal) => {
+    // close covers both normal exits and spawn failures, without scheduling twice.
+    this.childProcess.once('close', (code, signal) => {
       if (code !== null) {
         this.logger.debug(`Claude Code Router 进程退出，退出码: ${code}`)
       }
@@ -147,14 +155,19 @@ export class ClaudeCodeRouterService implements OnModuleInit, OnModuleDestroy {
       this.childProcess = null
 
       if (this.shouldRestart) {
-        this.logger.debug('正在重启 Claude Code Router...')
-        this.startChildProcess(cliPath)
+        if (Date.now() - startedAt >= 60_000) {
+          this.restartDelayMs = 1000
+        }
+        this.restartTimer = setTimeout(() => {
+          if (this.shouldRestart)
+            this.startChildProcess(cliPath)
+        }, this.restartDelayMs)
+        this.restartDelayMs = Math.min(this.restartDelayMs * 2, 30_000)
       }
     })
 
     this.childProcess.on('error', (error) => {
       this.logger.error({ error }, 'Claude Code Router 进程错误')
-      this.childProcess = null
     })
 
     this.logger.debug('Claude Code Router 子进程已启动')

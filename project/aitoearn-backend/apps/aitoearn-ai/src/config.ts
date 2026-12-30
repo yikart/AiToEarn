@@ -174,6 +174,7 @@ const agentModelNameSchema = z.string().min(1).regex(/^[^,]+$/)
 // Agent 配置
 export const agentConfigSchema = z.object({
   baseUrl: z.string(),
+  proxyUrl: z.url({ protocol: /^https?$/ }).optional().describe('仅用于 Agent 模型请求的 HTTP(S) 代理'),
   apiKey: z.string(),
   models: z.array(agentModelNameSchema).min(1).default(defaultAgentModels).describe('Agent 可用模型列表'),
   defaultModel: agentModelNameSchema.default('claude-opus-4-6').describe('Agent 默认模型'),
