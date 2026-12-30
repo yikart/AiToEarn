@@ -241,7 +241,6 @@ export class PublishFlowService {
       linkError?: string
       linkMeta?: Record<string, unknown>
       completedResult?: PublishProviderResult
-      completedAt?: Date
     }> = []
     const queueRecords: Array<{ id: string, platform: AccountType }> = []
     for (const prepared of preparedRecords) {
@@ -260,7 +259,8 @@ export class PublishFlowService {
         title: content.title,
         desc: content.body,
         topics: parseTopicsFromBody(content.body),
-        publishTime: completedAt ?? dto.publishAt,
+        // 插件提交成功不代表平台已到发布时间。保留未来排期，且不再入队。
+        publishTime: completedAt && completedAt > dto.publishAt ? completedAt : dto.publishAt,
         source: dto.context?.source,
         option,
         videoUrl: media.videoUrl,
@@ -289,7 +289,6 @@ export class PublishFlowService {
         linkError: record.linkError,
         linkMeta: record.linkMeta,
         completedResult,
-        completedAt,
       })
     }
 
@@ -329,7 +328,7 @@ export class PublishFlowService {
         await this.stateService.markCreatedPublished(record.id, {
           platformWorkId: record.completedResult.platformWorkId,
           permalink: record.completedResult.permalink,
-          publishAt: record.completedAt,
+          publishAt: record.publishTime,
           dataOption: record.completedResult.dataOption,
           originalWorkLink: record.completedResult.originalWorkLink,
           workStatus: record.completedResult.workStatus,

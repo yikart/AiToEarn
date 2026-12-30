@@ -510,7 +510,11 @@ describe('publish flow service', () => {
     expect(publishRecordRepo.create).not.toHaveBeenCalled()
   })
 
-  it('creates RedNote plugin-auth tasks as completed records without queueing', async () => {
+  it.each([
+    ['2026-05-23T10:00:00.000Z', '2026-05-23T10:00:00.000Z'],
+    ['2026-05-25T12:00:00.000Z', '2026-05-25T12:00:00.000Z'],
+    ['2026-05-22T08:59:50.000Z', '2026-05-22T09:00:00.000Z'],
+  ])('records the correct RedNote plugin time for %s without queueing again', async (requested, expected) => {
     const { service, publishRecordRepo, accountRepo, registry, publish, stateService, queueService } = createService()
 
     accountRepo.getByIdAndUserId.mockResolvedValue({ id: 'account_rednote', type: AccountType.RedNote, uid: 'rednote_uid' })
@@ -529,12 +533,12 @@ describe('publish flow service', () => {
       runtime: {},
     })
 
-    await service.createFlow('user_1', {
+    const result = await service.createFlow('user_1', {
       flowId: 'flow_rednote',
       content: {
         media: [],
       },
-      publishAt: new Date('2026-05-23T10:00:00.000Z'),
+      publishAt: new Date(requested),
       context: {
         source: PublishRecordSource.Web,
       },
@@ -545,6 +549,7 @@ describe('publish flow service', () => {
       }],
     })
 
+    expect(result.tasks[0]).toMatchObject({ publishTime: new Date(expected) })
     expect(publish.publish).toHaveBeenCalledWith(expect.objectContaining({
       taskId: `flow_rednote_${AccountType.RedNote}_account_rednote`,
       platform: AccountType.RedNote,
@@ -560,6 +565,7 @@ describe('publish flow service', () => {
       accountType: AccountType.RedNote,
       uid: 'rednote_uid',
       source: PublishRecordSource.Web,
+      publishTime: new Date(expected),
       status: PublishStatus.Published,
       platformWorkId: 'note_1',
       dataId: 'note_1',
@@ -567,6 +573,7 @@ describe('publish flow service', () => {
       workLink: 'https://www.xiaohongshu.com/explore/note_1',
     }))
     expect(stateService.markCreatedPublished).toHaveBeenCalledWith('record_1', expect.objectContaining({
+      publishAt: new Date(expected),
       platformWorkId: 'note_1',
       permalink: 'https://www.xiaohongshu.com/explore/note_1',
     }))
