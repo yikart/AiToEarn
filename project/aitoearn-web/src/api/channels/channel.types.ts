@@ -1,4 +1,4 @@
-﻿import type { ChannelPublishStatus, PlatformStatus, PublishContentMode } from './channel.constants'
+import type { ChannelPublishStatus, PlatformStatus, PublishContentMode } from './channel.constants'
 import type { PlatType } from '@/app/config/platConfig'
 import type { PubType } from '@/app/config/publishConfig'
 
@@ -423,7 +423,6 @@ export type ChannelPublishRecordListVo
       rows?: ChannelPublishRecordItem[]
     }
 
-
 /**
  * ChannelPublishUserActionVo 响应数据。
  */
@@ -442,6 +441,8 @@ export interface ChannelPublishUserActionVo {
 export interface ChannelPublishRecordQueryParams {
   accountId?: string
   accountType?: PlatType
+  workId?: string
+  mediaMd5sum?: string
   status?: ChannelPublishStatus
   time?: [string, string]
 }

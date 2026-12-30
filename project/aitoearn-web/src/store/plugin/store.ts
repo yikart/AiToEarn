@@ -171,7 +171,7 @@ function isFinalProgressEvent(progress: ProgressEvent) {
 
 function getWxSphLinkAnchor(result: { workId?: string, platformData?: unknown }) {
   const platformData = result.platformData as WxSphLinkAnchor | undefined
-  const mediaMd5sum = platformData?.mediaMd5sum || result.workId
+  const mediaMd5sum = platformData?.mediaMd5sum || (result.workId && /^[\da-f]{32}$/i.test(result.workId) ? result.workId : undefined)
 
   if (!mediaMd5sum) {
     return null
@@ -237,10 +237,10 @@ function applyPluginPublishResultToFlow(
     const wxSphAnchor = getWxSphLinkAnchor(result)
     flowItem.option = {
       ...(flowItem.option || {}),
-      workId: wxSphAnchor?.mediaMd5sum || result.workId,
+      workId: result.workId || wxSphAnchor?.mediaMd5sum,
       workLink: result.shareLink,
       linkStatus: wxSphAnchor && !result.shareLink ? 'pending' : 'ready',
-      linkMeta: wxSphAnchor || undefined,
+      linkMeta: wxSphAnchor ? { ...wxSphAnchor, pluginWorkId: result.workId } : undefined,
     }
   }
 }

@@ -48,6 +48,8 @@ export class PublishRecordReadService {
 
   async listByUserId(userId: string, query?: {
     accountId?: string
+    workId?: string
+    mediaMd5sum?: string
     accountType?: AccountType
     flowId?: string
     source?: PublishRecordSource
@@ -99,6 +101,9 @@ export class PublishRecordReadService {
     }
 
     const linkStatus = data.linkStatus || PublishRecordLinkStatus.READY
+    const linkMeta = record.accountType === AccountType.WeChatChannels && data.linkMeta !== undefined
+      ? { ...record.linkMeta, ...data.linkMeta }
+      : data.linkMeta
     if (linkStatus !== PublishRecordLinkStatus.READY) {
       const $set: Partial<PublishRecord> = {
         linkStatus,
@@ -108,8 +113,8 @@ export class PublishRecordReadService {
         $set.dataId = data.dataId
       if (data.platformWorkId)
         $set.platformWorkId = data.platformWorkId
-      if (data.linkMeta !== undefined)
-        $set.linkMeta = data.linkMeta
+      if (linkMeta !== undefined)
+        $set.linkMeta = linkMeta
       const updated = await this.publishRecordRepo.updateById(id, {
         $set,
       })
@@ -144,8 +149,8 @@ export class PublishRecordReadService {
     }
     if (data.platformWorkId)
       $set.platformWorkId = data.platformWorkId
-    if (data.linkMeta !== undefined)
-      $set.linkMeta = data.linkMeta
+    if (linkMeta !== undefined)
+      $set.linkMeta = linkMeta
     if (Object.values(PublishType).includes(workLinkInfo.type as PublishType))
       $set.type = workLinkInfo.type as PublishType
     const $unset: Record<string, 1> = {}
@@ -261,6 +266,8 @@ export class PublishRecordReadService {
     path: string,
     query?: {
       accountId?: string
+      workId?: string
+      mediaMd5sum?: string
       accountType?: AccountType
       flowId?: string
       source?: PublishRecordSource
@@ -290,10 +297,23 @@ export class PublishRecordReadService {
           ...query,
           accountId: account.relayAccountRef,
         })
-        records.push(...relayRecords.map(record => this.withLocalRelayAccountId(record, account.id)))
+        for (const record of relayRecords) {
+          // Older relays may ignore new query fields. Never present an unrelated post as a match.
+          if (query?.workId || query?.mediaMd5sum) {
+            if (record.accountId !== account.relayAccountRef || record.accountType !== AccountType.WeChatChannels)
+              continue
+            if (query.workId && query.workId !== record.platformWorkId && query.workId !== record.linkMeta?.['pluginWorkId'])
+              continue
+            if (query.mediaMd5sum && query.mediaMd5sum !== record.linkMeta?.['mediaMd5sum'])
+              continue
+          }
+          records.push(this.withLocalRelayAccountId(record, account.id))
+        }
       }
       catch (error) {
         this.logger.error(error, 'Fetch relay publish records failed')
+        if (query?.workId || query?.mediaMd5sum)
+          throw error
       }
     }
 

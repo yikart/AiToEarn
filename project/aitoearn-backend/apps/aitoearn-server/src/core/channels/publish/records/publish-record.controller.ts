@@ -13,7 +13,7 @@ export class PublishRecordController {
 
   @ApiDoc({
     summary: '获取发布历史',
-    description: '分页获取用户发布历史记录',
+    description: '按当前用户查询已登记的发布记录。视频号可按账号和插件作品 ID 或媒体摘要核对，空结果不能排除平台已有预约。',
     query: PublishRecordListQueryDto.schema,
     response: [ChannelPublishRecordVo],
   })
@@ -27,6 +27,8 @@ export class PublishRecordController {
       accountType: query.accountType,
       status: query.status,
       time: query.time,
+      workId: query.workId,
+      mediaMd5sum: query.mediaMd5sum,
     })
     return records.map(record => ChannelPublishRecordVo.create(record))
   }

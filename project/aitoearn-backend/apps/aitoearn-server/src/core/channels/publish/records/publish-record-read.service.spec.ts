@@ -56,6 +56,22 @@ function createService(input: {
 }
 
 describe('publish record read service', () => {
+  it('scopes video lookups to the owner and filters results from older relays', async () => {
+    const query = { accountId: 'local', accountType: AccountType.WeChatChannels, workId: 'plugin-id', mediaMd5sum: 'digest' }
+    const local = { listByFilter: vi.fn().mockResolvedValue([]) }
+    const match = { accountId: 'remote', accountType: AccountType.WeChatChannels, linkMeta: { pluginWorkId: 'plugin-id', mediaMd5sum: 'digest' } }
+    const get = vi.fn().mockResolvedValue([match, { ...match, accountId: 'other' }, { ...match, linkMeta: { mediaMd5sum: 'digest' } }])
+    const service = createService({
+      publishRecordRepo: local,
+      accountRepository: { getByIdAndUserId: vi.fn().mockResolvedValue({ id: 'local', relayAccountRef: 'remote' }) },
+      relayClientService: { enabled: true, get },
+    })
+    await expect(service.listByUserId('owner', query)).resolves.toEqual([{ ...match, accountId: 'local' }])
+    expect(local.listByFilter).toHaveBeenCalledWith({ ...query, userId: 'owner' })
+    get.mockRejectedValueOnce(new Error('unavailable'))
+    await expect(service.listByUserId('owner', query)).rejects.toThrow('unavailable')
+  })
+
   it('returns local public detail without fetching relay records', async () => {
     const localRecord = {
       id: 'record-1',

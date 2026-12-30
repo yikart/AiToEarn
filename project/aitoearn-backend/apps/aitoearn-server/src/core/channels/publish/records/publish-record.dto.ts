@@ -20,7 +20,12 @@ export class PublishRecordAccountQueryDto extends createZodDto(PublishRecordAcco
 
 export const PublishRecordListQuerySchema = PublishRecordAccountQuerySchema.extend({
   status: z.coerce.number().pipe(z.enum(PublishStatus)).optional().describe('发布状态'),
-})
+  workId: z.string().trim().min(1).max(256).optional().describe('视频号插件作品 ID'),
+  mediaMd5sum: z.string().trim().min(1).max(128).optional().describe('视频号插件媒体摘要'),
+}).refine(
+  query => (!query.workId && !query.mediaMd5sum) || (query.accountType === AccountType.WeChatChannels && !!query.accountId?.trim()),
+  { message: 'Video lookup requires accountType=wxSph and accountId', path: ['accountId'] },
+)
 
 export class PublishRecordListQueryDto extends createZodDto(PublishRecordListQuerySchema) {}
 

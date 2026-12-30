@@ -2,6 +2,7 @@ import { AccountType } from '@yikart/common'
 import { PublishRecordLinkStatus, PublishRecordSource, PublishStatus, PublishType } from '@yikart/mongodb'
 import { describe, expect, it, vi } from 'vitest'
 import { PublishRecordController } from './publish-record.controller'
+import { PublishRecordListQuerySchema } from './publish-record.dto'
 
 vi.mock('@yikart/aitoearn-auth', () => ({
   GetToken: () => () => undefined,
@@ -36,6 +37,13 @@ vi.mock('../../works/work.service', () => ({
 }))
 
 describe('publish record controller', () => {
+  it('requires a specific WeChat Channels account for plugin receipt lookups', () => {
+    expect(PublishRecordListQuerySchema.safeParse({ workId: 'work-1' }).success).toBe(false)
+    expect(PublishRecordListQuerySchema.safeParse({ accountId: 'a', accountType: AccountType.Douyin, mediaMd5sum: 'hash' }).success).toBe(false)
+    expect(PublishRecordListQuerySchema.parse({ accountId: 'a', accountType: AccountType.WeChatChannels, workId: 'work-1' }))
+      .toMatchObject({ workId: 'work-1' })
+  })
+
   it('returns only publish record VO fields from list responses', async () => {
     const recordReadService = {
       listByUserId: vi.fn(async () => [{

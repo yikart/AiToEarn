@@ -775,6 +775,12 @@ export class PublishRecordRepository extends BaseRepository<PublishRecord> {
       }),
       ...(query.uid !== undefined && { uid: query.uid }),
     }
+    if (query.workId) {
+      filters.$or = [{ platformWorkId: query.workId }, { 'linkMeta.pluginWorkId': query.workId }]
+    }
+    if (query.mediaMd5sum) {
+      filters['linkMeta.mediaMd5sum'] = query.mediaMd5sum
+    }
     const db = this.publishRecordModel.find(filters).sort({
       createdAt: -1,
     }).lean({ virtuals: true })

@@ -50,7 +50,8 @@ export class RelayClientService {
     })
 
     if (!signResult?.uploadUrl) {
-      throw new Error(`uploadSign returned no uploadUrl: ${JSON.stringify(signResult)}`)
+      this.logger.error('Relay upload signature returned no upload URL')
+      throw new AppException(ResponseCode.RelayServerUnavailable)
     }
 
     await axios.put(signResult.uploadUrl, fileResponse.data, {
@@ -77,13 +78,15 @@ export class RelayClientService {
         },
       })
       if (response.data.code !== 0) {
-        this.logger.error({ message: 'Relay API returned error', url: options.url, code: response.data.code, relayMessage: response.data.message })
-        throw new Error(`Relay API error [${response.data.code}]: ${response.data.message}`)
+        this.logger.error({ message: 'Relay API returned error', url: options.url, code: response.data.code })
+        throw new AppException(ResponseCode.RelayServerUnavailable)
       }
       return response.data.data as T
     }
     catch (error) {
-      this.logger.error(error, `Relay request failed: ${options.url}`)
+      if (error instanceof AppException)
+        throw error
+      this.logger.error({ message: 'Relay request failed', url: options.url, status: axios.isAxiosError(error) ? error.response?.status : undefined })
       throw new AppException(ResponseCode.RelayServerUnavailable)
     }
   }
