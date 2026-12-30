@@ -57,7 +57,8 @@ function listSourceFiles(dir: string): string[] {
 }
 
 function collectMatches(file: string, content: string, pattern: RegExp): string[] {
-  return Array.from(content.matchAll(pattern), match => `${relative(channelsRoot, file)}:${lineOf(content, match.index ?? 0)}`)
+  const relativePath = relative(channelsRoot, file).split('\\').join('/')
+  return Array.from(content.matchAll(pattern), match => `${relativePath}:${lineOf(content, match.index ?? 0)}`)
 }
 
 function lineOf(content: string, index: number): number {
