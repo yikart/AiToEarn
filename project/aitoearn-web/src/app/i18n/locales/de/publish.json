@@ -76,6 +76,7 @@
   },
   "creationInfo": "Sie haben dies am {{date}} erstellt",
   "form": {
+    "reelAiGenerated": "KI-generierte Inhalte in diesem Reel kennzeichnen",
     "title": "Titel",
     "titlePlaceholder": "Titel eingeben",
     "partition": "Partition",
@@ -370,6 +371,7 @@
     "cancelPublishSuccess": "Veröffentlichung abgebrochen",
     "rescheduleSuccess": "Veröffentlichungszeit aktualisiert",
     "publishNowSuccess": "Sofortige Veröffentlichung gestartet",
+    "checkDouyinBeforeRetry": "Prüfe zuerst den Beitrag und die Uhrzeit im Douyin Creator Center. Brich den erneuten Versuch ab, wenn der Beitrag bereits geplant oder veröffentlicht ist, um Duplikate zu vermeiden.",
     "retryPublishSuccess": "Erneute Veröffentlichung gestartet",
     "continuePublish": "Veröffentlichung fortsetzen"
   },

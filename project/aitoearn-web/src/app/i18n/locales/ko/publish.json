@@ -76,6 +76,7 @@
   },
   "creationInfo": "{{date}}에 생성됨",
   "form": {
+    "reelAiGenerated": "이 릴스에 AI 생성 콘텐츠가 포함되었음을 표시",
     "title": "제목",
     "titlePlaceholder": "제목 입력",
     "partition": "파티션",
@@ -370,6 +371,7 @@
     "cancelPublishSuccess": "게시가 취소되었습니다",
     "rescheduleSuccess": "게시 시간이 수정되었습니다",
     "publishNowSuccess": "즉시 게시를 시작했습니다",
+    "checkDouyinBeforeRetry": "먼저 Douyin 크리에이터 센터에서 게시물과 예약 시간을 확인하세요. 이미 예약되었거나 게시된 경우 중복 게시를 방지하려면 재시도를 취소하세요.",
     "retryPublishSuccess": "재게시를 시작했습니다",
     "continuePublish": "계속 게시"
   },

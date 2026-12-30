@@ -11,6 +11,7 @@ import { forwardRef, memo } from 'react'
 import { useTransClient } from '@/app/i18n/client'
 import usePlatParamsCommon from '@/components/PublishDialog/compoents/PlatParamsSetting/hooks/usePlatParamsCoomon'
 import PubParmasTextarea from '@/components/PublishDialog/compoents/PubParmasTextarea'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/utils/className'
@@ -81,6 +82,23 @@ const InstagramParams = memo(
                     </div>
                   </RadioGroup>
                 </div>
+                {pubItem.params.video && (!pubItem.params.option.instagram?.media_type || pubItem.params.option.instagram.media_type === 'REELS') && (
+                  <Label className="mt-3 flex cursor-pointer items-center gap-2">
+                    <Checkbox
+                      checked={pubItem.params.option.instagram?.is_ai_generated ?? false}
+                      onCheckedChange={(checked) => {
+                        const option = pubItem.params.option
+                        setOnePubParams({
+                          option: {
+                            ...option,
+                            instagram: { ...option.instagram, is_ai_generated: checked === true },
+                          },
+                        }, pubItem.account.id)
+                      }}
+                    />
+                    {t('form.reelAiGenerated')}
+                  </Label>
+                )}
               </>
             )}
           />

@@ -102,6 +102,7 @@ export interface IPlatOption {
     sourceUrl?: string
   }
   facebook?: PlatformPublishOption & {
+    is_ai_generated?: boolean
     // 页面 ID
     page_id?: string
     // 是否发布为 Reels
@@ -124,6 +125,7 @@ export interface IPlatOption {
     video_state?: string
   }
   instagram?: PlatformPublishOption & {
+    is_ai_generated?: boolean
     // 内容类型：post(Post)、reel(Reel)、story(Story)
     content_category?: string
     // 是否发布为 Reels

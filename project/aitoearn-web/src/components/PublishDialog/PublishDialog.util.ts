@@ -618,6 +618,7 @@ function buildFacebookOption(item: PubItem) {
 
   return compactPublishOption({
     content_category: contentCategory,
+    is_ai_generated: contentCategory === 'reel' ? option?.is_ai_generated : undefined,
   })
 }
 
@@ -629,6 +630,7 @@ function buildInstagramOption(item: PubItem) {
   return compactPublishOption({
     content_category: contentCategory,
     media_type: mediaType,
+    is_ai_generated: mediaType === 'REELS' ? option?.is_ai_generated : undefined,
   })
 }
 

@@ -76,6 +76,7 @@
   },
   "creationInfo": "您于 {{date}} 创建了此内容",
   "form": {
+    "reelAiGenerated": "声明此 Reel 含 AI 生成的内容",
     "title": "标题",
     "titlePlaceholder": "请输入标题",
     "partition": "分区",
@@ -378,6 +379,7 @@
     "cancelPublishSuccess": "已取消发布",
     "rescheduleSuccess": "发布时间已修改",
     "publishNowSuccess": "已开始立即发布",
+    "checkDouyinBeforeRetry": "请先在抖音创作者中心核对作品和定时时间。若作品已排期或发布，请取消重试，以免重复投稿。",
     "retryPublishSuccess": "已开始重试发布",
     "continuePublish": "继续发布"
   },

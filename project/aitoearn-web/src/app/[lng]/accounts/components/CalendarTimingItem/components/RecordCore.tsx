@@ -617,11 +617,7 @@ const RecordCore = memo(
       }
     }
 
-    const handleRetryPublish = async () => {
-      if (!canRetryPublishRecord(activeRecord.status)) {
-        return
-      }
-
+    const retryPublish = async () => {
       setRetryLoading(true)
       try {
         const res = await retryChannelPublishTaskApi(getPublishRecordTaskId(activeRecord))
@@ -643,6 +639,23 @@ const RecordCore = memo(
       finally {
         setRetryLoading(false)
       }
+    }
+
+    const handleRetryPublish = async () => {
+      if (retryLoading || !canRetryPublishRecord(activeRecord.status))
+        return
+
+      if (activeRecord.accountType === PlatType.Douyin) {
+        await confirm({
+          title: t('buttons.retryPublish'),
+          content: t('record.checkDouyinBeforeRetry'),
+          okText: t('buttons.retryPublish'),
+          cancelText: t('buttons.cancel'),
+          onOk: retryPublish,
+        })
+        return
+      }
+      await retryPublish()
     }
 
     const shouldShowRecordMetrics = !isWxSphRecord && (workMetricsLoading || !!activeEngagement)

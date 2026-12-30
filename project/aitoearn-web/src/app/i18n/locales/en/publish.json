@@ -76,6 +76,7 @@
   },
   "creationInfo": "You created this on {{date}}",
   "form": {
+    "reelAiGenerated": "Disclose AI-generated content in this Reel",
     "title": "Title",
     "titlePlaceholder": "Enter title",
     "partition": "Partition",
@@ -377,6 +378,7 @@
     "cancelPublishSuccess": "Publish canceled",
     "rescheduleSuccess": "Publish time updated",
     "publishNowSuccess": "Publish started",
+    "checkDouyinBeforeRetry": "Check the post and its time in Douyin Creator Center first. If it is already scheduled or published, cancel this retry to avoid a duplicate.",
     "retryPublishSuccess": "Retry started",
     "continuePublish": "Continue publishing"
   },

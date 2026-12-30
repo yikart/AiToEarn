@@ -76,6 +76,7 @@
   },
   "creationInfo": "{{date}}に作成されました",
   "form": {
+    "reelAiGenerated": "このリールに AI 生成コンテンツが含まれることを申告する",
     "title": "タイトル",
     "titlePlaceholder": "タイトルを入力",
     "partition": "カテゴリ",
@@ -369,6 +370,7 @@
     "cancelPublishSuccess": "公開をキャンセルしました",
     "rescheduleSuccess": "公開時間を更新しました",
     "publishNowSuccess": "今すぐ公開を開始しました",
+    "checkDouyinBeforeRetry": "先に抖音クリエイターセンターで作品と予約時刻を確認してください。予約済みまたは公開済みの場合は、重複投稿を防ぐため再試行をキャンセルしてください。",
     "retryPublishSuccess": "再公開を開始しました",
     "continuePublish": "公開を続ける"
   },

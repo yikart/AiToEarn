@@ -76,6 +76,7 @@
   },
   "creationInfo": "Vous avez créé ceci le {{date}}",
   "form": {
+    "reelAiGenerated": "Signaler le contenu généré par IA dans ce Reel",
     "title": "Titre",
     "titlePlaceholder": "Entrez le titre",
     "partition": "Partition",
@@ -370,6 +371,7 @@
     "cancelPublishSuccess": "Publication annulée",
     "rescheduleSuccess": "Heure de publication mise à jour",
     "publishNowSuccess": "Publication lancée",
+    "checkDouyinBeforeRetry": "Vérifiez la publication et son horaire dans le Centre des créateurs Douyin. Si elle est déjà programmée ou publiée, annulez cette tentative pour éviter un doublon.",
     "retryPublishSuccess": "Nouvelle tentative lancée",
     "continuePublish": "Continuer la publication"
   },
