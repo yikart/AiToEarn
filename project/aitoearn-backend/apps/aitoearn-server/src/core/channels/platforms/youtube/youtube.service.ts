@@ -63,7 +63,8 @@ export class YoutubeService {
     const oauth2Client = this.createOAuth2Client()
     return oauth2Client.generateAuthUrl({
       access_type: 'offline',
-      scope: scopes,
+      // YouTube 评论接口要求此权限，旧部署的自定义 scopes 可能未包含它。
+      scope: [...new Set([...scopes, 'https://www.googleapis.com/auth/youtube.force-ssl'])],
       state,
       prompt: 'consent',
     })

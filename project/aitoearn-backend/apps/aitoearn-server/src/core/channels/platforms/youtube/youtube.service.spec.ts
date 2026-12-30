@@ -6,6 +6,7 @@ import { YoutubePrivacyStatus } from './youtube.schema'
 import { YoutubeService } from './youtube.service'
 
 const googleMocks = vi.hoisted(() => ({
+  generateAuthUrl: vi.fn(),
   getToken: vi.fn(),
   setCredentials: vi.fn(),
   videoCategoriesList: vi.fn(),
@@ -18,7 +19,7 @@ vi.mock('googleapis', () => ({
   google: {
     auth: {
       OAuth2: class OAuth2 {
-        generateAuthUrl = vi.fn()
+        generateAuthUrl = googleMocks.generateAuthUrl
         getToken = googleMocks.getToken
         setCredentials = googleMocks.setCredentials
       },
@@ -93,6 +94,28 @@ function createService(mediaService: unknown = {}): YoutubeService {
 describe('youtube service', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it('requests the comment scope exactly once for both legacy and updated OAuth configurations', () => {
+    const service = createService()
+    const scopes = [
+      'https://www.googleapis.com/auth/youtube',
+      'https://www.googleapis.com/auth/youtube.upload',
+      'https://www.googleapis.com/auth/userinfo.profile',
+    ]
+    const commentScope = 'https://www.googleapis.com/auth/youtube.force-ssl'
+    const expectedScopes = [...scopes, commentScope]
+
+    service.generateAuthUrl(scopes, 'bind')
+    service.generateAuthUrl(expectedScopes, 'reauthorize')
+
+    expect(googleMocks.generateAuthUrl).toHaveBeenCalledWith(
+      expect.objectContaining({ scope: expectedScopes, state: 'bind' }),
+    )
+    expect(googleMocks.generateAuthUrl).toHaveBeenCalledWith(
+      expect.objectContaining({ scope: expectedScopes, state: 'reauthorize' }),
+    )
+    expect(scopes).not.toContain(commentScope)
   })
 
   it('rejects OAuth token exchange responses without access_token', async () => {
