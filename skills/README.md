@@ -1,10 +1,10 @@
 # AI 助手插件与通用技能
 
-从[首页安装表](../README.md#ai-助手插件)选择客户端和站点，将安装提示词发送给助手。
+在[首页安装指南](../README.md#ai-助手插件)中展开对应的客户端，按说明安装并授权。
 
 | 客户端 | 安装入口 |
 | --- | --- |
-| Codex | [专用插件](codex-plugin-aitoearn/README.md)，通过本地插件市场安装 |
+| Codex | 在[官方插件市场](https://chatgpt.com/plugins)搜索 `AiToEarn` 并安装，按[插件指南](codex-plugin-aitoearn/README.md)授权 |
 | Claude Code | [专用插件](claude-plugin-aitoearn/README.md) |
 | DeepSeek Harness | 在插件市场搜索 `aitoearn`，按[安装指南](dsh-plugin-aitoearn/README.md)选择中国版或国际版 |
 | 豆包 | 导入[专用技能](doubao-skill-aitoearn/)，按[连接指南](doubao-skill-aitoearn/references/mcp-connector.md)添加连接器 |

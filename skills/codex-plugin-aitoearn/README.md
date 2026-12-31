@@ -1,27 +1,19 @@
 # AiToEarn — Codex 插件包
 
-此包通过 AiToEarn 的本地插件市场安装到 Codex。插件通过 AiToEarn MCP 提供创作、媒体生产与全平台发布能力。
+在 Codex 中使用 AiToEarn 创作文案、生成图片和视频，并发布到多个平台。
 
-## 一键安装提示词 / One-click install prompt
+## 从官方插件市场安装
 
-中国版：
+1. 打开 Codex 的「插件」（Plugins），在[官方插件市场](https://chatgpt.com/plugins)搜索 `AiToEarn`，打开插件详情页并点击安装。无需运行安装命令。
+2. 插件默认连接中国版（`aitoearn.cn`）。如果使用 `aitoearn.ai`，请先[切换到国际版](../../README.md#切换中国版和国际版)。确认站点后按提示完成 OAuth 授权。两站需要分别授权。
+3. 新建对话，发送「请用 AiToEarn 列出可用的发布渠道」。返回的平台列表可以验证连接，已绑定的账号需要另行查询。
 
-```text
-请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
-```
+## Install from the official plugin directory
 
-International:
+1. Open **Plugins** in Codex, search the [official plugin directory](https://chatgpt.com/plugins) for `AiToEarn`, and install it from the plugin page. No terminal commands are needed.
+2. The plugin connects to China (`aitoearn.cn`) by default. If you use `aitoearn.ai`, [switch to the International edition](../../README_EN.md#switch-between-china-and-international-editions) first. Each site requires separate OAuth authorization.
+3. Start a new chat and ask “Use AiToEarn to list the available publishing channels” to verify the connection.
 
-```text
-Install the AiToEarn International edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn at https://aitoearn.ai/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
-```
+## 连接排查
 
-安装成功后，在安装副本的插件根目录运行 `python3 skills/aitoearn/scripts/finish_install.py cn`（国际版用 `ai`）。脚本会查询发布渠道；需要授权时，立即把输出的链接作为可点击链接发给用户并保持进程等待回调，之后再报告渠道查询结果。
-
-安装脚本按提示词中的 `--edition` 准备本地插件。安装后 Codex 自动加载所选站点的 MCP 连接，首次使用时按提示完成 OAuth 授权。
-
-## OAuth MCP 配置与授权
-
-中国站首次授权或遇到续期错误 `invalid_scope` 时，从插件根目录运行 `python3 skills/aitoearn/scripts/login.py cn`，打开输出的中国站链接并确认授权。脚本通过 Codex 退出所选站点的旧登录，确认默认连接已退出，再发起授权。回调后由新的默认 Codex 进程查询发布渠道，成功后输出平台列表。
-
-安装、切换站点、授权与渠道验证见[连接指南](skills/aitoearn/references/mcp-connector.md)。
+如果没有返回发布渠道，或授权时遇到 `invalid_scope`，请按[连接指南](skills/aitoearn/references/mcp-connector.md)检查当前站点和 OAuth 授权。

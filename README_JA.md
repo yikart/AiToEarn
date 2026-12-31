@@ -42,24 +42,16 @@ AiToEarn は AI エージェントの自動化により、OPC（一人会社）�
 
 ## AI アシスタントプラグイン
 
-Codex、DeepSeek Harness、豆包には専用パッケージがあります。WorkBuddy では内蔵エキスパートを利用できます。その他の AI アシスタントは[共通スキル](skills/aitoearn/)を使用します。クライアント名を開くと、インストール用プロンプトをコピーできます。既定の接続先は中国サイトです。[インストールガイド（英語）](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client)ではタブでクライアントを選べます。国際版を新規インストールする場合は、クライアントごとの国際版プロンプトを使用してください。インストール済みの場合は、下の[サイト切り替え用プロンプト](#中国版と国際版を切り替える)を使用してください。
+Codex と DeepSeek Harness では、それぞれのプラグインマーケットから AiToEarn をインストールできます。豆包では専用スキル、WorkBuddy では内蔵エキスパート、その他の AI アシスタントでは[共通スキル](skills/aitoearn/)を使用します。手順は以下のクライアント名を開くか、[インストールガイド（英語）](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client)をご覧ください。
 
 スキルのインポート機能がない場合は、[SKILL.md](skills/aitoearn/SKILL.md) をチャットに添付または貼り付け、作業に応じて[ガイド](skills/aitoearn/references/)を追加してください。原稿や企画はチャットで作成できます。AiToEarn のツールには MCP 接続と OAuth 認証が必要です。
 
 <details open>
 <summary>Codex</summary>
 
-**中国版（既定）**
-
-```text
-Codex に AiToEarn 中国版をインストールしてください。https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順に従い、--client codex --edition cn を指定してスクリプトを実行し、返された marketplace_root からプラグインをインストールしてください。Codex で aitoearn-cn が有効になり、接続先が https://aitoearn.cn/api/ai/agent/mcp であることを確認してください。必要に応じて OAuth 認証を案内し、利用可能な投稿先を一覧表示してください。
-```
-
-**国際版**
-
-```text
-Codex に AiToEarn 国際版をインストールしてください。https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md の手順に従い、--client codex --edition ai を指定してスクリプトを実行し、返された marketplace_root からプラグインをインストールしてください。Codex で aitoearn が有効になり、接続先が https://aitoearn.ai/api/ai/agent/mcp であることを確認してください。必要に応じて OAuth 認証を案内し、利用可能な投稿先を一覧表示してください。
-```
+1. Codex の「プラグイン」（Plugins）を開き、[公式プラグインマーケット](https://chatgpt.com/plugins)で `AiToEarn` を検索して、詳細ページからインストールします。コマンドの実行は不要です。
+2. 既定の接続先は中国版（`aitoearn.cn`）です。`aitoearn.ai` をお使いの場合は、先に[国際版に切り替えて](#中国版と国際版を切り替える)ください。OAuth 認証画面で接続先を確認し、アクセスを許可します。
+3. 新しいチャットで「AiToEarn で利用可能な投稿先を一覧表示してください」と送信し、接続を確認します。
 
 </details>
 
@@ -132,13 +124,13 @@ https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md のスクリ�
 **中国版 → 国際版**
 
 ```text
-このクライアントの接続ガイドに従って AiToEarn を国際版に切り替えてください（インストールスクリプトを使う場合は --edition ai を指定）。AiToEarn の接続は https://aitoearn.ai/api/ai/agent/mcp だけを有効にしてください。OAuth 認証が必要なら、今回の認証リンクを送ってください。認証後、実際の接続先 URL を確認し、list_channel_platforms を呼び出して投稿先を一覧表示してください。
+このクライアントの接続ガイドに従って AiToEarn を国際版に切り替えてください。AiToEarn の接続は https://aitoearn.ai/api/ai/agent/mcp だけを有効にしてください。OAuth 認証が必要なら、今回の認証リンクを送ってください。認証後、実際の接続先 URL を確認し、list_channel_platforms を呼び出して投稿先を一覧表示してください。
 ```
 
 **国際版 → 中国版**
 
 ```text
-このクライアントの接続ガイドに従って AiToEarn を中国版に切り替えてください（インストールスクリプトを使う場合は --edition cn を指定）。AiToEarn の接続は https://aitoearn.cn/api/ai/agent/mcp だけを有効にしてください。OAuth 認証が必要なら、今回の認証リンクを送ってください。認証後、実際の接続先 URL を確認し、list_channel_platforms を呼び出して投稿先を一覧表示してください。
+このクライアントの接続ガイドに従って AiToEarn を中国版に切り替えてください。AiToEarn の接続は https://aitoearn.cn/api/ai/agent/mcp だけを有効にしてください。OAuth 認証が必要なら、今回の認証リンクを送ってください。認証後、実際の接続先 URL を確認し、list_channel_platforms を呼び出して投稿先を一覧表示してください。
 ```
 
 [よくある質問（英語）](https://docs.aitoearn.ai/en/use/installer-pack#faq)

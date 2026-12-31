@@ -42,24 +42,16 @@ AiToEarn 通过 AI Agent 自动化，帮助一人公司、创作者、品牌与�
 
 ## AI 助手插件
 
-Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内置专家。其他 AI 助手共用[通用技能](skills/aitoearn/)。展开客户端名称，复制安装提示词，默认连接中国站。也可以在[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)按标签页查看。首次使用国际站可直接复制客户端下的国际版提示词。已安装的用户可用下方的[切换站点提示词](#切换中国版和国际版)。
+Codex 和 DeepSeek Harness 可从各自的插件市场安装 AiToEarn。豆包使用专用技能，WorkBuddy 可直接打开内置专家，其他 AI 助手共用[通用技能](skills/aitoearn/)。展开下方的客户端名称查看步骤，或前往[安装指南](https://docs.aitoearn.ai/zh/use/installer-pack#选择客户端)。
 
 没有技能导入入口时，可把 [SKILL.md](skills/aitoearn/SKILL.md) 上传或粘贴到聊天中，再按任务补充[参考指南](skills/aitoearn/references/)。写稿和规划可直接进行；调用 AiToEarn 工具需要 MCP 和 OAuth 授权。
 
 <details open>
 <summary>Codex</summary>
 
-**中国版（默认）**
-
-```text
-请给我的 Codex 安装 AiToEarn 中国版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition cn，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn-cn 并连接到 https://aitoearn.cn/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
-```
-
-**国际版**
-
-```text
-请给我的 Codex 安装 AiToEarn 国际版。按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 运行安装脚本，参数用 --client codex --edition ai，从返回的 marketplace_root 安装插件。确认 Codex 已启用 aitoearn 并连接到 https://aitoearn.ai/api/ai/agent/mcp，需要 OAuth 授权时引导我完成，然后列出可用的发布渠道。
-```
+1. 在 Codex 中打开「插件」（Plugins），在[官方插件市场](https://chatgpt.com/plugins)搜索 `AiToEarn`，打开详情页并点击安装。无需运行安装命令。
+2. 插件默认连接中国版（`aitoearn.cn`）。使用 `aitoearn.ai` 的用户请先[切换到国际版](#切换中国版和国际版)。确认站点与账号一致后，按提示完成 OAuth 授权。
+3. 新建对话，发送「请用 AiToEarn 列出可用的发布渠道」验证连接。
 
 </details>
 
@@ -132,13 +124,13 @@ Codex、DeepSeek Harness 和豆包使用专用包。WorkBuddy 可直接打开内
 **中国版 → 国际版**
 
 ```text
-请按当前客户端的连接指南将 AiToEarn 切换到国际版（使用安装脚本时传 --edition ai），只启用目标站点的 AiToEarn 连接 https://aitoearn.ai/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
+请按当前客户端的连接指南将 AiToEarn 切换到国际版，只启用目标站点的 AiToEarn 连接 https://aitoearn.ai/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
 ```
 
 **国际版 → 中国版**
 
 ```text
-请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
+请按当前客户端的连接指南将 AiToEarn 切换到中国版，只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。
 ```
 
 [常见问题指南](https://docs.aitoearn.ai/zh/use/installer-pack#常见问题)

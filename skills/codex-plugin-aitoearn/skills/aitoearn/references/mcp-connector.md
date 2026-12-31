@@ -1,21 +1,16 @@
 # Codex 安装与连接指南
 
-## 通过 Codex 插件市场安装
+## 通过 Codex 官方插件市场安装
 
-从用户安装提示词确定版本：中国版传 `--edition cn`，国际版传 `--edition ai`。沿用已明确的选择；缺少版本或信息冲突时先向用户确认。安装脚本返回 `marketplace_root`、`mcp_name` 和 `mcp_url`。核对该目录内插件的 `mcp.json` 与目标站点一致后再安装。先用 `codex plugin marketplace list` 和 `codex plugin list --json` 查看已有来源、插件版本和启用状态。市场尚未注册时，注册脚本返回的目录。各命令成功后再执行下一条；同名市场路径不同时先按「更新已有安装」更换来源：
+在 Codex 的「插件」（Plugins）中打开[官方插件市场](https://chatgpt.com/plugins)，搜索 `AiToEarn`，在详情页安装。已安装时直接检查启用状态。无需运行安装脚本或添加本地市场。
 
-```bash
-codex plugin marketplace add "<marketplace_root>"
-codex plugin add aitoearn@aitoearn
-codex plugin list --marketplace aitoearn --json
-python3 "<marketplace_root>/skills/codex-plugin-aitoearn/skills/aitoearn/scripts/finish_install.py" <cn或ai>
-```
+默认连接中国版。先核对当前启用的站点，用户指定国际版时按「切换中国版 / 国际版」处理。按提示完成 OAuth 授权，在新会话中用 `list_channel_platforms` 验证连接。已有有效授权且查询成功时，无需重新登录或添加独立连接。
 
-安装成功后，在安装副本的插件根目录运行 `python3 skills/aitoearn/scripts/finish_install.py cn`（国际版用 `ai`）。脚本会查询发布渠道；需要授权时，立即把输出的链接作为可点击链接发给用户并保持进程等待回调，之后再报告渠道查询结果。
+### 兼容已有本地安装
 
-没有可用授权入口时请说明受阻环节；自动注册失败时提示“MCP 尚未配置成功，请手动配置”，给出下节中所选站点的实际命令。
+仅当用户明确指定本地来源或已有安装脚本返回的 `marketplace_root` 时，使用本地市场。核对副本的 `mcp.json` 与目标站点一致，再通过 Codex 的插件市场界面添加该目录并安装。保留已有来源记录，避免同时启用两个副本。
 
-如果当前客户端没有这些 CLI 子命令，使用客户端支持的插件市场安装界面。若用户指定从已有本地源码安装，先把仓库的 `.agents/plugins/marketplace.json` 与 `skills/codex-plugin-aitoearn` 按原相对路径复制到本次安装目录。在副本的 `mcp.json` 中仅保留目标站点的一个 `streamable-http` 条目，连接名和 URL 见下节。核对后注册该目录。插件根目录含 `.codex-plugin/plugin.json`，使用单技能安装器会跳过插件市场流程。
+若用户指定从已有本地源码安装，先把仓库的 `.agents/plugins/marketplace.json` 与 `skills/codex-plugin-aitoearn` 按原相对路径复制到本次安装目录。在副本的 `mcp.json` 中仅保留目标站点的一个 `streamable-http` 条目，连接名和 URL 见下节。
 
 ## 自动检查并注册 MCP
 
@@ -26,7 +21,7 @@ python3 "<marketplace_root>/skills/codex-plugin-aitoearn/skills/aitoearn/scripts
 enabled = false
 ```
 
-两版的提示词安装流程均由插件提供目标站点连接。首次安装先验证内置连接；仅在内置连接无法加载且已停用时使用下方独立注册方式。若切换前留有旧版独立连接或插件副本，先处理旧连接再授权。
+首次安装先验证内置连接。仅在内置连接无法加载或与目标站点不符，并且已停用时，使用下方独立注册方式。若切换前留有旧版独立连接或插件副本，先处理旧连接再授权。
 
 1. 确定目标版本：中国版使用 server 名 `aitoearn-cn` 与 `https://aitoearn.cn/api/ai/agent/mcp`；国际版使用 `aitoearn` 与 `https://aitoearn.ai/api/ai/agent/mcp`。两个版本只保留一个。
 2. 在包内 `skills/aitoearn/` 目录用 Python 3 运行[连接检查器](../scripts/check_connection.py)。中国版用 `python3 scripts/check_connection.py cn`，国际版用 `python3 scripts/check_connection.py ai`。检查器只输出以下状态。原始 MCP 配置可能含认证头或命令参数，避免将其打印到会话或日志中。
@@ -51,7 +46,7 @@ codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp
 
 ## OAuth MCP 配置与授权
 
-Codex 插件清单 `.codex-plugin/plugin.json` 通过 `mcpServers` 引用包根目录的 `mcp.json`，安装脚本按所选版本写入该安装副本。未经脚本处理的源码目录预设中国版。AiToEarn MCP 资源使用 `mcp` scope，部分 Codex 版本会自动附加 `offline_access`。Codex 可从已启用的插件加载该声明；CLI 中单独添加的连接需按上节回读验证。不要添加自定义请求头、环境变量或本地密钥文件。
+Codex 插件清单 `.codex-plugin/plugin.json` 通过 `mcpServers` 引用包根目录的 `mcp.json`，默认指向中国版。AiToEarn MCP 资源使用 `mcp` scope，部分 Codex 版本会自动附加 `offline_access`。Codex 可从已启用的插件加载该声明；CLI 中单独添加的连接需按上节回读验证。不要添加自定义请求头、环境变量或本地密钥文件。
 
 OAuth 必须由用户主动授权，但安装器应自动发起登录并打开或提供授权入口，不能让用户自己查找注册命令：
 
@@ -68,23 +63,13 @@ OAuth 必须由用户主动授权，但安装器应自动发起登录并打开�
 
 两个版本的授权不通用，只保留一个连接。切换版本属于用户明确要求的替换操作：
 
-1. 用目标站点的安装提示词重新准备本地市场，检查返回的连接名、URL 和安装副本。
-2. 按下节用目标副本替换原插件。以前手工添加的独立连接需在其设置中停用，确认仅启用目标站点。保留原市场路径以便恢复。
+1. 对照「自动检查并注册 MCP」核对目标站点的连接名和 URL。使用官方市场插件时保留插件，无需重新安装。
+2. 记录原连接设置，停用非目标站点的 AiToEarn 连接。优先启用匹配的内置连接，已有匹配的独立连接时可复用。两者都没有时，按上文为目标站点单独注册 MCP。只启用一个目标连接，保留其他服务的配置。
 3. 在新会话运行目标站点的连接检查器，按上节完成或复用该站点的 OAuth，再查询发布渠道。
 
 ## 更新已有安装
 
-使用脚本返回的本地市场目录。同名市场已经指向该目录时直接安装或更新插件。指向另一目录时，先记录旧来源并核实它是本次要替换的 AiToEarn 专用市场，再依次执行以下命令。含其他插件或归属不明的市场应先与用户确认。
-
-```bash
-codex plugin marketplace remove aitoearn
-codex plugin marketplace add "<marketplace_root>"
-codex plugin add aitoearn@aitoearn
-```
-
-每一步成功后再继续。中途失败时，按已完成的步骤恢复旧市场来源、重新安装旧插件并回读连接；报告实际状态。更新后若仍有另一个站点的独立连接启用，先停用旧连接再开始业务操作。
-
-更新后重新运行所选站点的连接检查器，按「自动检查并注册 MCP」处理旧连接。
+官方市场安装的插件在 Codex 的「插件」中管理。已有本地安装时，先确认用户是否要更换来源，保留旧来源和站点设置以便恢复。更新后重新核对启用的连接和站点，按「自动检查并注册 MCP」处理旧连接，再验证发布渠道。
 
 若显式同意后仍遇到 `invalid_scope`，核对登录和运行工具的站点、Codex 用户配置及凭据存储是否相同，记录脱敏错误。分别报告登录、即时查询和实际续期结果。
 

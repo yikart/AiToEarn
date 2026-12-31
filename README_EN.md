@@ -42,24 +42,16 @@ AiToEarn helps OPCs (One-Person Companies), creators, brands, and businesses bui
 
 ## AI Assistant Plugins
 
-Codex, DeepSeek Harness, and Doubao each have a dedicated package. WorkBuddy users can open the built-in expert. All other assistants use the [shared skill](skills/aitoearn/). Expand your client below to copy its installation prompt. The default site is China. The [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client) also has a tab for each client. For a new International installation, use the International prompt under your client. If AiToEarn is already installed, see [Switch editions](#switch-between-china-and-international-editions).
+Install AiToEarn from the plugin marketplace in Codex or DeepSeek Harness. Doubao has a dedicated skill, and WorkBuddy has a built-in expert. Other assistants use the [shared skill](skills/aitoearn/). Expand your client below or see the [installation guide](https://docs.aitoearn.ai/en/use/installer-pack#choose-your-client).
 
 If your assistant has no skill importer, attach or paste [SKILL.md](skills/aitoearn/SKILL.md) into the chat and add the [reference guide](skills/aitoearn/references/) for your task. Drafting and planning work in chat. AiToEarn tool calls require MCP and OAuth authorization.
 
 <details open>
 <summary>Codex</summary>
 
-**China (default)**
-
-```text
-Install the AiToEarn China edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn-cn at https://aitoearn.cn/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
-```
-
-**International**
-
-```text
-Install the AiToEarn International edition for my Codex. Run the installer at https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai and install the plugin from the returned marketplace_root. Verify that Codex has enabled aitoearn at https://aitoearn.ai/api/ai/agent/mcp, guide me through OAuth if needed, then list the available publishing channels.
-```
+1. Open **Plugins** in Codex, search the [official plugin directory](https://chatgpt.com/plugins) for `AiToEarn`, and install it from the plugin page. No terminal commands are needed.
+2. The plugin connects to China (`aitoearn.cn`) by default. If you use `aitoearn.ai`, [switch to the International edition](#switch-between-china-and-international-editions) first. Check the domain on the OAuth page and authorize your account.
+3. Start a new chat and ask “Use AiToEarn to list the available publishing channels” to verify the connection.
 
 </details>
 
@@ -132,13 +124,13 @@ Each site has its own authorization. Send the matching prompt to the assistant w
 **China → International**
 
 ```text
-Follow this client’s connection guide to switch AiToEarn to the International edition (use --edition ai if running the installer). Keep only the AiToEarn connection for https://aitoearn.ai/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
+Follow this client’s connection guide to switch AiToEarn to the International edition. Keep only the AiToEarn connection for https://aitoearn.ai/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
 ```
 
 **International → China**
 
 ```text
-Follow this client’s connection guide to switch AiToEarn to the China edition (use --edition cn if running the installer). Keep only the AiToEarn connection for https://aitoearn.cn/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
+Follow this client’s connection guide to switch AiToEarn to the China edition. Keep only the AiToEarn connection for https://aitoearn.cn/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels.
 ```
 
 [Frequently asked questions](https://docs.aitoearn.ai/en/use/installer-pack#faq)
